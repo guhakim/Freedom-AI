@@ -56,6 +56,15 @@
   /* ── NOTES LAYER ── */
   #notes-layer { position:fixed; top:0; left:0; width:0; height:0;
     transform-origin:0 0; overflow:visible; pointer-events:none; z-index:10; }
+  /* 층 순서: 배경 격자(#canvas) → 사진(#images-layer) → 펜 획(#ink-canvas) → 포스트잇·도형(#notes-layer).
+     예전엔 펜 획이 맨 아래 캔버스에 그려져서 사진 위에 쓴 글씨가 사진에 가려졌다. */
+  #images-layer { position:fixed; top:0; left:0; width:0; height:0;
+    transform-origin:0 0; overflow:visible; pointer-events:none; z-index:8; }
+  #ink-canvas { position:fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; z-index:9; }
+  /* 펜·지우개·포스트잇·도형 도구일 때 사진은 입력을 통과시킨다 — 사진 위에서도 쓰고 붙일 수 있게.
+     사진 옮기기·회전·삭제는 선택 도구(V)에서 한다. */
+  body.ink-tool .canvas-img { pointer-events:none; }
 
   .note { position:absolute; border-radius:10px; display:flex; flex-direction:column;
     pointer-events:auto; overflow:hidden;
@@ -925,7 +934,9 @@
 <!-- ── CURSORS LAYER (screen space) ── -->
 <div id="cursors-layer"></div>
 
-<!-- ── NOTES LAYER (world space) ── -->
+<!-- ── IMAGES LAYER (world space) → INK (screen space) → NOTES LAYER (world space) ── -->
+<div id="images-layer"></div>
+<canvas id="ink-canvas"></canvas>
 <div id="notes-layer"></div>
 
 <canvas id="canvas"></canvas>
@@ -1056,13 +1067,14 @@ function esc(s)  { return String(s).replace(/[<>&"]/g, c=>({'<':'&lt;','>':'&gt;
 const canvas      = document.getElementById('canvas');
 const ctx         = canvas.getContext('2d');
 const notesLayer  = document.getElementById('notes-layer');
+const imagesLayer = document.getElementById('images-layer');
 const cursorsLayer= document.getElementById('cursors-layer');
 const zoomLabel   = document.getElementById('zoom-label');
 const eraserRing  = document.getElementById('eraser-ring');
 const avatarStack  = document.getElementById('avatar-stack');
 const offlineBadge = document.getElementById('offline-badge');
 
-const drawCanvas = document.createElement('canvas');
+const drawCanvas = document.getElementById('ink-canvas'); // 펜 획 — 사진 위, 포스트잇 아래
 const dCtx       = drawCanvas.getContext('2d');
 
 const committedCanvas = document.createElement('canvas');
@@ -1219,10 +1231,10 @@ function draw() {
   ctx.restore();
 
   replayStrokes();
-  ctx.drawImage(drawCanvas, 0, 0);
   drawSelectedStrokeHighlights();
 
   notesLayer.style.transform = `translate(${offsetX}px,${offsetY}px) scale(${scale})`;
+  imagesLayer.style.transform = notesLayer.style.transform;
   updateGroupBox();
   updateAllRemoteCursors();
   zoomLabel.textContent = Math.round(scale * 100) + '%';
@@ -1307,18 +1319,18 @@ function drawSelectedStrokeHighlights() {
   if (!selectedIds.size) return;
   const selected = strokes.filter(s => s.tool==='pen' && selectedIds.has(s.id));
   if (!selected.length) return;
-  ctx.save();
-  ctx.translate(offsetX, offsetY);
-  ctx.scale(scale, scale);
-  ctx.strokeStyle = '#3b82f6';
-  ctx.lineWidth = 1.5/scale;
-  ctx.setLineDash([5/scale, 4/scale]);
+  dCtx.save();
+  dCtx.translate(offsetX, offsetY);
+  dCtx.scale(scale, scale);
+  dCtx.strokeStyle = '#3b82f6';
+  dCtx.lineWidth = 1.5/scale;
+  dCtx.setLineDash([5/scale, 4/scale]);
   selected.forEach(s => {
     const b = strokeBBox(s);
     const pad = 6/scale;
-    ctx.strokeRect(b.x-pad, b.y-pad, b.w+pad*2, b.h+pad*2);
+    dCtx.strokeRect(b.x-pad, b.y-pad, b.w+pad*2, b.h+pad*2);
   });
-  ctx.restore();
+  dCtx.restore();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -2249,8 +2261,8 @@ function buildImageEl(img, appendMode = false) {
   // 이미지는 기본적으로 노트보다 아래(DOM 맨 앞에 삽입)로 들어간다. 초기 로드시
   // 저장된 z 순서를 그대로 복원할 때만(appendMode) 뒤에 붙여서, z가 낮은 이미지부터
   // 순서대로 넣으면 자연스럽게 서로간의 앞뒤 순서가 유지된다.
-  if (appendMode) notesLayer.appendChild(el);
-  else notesLayer.insertBefore(el, notesLayer.firstChild);
+  if (appendMode) imagesLayer.appendChild(el);
+  else imagesLayer.insertBefore(el, imagesLayer.firstChild);
   setupImageEvents(img);
 }
 
@@ -2297,14 +2309,14 @@ function deleteImage(img) {
 function bringImageToFront(img) {
   const maxZ = images.reduce((m, i) => Math.max(m, i.z || 0), 0);
   img.z = maxZ + 1;
-  notesLayer.appendChild(img.el);
+  imagesLayer.appendChild(img.el);
   scheduleLocalSave();
   sendAction({ type: 'image_reorder', imageId: img.id, z: img.z });
 }
 function sendImageToBack(img) {
   const minZ = images.reduce((m, i) => Math.min(m, i.z || 0), 0);
   img.z = minZ - 1;
-  notesLayer.insertBefore(img.el, notesLayer.firstChild);
+  imagesLayer.insertBefore(img.el, imagesLayer.firstChild);
   scheduleLocalSave();
   sendAction({ type: 'image_reorder', imageId: img.id, z: img.z });
 }
@@ -3810,8 +3822,8 @@ function initPusher(pusherKey, pusherCluster) {
     local.z = data.z;
     const maxZ = images.reduce((m, i) => Math.max(m, i.z || 0), 0);
     const minZ = images.reduce((m, i) => Math.min(m, i.z || 0), 0);
-    if (data.z >= maxZ) notesLayer.appendChild(local.el);
-    else if (data.z <= minZ) notesLayer.insertBefore(local.el, notesLayer.firstChild);
+    if (data.z >= maxZ) imagesLayer.appendChild(local.el);
+    else if (data.z <= minZ) imagesLayer.insertBefore(local.el, imagesLayer.firstChild);
     scheduleLocalSave();
   });
 
@@ -4560,6 +4572,7 @@ function updateShapeOptionsVisibility() {
 function setTool(tool) {
   if (tool !== 'select') clearSelection();
   activeTool = tool;
+  document.body.classList.toggle('ink-tool', ['pen', 'eraser', 'sticky', 'shape'].includes(tool));
   document.querySelectorAll('.tool-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tool-'+tool)?.classList.add('active');
   document.getElementById('pen-options').style.display    = (tool==='pen'||tool==='eraser') ? 'flex':'none';
@@ -5014,17 +5027,6 @@ async function exportCanvasAsImage() {
   expCtx.fillStyle = '#ffffff';
   expCtx.fillRect(0, 0, totalW, totalH);
 
-  if (strokes.length) {
-    const strokeCanvas = document.createElement('canvas');
-    strokeCanvas.width = expCanvas.width;
-    strokeCanvas.height = expCanvas.height;
-    const sCtx = strokeCanvas.getContext('2d');
-    sCtx.scale(dpr, dpr);
-    sCtx.translate(-minX + pad, -minY + pad);
-    strokes.forEach(s => renderStroke(sCtx, s));
-    expCtx.drawImage(strokeCanvas, 0, 0, totalW, totalH);
-  }
-
   expCtx.save();
   expCtx.translate(-minX + pad, -minY + pad);
 
@@ -5044,9 +5046,31 @@ async function exportCanvasAsImage() {
     const sorted = loadedImages.filter(Boolean).sort((a, b) => (a.img.z || 0) - (b.img.z || 0));
     for (const { img, dom } of sorted) {
       try {
+        expCtx.save();
+        if (img.rot) { // 회전한 사진은 가운데를 축으로 돌려 그린다
+          expCtx.translate(img.x + img.w / 2, img.y + img.h / 2);
+          expCtx.rotate(img.rot * Math.PI / 180);
+          expCtx.translate(-(img.x + img.w / 2), -(img.y + img.h / 2));
+        }
         expCtx.drawImage(dom, img.x, img.y, img.w, img.h);
+        expCtx.restore();
       } catch (e) {}
     }
+  }
+
+  // 펜 획은 화면과 같이 사진 위, 도형·포스트잇 아래에 그린다
+  if (strokes.length) {
+    expCtx.restore();
+    const strokeCanvas = document.createElement('canvas');
+    strokeCanvas.width = expCanvas.width;
+    strokeCanvas.height = expCanvas.height;
+    const sCtx = strokeCanvas.getContext('2d');
+    sCtx.scale(dpr, dpr);
+    sCtx.translate(-minX + pad, -minY + pad);
+    strokes.forEach(s => renderStroke(sCtx, s));
+    expCtx.drawImage(strokeCanvas, 0, 0, totalW, totalH);
+    expCtx.save();
+    expCtx.translate(-minX + pad, -minY + pad);
   }
 
   shapes.forEach(shape => drawExportShape(expCtx, shape));
@@ -5641,6 +5665,7 @@ async function main() {
   images   = [];
   shapes   = [];
   notesLayer.innerHTML  = '';
+  imagesLayer.innerHTML = '';
   cursorsLayer.innerHTML = '';
   remoteCursors.clear();
   avatarStack.innerHTML = '';
