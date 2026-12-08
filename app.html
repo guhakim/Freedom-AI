@@ -468,6 +468,24 @@
     font-size:11px; padding:3px 9px; border-radius:100px; white-space:nowrap;
     pointer-events:none; opacity:0; transition:opacity .15s; }
   .avatar:hover .avatar-tip { opacity:1; }
+  /* 다른 사람 아바타는 눌러서 그 사람 화면을 따라갈 수 있다 */
+  .avatar.followable { cursor:pointer; }
+  .avatar.following { box-shadow:0 0 0 2px var(--white), 0 0 0 4px currentColor; z-index:2; }
+
+  /* ── FOLLOW (따라가기) ── */
+  #btn-spotlight { padding-left:8px; padding-right:8px; }
+  #btn-spotlight.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  #follow-frame { position:fixed; inset:0; pointer-events:none; z-index:250; display:none;
+    border:3px solid var(--follow-color, #3b82f6); }
+  #follow-banner { position:fixed; left:50%; top:calc(76px + env(safe-area-inset-top)); transform:translateX(-50%);
+    z-index:260; display:none; align-items:center; gap:10px; padding:7px 8px 7px 14px;
+    background:var(--follow-color, #3b82f6); color:#fff; border-radius:100px;
+    font:500 13px/1.2 var(--font-body); box-shadow:0 4px 14px rgba(14,14,13,.18); white-space:nowrap;
+    max-width:calc(100vw - 32px); }
+  #follow-banner span { overflow:hidden; text-overflow:ellipsis; }
+  #follow-banner button { border:none; border-radius:100px; padding:5px 11px; cursor:pointer;
+    background:rgba(255,255,255,.22); color:#fff; font:600 12px/1 var(--font-body); flex-shrink:0; }
+  #follow-banner button:hover { background:rgba(255,255,255,.35); }
 
   /* ── OFFLINE BADGE ── */
   /* 로그인(Google 토큰) 만료 안내 — 클릭 한 번으로 계정 선택 없이 연장 */
@@ -754,6 +772,10 @@
   <button class="share-btn" id="btn-share" data-i18n-en="🔗 Share" data-i18n-ja="🔗 共有" data-i18n-ko="🔗 공유">🔗 공유</button>
   <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
   <div id="avatar-stack"></div>
+  <button class="share-btn" id="btn-spotlight" type="button" style="display:none"
+    title="나를 따라오게 — 참가자 모두가 내 화면을 봐요" data-i18n-ko-title="나를 따라오게 — 참가자 모두가 내 화면을 봐요"
+    data-i18n-en-title="Follow me — everyone sees your view" data-i18n-ja-title="ついてきて — 参加者全員があなたの画面を見ます"
+>👀</button>
   <div id="offline-badge"><div class="off-dot"></div><span data-i18n-en="Offline" data-i18n-ja="オフライン" data-i18n-ko="오프라인">오프라인</span></div>
   <button id="btn-logout" style="display:none;font-size:12px;color:var(--ink3);background:none;border:none;cursor:pointer;padding:0 4px;font-family:var(--font-body);flex-shrink:0;" title="로그아웃" data-i18n-en-title="Log out" data-i18n-ja-title="ログアウト" data-i18n-ko-title="로그아웃" data-i18n-en="Log out" data-i18n-ja="ログアウト" data-i18n-ko="로그아웃">로그아웃</button>
 </div>
@@ -869,6 +891,8 @@
 </div>
 
 <!-- ── SHARE MODAL ── -->
+<div id="follow-frame"></div>
+<div id="follow-banner"><span id="follow-banner-text"></span><button type="button" id="follow-banner-stop"></button></div>
 <div id="share-modal">
   <div class="share-inner">
     <div class="share-header">
@@ -1202,6 +1226,7 @@ function draw() {
   updateGroupBox();
   updateAllRemoteCursors();
   zoomLabel.textContent = Math.round(scale * 100) + '%';
+  onViewChanged();
 }
 
 function drawGrid() {
@@ -1901,14 +1926,227 @@ function updateAllRemoteCursors() {
 
 function renderAvatarStack() {
   avatarStack.innerHTML = '';
-  remoteCursors.forEach(c => {
+  remoteCursors.forEach((c, userId) => {
     const initial = [...(c.name || '?')][0].toUpperCase();
     const av = document.createElement('div');
-    av.className = 'avatar';
+    const isFollowing = followingId === userId;
+    av.className = 'avatar followable' + (isFollowing ? ' following' : '');
     av.style.background = c.color;
-    av.innerHTML = `${esc(initial)}<div class="avatar-tip">${esc(c.name)}</div>`;
+    av.style.color = c.color; // .following 테두리(currentColor)
+    const tip = isFollowing
+      ? tr(`${c.name} · 따라가는 중 (누르면 그만)`, `${c.name} · following (click to stop)`, `${c.name} · 追従中（クリックで停止）`)
+      : tr(`${c.name} · 눌러서 따라가기`, `${c.name} · click to follow`, `${c.name} · クリックで追従`);
+    av.innerHTML = `<span style="color:#fff">${esc(initial)}</span><div class="avatar-tip">${esc(tip)}</div>`;
+    av.addEventListener('click', () => { if (followingId === userId) stopFollowing(); else startFollowing(userId); });
     avatarStack.appendChild(av);
   });
+  updateSpotlightButton();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  FOLLOW — 다른 사람 화면 따라가기 / 모두 나를 따라오게 (Figma의 팔로우·스포트라이트)
+// ═══════════════════════════════════════════════════════════════
+// 화면 위치는 Pusher client event(client-view)로 주고받는다. client event는 연결당
+// 초당 10개 한도를 커서·획 미리보기와 나눠 쓰므로, 나를 따라오는 사람이 있을 때만,
+// 화면이 실제로 바뀌었을 때만, 250ms에 한 번 보낸다.
+let followingId = null;          // 내가 따라가는 사람
+const myFollowers = new Set();   // 나를 따라오는 사람
+let spotlightOn = false;         // "모두 나를 따라오게" 켜짐
+let lastViewSent = null, lastViewSentAt = 0, viewSendTimer = null;
+let followTarget = null, followAnim = null, applyingFollow = false;
+const VIEW_SEND_MS = 250;
+
+function currentView() {
+  const w = canvas.width, h = canvas.height;
+  return { cx: (w/2 - offsetX) / scale, cy: (h/2 - offsetY) / scale, scale, vw: w, vh: h };
+}
+
+function sendView(force) {
+  if (!channel || (!myFollowers.size && !spotlightOn)) return;
+  const v = currentView();
+  const same = lastViewSent && Math.abs(v.cx-lastViewSent.cx) < 0.5 && Math.abs(v.cy-lastViewSent.cy) < 0.5
+    && Math.abs(v.scale-lastViewSent.scale) < 1e-4 && v.vw === lastViewSent.vw && v.vh === lastViewSent.vh;
+  if (same && !force) return;
+  const wait = VIEW_SEND_MS - (Date.now() - lastViewSentAt);
+  if (wait > 0) {
+    if (!viewSendTimer) viewSendTimer = setTimeout(() => { viewSendTimer = null; sendView(force); }, wait);
+    return;
+  }
+  lastViewSent = v; lastViewSentAt = Date.now();
+  channel.trigger('client-view', { userId: myUserId, cx: v.cx, cy: v.cy, scale: v.scale, vw: v.vw, vh: v.vh });
+}
+
+function onViewChanged() {
+  if (applyingFollow) return;
+  if (myFollowers.size || spotlightOn) sendView(false);
+}
+
+// 따라가는 사람의 화면 영역이 내 화면에 다 들어오게 맞춘다 (화면 크기가 달라도 같은 곳을 보도록)
+function viewToTarget(v) {
+  const w = canvas.width, h = canvas.height;
+  const fit = Math.min(w / (v.vw / v.scale), h / (v.vh / v.scale));
+  const ns = Math.min(MAX_SCALE, Math.max(MIN_SCALE, fit));
+  return { ox: w/2 - v.cx * ns, oy: h/2 - v.cy * ns, s: ns };
+}
+
+function animateToFollowTarget() {
+  if (followAnim) return;
+  const step = () => {
+    followAnim = null;
+    if (!followTarget || !followingId) return;
+    const t = followTarget, k = 0.3;
+    offsetX += (t.ox - offsetX) * k;
+    offsetY += (t.oy - offsetY) * k;
+    scale   += (t.s  - scale)   * k;
+    const done = Math.abs(t.ox-offsetX) < 0.5 && Math.abs(t.oy-offsetY) < 0.5 && Math.abs(t.s-scale) < 1e-4;
+    if (done) { offsetX = t.ox; offsetY = t.oy; scale = t.s; }
+    applyingFollow = true;
+    invalidateStrokesCache(); draw();
+    applyingFollow = false;
+    if (!done) followAnim = requestAnimationFrame(step);
+  };
+  followAnim = requestAnimationFrame(step);
+}
+
+function followName(userId) {
+  return remoteCursors.get(userId)?.name || tr('참가자', 'participant', '参加者');
+}
+function followColor(userId) {
+  return remoteCursors.get(userId)?.color || '#3b82f6';
+}
+
+function updateFollowUI() {
+  const frame = document.getElementById('follow-frame');
+  const banner = document.getElementById('follow-banner');
+  const text = document.getElementById('follow-banner-text');
+  const stop = document.getElementById('follow-banner-stop');
+  if (followingId) {
+    const color = followColor(followingId);
+    document.documentElement.style.setProperty('--follow-color', color);
+    frame.style.display = 'block';
+    banner.style.display = 'flex';
+    text.textContent = tr(`${followName(followingId)}님의 화면을 따라가는 중`, `Following ${followName(followingId)}`, `${followName(followingId)}さんの画面を追従中`);
+    stop.textContent = tr('그만 보기', 'Stop', 'やめる');
+    stop.onclick = stopFollowing;
+  } else if (spotlightOn) {
+    document.documentElement.style.setProperty('--follow-color', '#0e0e0d');
+    frame.style.display = 'none';
+    banner.style.display = 'flex';
+    const n = myFollowers.size;
+    text.textContent = tr(`모두가 내 화면을 따라오는 중${n ? ` (${n}명)` : ''}`,
+      `Everyone is following you${n ? ` (${n})` : ''}`, `全員があなたの画面を追従中${n ? `（${n}人）` : ''}`);
+    stop.textContent = tr('그만하기', 'Stop', '終了');
+    stop.onclick = () => setSpotlight(false);
+  } else {
+    frame.style.display = 'none';
+    banner.style.display = 'none';
+  }
+  updateSpotlightButton();
+}
+
+function updateSpotlightButton() {
+  const btn = document.getElementById('btn-spotlight');
+  if (!btn) return;
+  btn.style.display = remoteCursors.size || spotlightOn ? '' : 'none';
+  btn.classList.toggle('on', spotlightOn);
+}
+
+function startFollowing(userId, silent) {
+  if (!remoteCursors.has(userId) || userId === myUserId) return;
+  if (spotlightOn) setSpotlight(false);
+  followingId = userId;
+  followTarget = null;
+  channel?.trigger('client-follow', { userId: myUserId, target: userId });
+  renderAvatarStack();
+  updateFollowUI();
+  if (!silent) showToast(tr(`${followName(userId)}님의 화면을 따라가요 · 화면을 직접 움직이면 멈춰요`,
+    `Following ${followName(userId)} · move the canvas yourself to stop`,
+    `${followName(userId)}さんの画面を追従します · 自分で画面を動かすと止まります`));
+}
+
+function stopFollowing() {
+  if (!followingId) return;
+  followingId = null;
+  followTarget = null;
+  if (followAnim) { cancelAnimationFrame(followAnim); followAnim = null; }
+  channel?.trigger('client-follow', { userId: myUserId, target: null });
+  renderAvatarStack();
+  updateFollowUI();
+}
+
+function setSpotlight(on) {
+  if (on === spotlightOn) return;
+  if (on && followingId) stopFollowing();
+  spotlightOn = on;
+  channel?.trigger('client-spotlight', { userId: myUserId, on });
+  if (on) { lastViewSent = null; sendView(true); }
+  updateFollowUI();
+}
+
+document.getElementById('btn-spotlight').addEventListener('click', () => setSpotlight(!spotlightOn));
+
+// 직접 화면을 움직이면(휠·핀치·이동 도구·스페이스 드래그·줌 버튼·단축키) 따라가기를 멈춘다
+function stopFollowOnUserView() { if (followingId) stopFollowing(); }
+canvas.addEventListener('wheel', stopFollowOnUserView, { passive: true, capture: true });
+document.addEventListener('mousedown', e => {
+  if (followingId && (spaceHeld || activeTool === 'hand' || e.button === 1) && !e.target.closest('#follow-banner,#avatar-stack,#topbar')) stopFollowing();
+}, true);
+document.addEventListener('touchstart', e => {
+  if (followingId && (e.touches.length >= 2 || activeTool === 'hand') && !e.target.closest('#follow-banner,#avatar-stack')) stopFollowing();
+}, { capture: true, passive: true });
+['btn-zoom-in', 'btn-zoom-out', 'btn-zoom-reset'].forEach(id =>
+  document.getElementById(id)?.addEventListener('click', stopFollowOnUserView, true));
+document.addEventListener('keydown', e => {
+  if (!followingId || e.isComposing || e.target.closest?.('.note-text,input,textarea,[contenteditable]')) return;
+  if (e.key === 'Escape' || ['0', '+', '=', '-'].includes(e.key)) stopFollowing();
+}, true);
+
+function bindFollowEvents(channel) {
+  channel.bind('client-view', data => {
+    if (data.userId !== followingId) return;
+    if (![data.cx, data.cy, data.scale, data.vw, data.vh].every(n => typeof n === 'number' && isFinite(n)) || data.scale <= 0) return;
+    followTarget = viewToTarget(data);
+    animateToFollowTarget();
+  });
+  channel.bind('client-follow', data => {
+    if (typeof data.userId !== 'string') return;
+    if (data.target === myUserId) {
+      const isNew = !myFollowers.has(data.userId);
+      myFollowers.add(data.userId);
+      lastViewSent = null; sendView(true); // 새로 따라온 사람에게 지금 화면을 바로 보낸다
+      if (isNew && !spotlightOn) showToast(tr(`${followName(data.userId)}님이 내 화면을 따라오고 있어요`,
+        `${followName(data.userId)} is following you`, `${followName(data.userId)}さんがあなたを追従しています`));
+    } else {
+      myFollowers.delete(data.userId);
+    }
+    if (spotlightOn) updateFollowUI();
+  });
+  channel.bind('client-spotlight', data => {
+    if (typeof data.userId !== 'string' || !remoteCursors.has(data.userId)) return;
+    if (data.on) {
+      if (followingId === data.userId) return;
+      if (spotlightOn) { spotlightOn = false; updateFollowUI(); } // 다른 사람이 발표를 넘겨받음
+      startFollowing(data.userId, true);
+      showToast(tr(`${followName(data.userId)}님이 화면을 보여주고 있어요 · 따라가는 중`,
+        `${followName(data.userId)} is presenting · following`, `${followName(data.userId)}さんが画面を共有中 · 追従中`));
+    } else if (followingId === data.userId) {
+      stopFollowing();
+      showToast(tr(`${followName(data.userId)}님이 화면 보여주기를 끝냈어요`,
+        `${followName(data.userId)} stopped presenting`, `${followName(data.userId)}さんが画面共有を終了しました`));
+    }
+  });
+}
+function onFollowMemberAdded(userId) {
+  // 늦게 들어온 사람도 발표 중인 화면을 따라오게 다시 알린다
+  if (spotlightOn) setTimeout(() => { if (spotlightOn) { channel?.trigger('client-spotlight', { userId: myUserId, on: true }); lastViewSent = null; sendView(true); } }, 1500);
+}
+function onFollowMemberRemoved(userId) {
+  myFollowers.delete(userId);
+  if (followingId === userId) {
+    showToast(tr(`${followName(userId)}님이 나가서 따라가기를 멈췄어요`, `${followName(userId)} left · stopped following`, `${followName(userId)}さんが退室したため追従を停止しました`));
+    stopFollowing();
+  }
+  if (spotlightOn) updateFollowUI();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -3389,13 +3627,16 @@ function initPusher(pusherKey, pusherCluster) {
     [...remoteCursors.keys()].forEach(userId => { if (!currentIds.has(userId)) removeRemoteCursor(userId); });
   });
 
+  bindFollowEvents(channel);
+
   channel.bind('pusher:member_added', m => {
     addRemoteCursor(m.id, m.info.name, m.info.color);
+    onFollowMemberAdded(m.id);
     // showToast는 textContent로 넣으므로 esc()를 하면 "A&B"가 "A&amp;B"로 보였다
     showToast(tr(`${m.info.name}님이 입장했어요`, `${m.info.name} joined`, `${m.info.name}さんが入室しました`));
   });
 
-  channel.bind('pusher:member_removed', m => removeRemoteCursor(m.id));
+  channel.bind('pusher:member_removed', m => { onFollowMemberRemoved(m.id); removeRemoteCursor(m.id); });
 
   // 연결이 끊겼다 재연결되는 사이 놓친 액션이 있을 수 있으므로, 재연결 시(최초 연결 제외)
   // 방 상태를 서버에서 다시 받아와 따라잡는다 — 그렇지 않으면 "실시간이 안 보인다"는
