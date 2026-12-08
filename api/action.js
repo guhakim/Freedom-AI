@@ -61,6 +61,13 @@ const MAX_GROUP_IDS = 200;
 const MAX_NOTES = 1000;
 const VALID_DATE_KEY = /^\d{4}-\d{1,2}-\d{1,2}$/;
 
+// 이미지 회전 각도를 0 이상 360 미만으로 맞춘다. 숫자가 아니면 0.
+function normRot(r) {
+  if (!isNum(r)) return 0;
+  const v = Math.round((((r % 360) + 360) % 360) * 10) / 10;
+  return v >= 360 ? 0 : v;
+}
+
 // 화살표를 노트 가장자리에 연결(binding)할 때, 대상 노트 id/방향이 유효한 경우에만 통과시킨다.
 function resolveBinding(state, id, side) {
   if (typeof id !== 'string' || !VALID_SIDE.has(side)) return { id: null, side: null };
@@ -403,6 +410,8 @@ module.exports = async (req, res) => {
         userId,
       };
       if (validGroupId(image.groupId)) img.groupId = image.groupId;
+      const rot = normRot(image.rot);
+      if (rot) img.rot = rot; // 실행 취소로 되살린 회전된 이미지
       if (image.bgRemoved === true) img.bgRemoved = true; // 실행 취소로 되살린 배경 제거 이미지
       state.images.push(img);
       await kvSet(kvKey, state, kvSetOpts);
@@ -433,6 +442,18 @@ module.exports = async (req, res) => {
       if (isNum(action.y)) img.y = action.y;
       await kvSet(kvKey, state, kvSetOpts);
       await trigger('image_resize', { imageId: action.imageId, x: img.x, y: img.y, w: img.w, h: img.h });
+      break;
+    }
+
+    // 회전 각도(도, 0~360)만 바꾼다. 위치·크기는 그대로.
+    case 'image_rotate': {
+      if (!state.images || !isNum(action.rot)) break;
+      const img = state.images.find(i => i.id === action.imageId);
+      if (!img) break;
+      const rot = normRot(action.rot);
+      if (rot) img.rot = rot; else delete img.rot;
+      await kvSet(kvKey, state, kvSetOpts);
+      await trigger('image_rotate', { imageId: action.imageId, rot });
       break;
     }
 

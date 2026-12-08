@@ -354,6 +354,20 @@
   .canvas-img:hover .canvas-img-bg { opacity:1; }
   .canvas-img-bg:hover { background:var(--ink2); }
   .canvas-img-bg svg { display:block; pointer-events:none; }
+  /* 회전 손잡이 — 이미지 위 가운데. 끌어서 돌리고(Shift: 15° 단위), 그냥 누르면 90° 돈다 */
+  .canvas-img-rot { position:absolute; top:-30px; left:50%; width:20px; height:20px; margin-left:-10px;
+    border:none; background:var(--ink); border-radius:50%; cursor:grab;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:opacity .15s, background .15s; padding:0; z-index:2; touch-action:none; }
+  .canvas-img-rot::after { content:''; position:absolute; top:100%; left:50%; width:1px; height:10px;
+    margin-left:-.5px; background:var(--ink); pointer-events:none; }
+  .canvas-img:hover .canvas-img-rot, .canvas-img.img-focused .canvas-img-rot,
+  .canvas-img.rotating .canvas-img-rot { opacity:1; }
+  .canvas-img-rot:hover { background:var(--ink2); }
+  .canvas-img.rotating, .canvas-img.rotating .canvas-img-rot { cursor:grabbing; }
+  .canvas-img-rot svg { display:block; pointer-events:none; }
+  /* 클릭한 이미지 — Backspace/Delete로 지울 대상 */
+  .canvas-img.img-focused { outline:2px solid #3b82f6; outline-offset:2px; }
   .canvas-img-resize { position:absolute; bottom:-5px; right:-5px; width:14px; height:14px;
     cursor:se-resize; z-index:2; }
   .canvas-img-resize svg { display:block; pointer-events:none; }
@@ -1980,6 +1994,12 @@ function buildImageEl(img, appendMode = false) {
       </svg>
     </button>
     <button class="canvas-img-del" title="${tr('삭제', 'Delete', '削除')}">×</button>
+    <button class="canvas-img-rot" title="${tr('회전 (끌기 · 클릭하면 90°)', 'Rotate (drag · click for 90°)', '回転（ドラッグ・クリックで90°）')}">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+        <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M12.4 1.6v2.9H9.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
     <div class="canvas-img-resize">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
         <path d="M1 9L9 1M5 9L9 5M9 9V6" stroke="rgba(14,14,13,0.5)" stroke-width="1.4" stroke-linecap="round"/>
@@ -1987,6 +2007,7 @@ function buildImageEl(img, appendMode = false) {
     </div>`;
   el.querySelector('img').src = img.src;
   img.el = el;
+  applyImageRotation(img);
   // 이미지는 기본적으로 노트보다 아래(DOM 맨 앞에 삽입)로 들어간다. 초기 로드시
   // 저장된 z 순서를 그대로 복원할 때만(appendMode) 뒤에 붙여서, z가 낮은 이미지부터
   // 순서대로 넣으면 자연스럽게 서로간의 앞뒤 순서가 유지된다.
@@ -1995,9 +2016,39 @@ function buildImageEl(img, appendMode = false) {
   setupImageEvents(img);
 }
 
+function applyImageRotation(img) {
+  img.el.style.transform = img.rot ? `rotate(${img.rot}deg)` : '';
+}
+function normImageRot(r) {
+  const v = Math.round((((r % 360) + 360) % 360) * 10) / 10;
+  return v >= 360 ? 0 : v;
+}
+function setImageRotation(img, rot) {
+  img.rot = normImageRot(rot);
+  applyImageRotation(img);
+  scheduleLocalSave();
+  sendAction({ type:'image_rotate', imageId:img.id, rot:img.rot });
+}
+
+// 마지막으로 클릭한 이미지 — 선택 도구가 아니어도 Backspace/Delete로 지울 수 있게 기억한다
+let focusedImage = null;
+function setFocusedImage(img) {
+  if (focusedImage === img) return;
+  focusedImage?.el?.classList.remove('img-focused');
+  focusedImage = img;
+  img?.el?.classList.add('img-focused');
+}
+document.addEventListener('mousedown', e => {
+  if (focusedImage && !focusedImage.el?.contains(e.target)) setFocusedImage(null);
+}, true);
+document.addEventListener('touchstart', e => {
+  if (focusedImage && !focusedImage.el?.contains(e.target)) setFocusedImage(null);
+}, { capture: true, passive: true });
+
 function deleteImage(img) {
+  if (focusedImage === img) setFocusedImage(null);
   pushUndo({ type:'delete', kind:'image', data: { id:img.id, src:img.src, x:img.x, y:img.y, w:img.w, h:img.h,
-    z:img.z, bgRemoved:img.bgRemoved, groupId:img.groupId } });
+    z:img.z, rot:img.rot, bgRemoved:img.bgRemoved, groupId:img.groupId } });
   img.el.remove();
   images = images.filter(i => i.id !== img.id);
   scheduleLocalSave();
@@ -2051,8 +2102,52 @@ function setupImageEvents(img) {
   const del = el.querySelector('.canvas-img-del');
   const rsz = el.querySelector('.canvas-img-resize');
   const bg  = el.querySelector('.canvas-img-bg');
+  const rot = el.querySelector('.canvas-img-rot');
 
   el.addEventListener('mousedown',  e => e.stopPropagation());
+
+  // 회전 — 손잡이를 끌면 이미지 가운데를 축으로 돈다. Shift를 누르면 15° 단위로 맞춘다.
+  // 움직이지 않고 그냥 누르면 시계 방향으로 90° 돈다.
+  function startRotate(cx0, cy0, getPoint, moveEv, upEvs, opts) {
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const startRot = img.rot || 0;
+    const a0 = Math.atan2(cy0 - cy, cx0 - cx);
+    let moved = false;
+    el.classList.add('rotating');
+    setFocusedImage(img);
+    const mm = e => {
+      const p = getPoint(e); if (!p) return;
+      if (!moved && Math.hypot(p.x - cx0, p.y - cy0) < 3) return;
+      moved = true;
+      if (e.cancelable) e.preventDefault();
+      let deg = startRot + (Math.atan2(p.y - cy, p.x - cx) - a0) * 180 / Math.PI;
+      if (e.shiftKey) deg = Math.round(deg / 15) * 15;
+      img.rot = normImageRot(deg);
+      applyImageRotation(img);
+    };
+    const mu = () => {
+      document.removeEventListener(moveEv, mm);
+      upEvs.forEach(u => document.removeEventListener(u, mu));
+      el.classList.remove('rotating');
+      setImageRotation(img, moved ? img.rot : (Math.floor(startRot / 90 + 1e-6) + 1) * 90);
+    };
+    document.addEventListener(moveEv, mm, opts);
+    upEvs.forEach(u => document.addEventListener(u, mu));
+  }
+  rot.addEventListener('mousedown', e => {
+    e.stopPropagation(); e.preventDefault();
+    startRotate(e.clientX, e.clientY, ev => ({ x: ev.clientX, y: ev.clientY }), 'mousemove', ['mouseup']);
+  });
+  rot.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    e.stopPropagation(); e.preventDefault();
+    const t = e.touches[0];
+    startRotate(t.clientX, t.clientY,
+      ev => ev.touches.length === 1 ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY } : null,
+      'touchmove', ['touchend', 'touchcancel'], { passive: false });
+  }, { passive: false });
+  rot.addEventListener('click', e => e.stopPropagation());
   el.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
 
   // 드래그 이동 — 움직이지 않고 일정 시간 이상 꾹 누르고 있으면(long-press)
@@ -2061,9 +2156,10 @@ function setupImageEvents(img) {
   const LONG_PRESS_MOVE_TOLERANCE = 4; // px, 이 이상 움직이면 드래그로 간주
 
   el.addEventListener('mousedown', e => {
-    if (e.target === del || e.target === rsz || rsz.contains(e.target) || e.target === bg || bg.contains(e.target)) return;
+    if (e.target === del || e.target === rsz || rsz.contains(e.target) || e.target === bg || bg.contains(e.target) || rot.contains(e.target)) return;
     e.stopPropagation();
     if (spaceHeld || activeTool==='hand') { startCanvasPan(e.clientX, e.clientY); return; }
+    setFocusedImage(img);
     if (activeTool==='select' && selectedIds.has(img.id)) { startSelMove(e.clientX,e.clientY); return; }
     // 선택 도구에서는 클릭만으로 이 이미지를 선택 상태로 만든다 — 이게 없으면
     // 드래그로 범위를 그려야만 선택되고, 단일 클릭으로는 Backspace 삭제 대상이 되지 않았다.
@@ -2091,9 +2187,10 @@ function setupImageEvents(img) {
 
   // 터치 드래그 (동일하게 꾹 누르면 배경 제거)
   el.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1 || e.target === del || e.target === rsz || rsz.contains(e.target) || e.target === bg || bg.contains(e.target)) return;
+    if (e.touches.length !== 1 || e.target === del || e.target === rsz || rsz.contains(e.target) || e.target === bg || bg.contains(e.target) || rot.contains(e.target)) return;
     e.stopPropagation();
     if (activeTool==='hand') { startCanvasPanTouch(e.touches[0].clientX, e.touches[0].clientY); return; }
+    setFocusedImage(img);
     if (selectTouchStart(img, e)) return;
     const t0 = e.touches[0];
     const ox = img.x, oy = img.y, sx0 = t0.clientX, sy0 = t0.clientY;
@@ -3038,7 +3135,7 @@ function saveLocalNow() {
       // z와 bgRemoved를 빼먹으면, 서버가 비어 이 사본으로 복원될 때 이미지 앞뒤 순서가
       // 전부 0으로 뭉개지고(복원 경로가 z로 정렬한다) 배경 제거한 이미지에 사각 테두리가
       // 돌아온다. 되돌리기 payload에는 이미 둘 다 담고 있었다.
-      images: images.map(i => ({ id:i.id, src:i.src, x:i.x, y:i.y, w:i.w, h:i.h, z:i.z, bgRemoved:i.bgRemoved, userId:i.userId, groupId:i.groupId })),
+      images: images.map(i => ({ id:i.id, src:i.src, x:i.x, y:i.y, w:i.w, h:i.h, z:i.z, rot:i.rot, bgRemoved:i.bgRemoved, userId:i.userId, groupId:i.groupId })),
       shapes: shapes.map(s => s.type==='arrow'
         ? { id:s.id, type:'arrow', x1:s.x1, y1:s.y1, x2:s.x2, y2:s.y2, bend:s.bend, strokeWidth:s.strokeWidth, color:s.color, userId:s.userId,
             fromId:s.fromId, fromSide:s.fromSide, toId:s.toId, toSide:s.toSide, groupId:s.groupId }
@@ -3223,7 +3320,7 @@ async function resyncFromServer() {
       // 진행 중인 조작을 끊을 수 있지만, resync 자체가 흔치 않은 복구 경로라 감수한다.)
       const local = images[idx];
       local.groupId = si.groupId;
-      if (local.x===si.x && local.y===si.y && local.w===si.w && local.h===si.h && local.src===si.src && (local.z||0)===(si.z||0)) return;
+      if (local.x===si.x && local.y===si.y && local.w===si.w && local.h===si.h && local.src===si.src && (local.z||0)===(si.z||0) && (local.rot||0)===(si.rot||0)) return;
       local.el?.remove();
       images[idx] = si;
       buildImageEl(si);
@@ -3484,6 +3581,14 @@ function initPusher(pusherKey, pusherCluster) {
       img.el.style.left = data.x + 'px'; img.el.style.top = data.y + 'px';
       scheduleLocalSave();
     }
+  });
+
+  channel.bind('image_rotate', data => {
+    const img = images.find(i => i.id === data.imageId);
+    if (!img || typeof data.rot !== 'number') return;
+    img.rot = data.rot;
+    applyImageRotation(img);
+    scheduleLocalSave();
   });
 
   channel.bind('image_resize', data => {
@@ -4171,6 +4276,12 @@ document.addEventListener('keydown', e => {
   if ((k==='Backspace'||k==='Delete') && activeTool==='select' && selectedIds.size) {
     e.preventDefault();
     deleteSelected();
+    return;
+  }
+  // 선택 도구가 아니어도, 방금 클릭한 이미지는 Backspace/Delete로 지운다
+  if ((k==='Backspace'||k==='Delete') && focusedImage && images.includes(focusedImage)) {
+    e.preventDefault();
+    deleteImage(focusedImage);
     return;
   }
   if (k==='0') { centerView(); return; }
