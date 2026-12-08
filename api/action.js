@@ -45,7 +45,6 @@ const MIN_NOTE_W = 100, MAX_NOTE_W = 3_000;
 const MIN_NOTE_H = 80,  MAX_NOTE_H = 3_000;
 const MIN_NOTE_FONT = 10, MAX_NOTE_FONT = 32;
 const VALID_COLOR  = /^#[0-9a-fA-F]{6}$/;
-const MAX_IMAGES   = 20;
 const MIN_IMG_W = 20, MAX_IMG_W = 3_000;
 const MIN_IMG_H = 20, MAX_IMG_H = 3_000;
 const MAX_IMG_SRC  = 2_000_000;
@@ -391,7 +390,6 @@ module.exports = async (req, res) => {
       if (state.images.find(i => i.id === image.id)) break;
       // 한도·크기 초과를 조용히 버리면 클라이언트는 이미 화면에 그려놓은 채 ok를 받아,
       // 새로고침이나 room_resync 때 그 이미지만 흔적 없이 사라졌다. 거절 사유를 돌려준다.
-      if (state.images.length >= MAX_IMAGES) { rejected = 'image_limit'; break; }
       if (typeof image.src !== 'string' || image.src.length > MAX_IMG_SRC) { rejected = 'image_too_large'; break; }
       if (!VALID_IMG_SRC.test(image.src)) break;
       const img = {
