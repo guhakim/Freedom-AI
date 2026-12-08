@@ -665,3 +665,21 @@ test('app.html does not put raw shape ids or colors into arrow markup', () => {
   assert.ok(!html.includes('${shape.id}'), 'shape.id는 esc()를 거쳐야 한다');
   assert.ok(!html.includes('${shape.color}'), 'shape.color는 esc()를 거쳐야 한다');
 });
+
+// 이미지 회전: 각도는 0~360으로 맞춰 저장하고, 숫자가 아니면 무시한다
+test('image_rotate stores a normalized angle and ignores non-numbers', async () => {
+  const { kv } = installMocks();
+  await kv.set(kvKey('r1'), { strokes: [], notes: [], shapes: [],
+    images: [{ id: 'i1', src: 'data:image/png;base64,AAAA', x: 0, y: 0, w: 10, h: 10 }] });
+  const rotate = async rot => freshHandler(api('action'))(mockReq({ body: { roomId: 'r1', userId: 'u1',
+    action: { type: 'image_rotate', imageId: 'i1', rot } } }), mockRes());
+
+  await rotate(450);
+  assert.equal((await kv.get(kvKey('r1'))).images[0].rot, 90);
+  await rotate(-30);
+  assert.equal((await kv.get(kvKey('r1'))).images[0].rot, 330);
+  await rotate('90');
+  assert.equal((await kv.get(kvKey('r1'))).images[0].rot, 330);
+  await rotate(360);
+  assert.equal((await kv.get(kvKey('r1'))).images[0].rot, undefined);
+});
