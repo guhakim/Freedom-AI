@@ -382,7 +382,7 @@ test('join returns 500 when the room state cannot be read, instead of serving a 
 // 회귀 테스트: 이미지·도형 개수 한도를 넘으면 조용히 버리고 ok만 돌려줬다. 클라이언트에는
 // 한도 검사가 아예 없어서, 사용자는 화면에 그려진 것을 보고 작업을 이어가다 새로고침하면
 // 그 항목만 사라진 것을 발견했다.
-test('image_add and shape_add report the cap instead of dropping the item with ok:true', async () => {
+test('image_add has no count cap; shape_add reports the cap instead of dropping the item with ok:true', async () => {
   const { kv } = installMocks();
   const img = i => ({ id: `i${i}`, src: 'data:image/png;base64,AAAA', x: 0, y: 0, w: 10, h: 10 });
   await kv.set(kvKey('r1'), {
@@ -394,8 +394,9 @@ test('image_add and shape_add report the cap instead of dropping the item with o
   const ri = mockRes();
   await freshHandler(api('action'))(mockReq({ body: { roomId: 'r1', userId: 'u1',
     action: { type: 'image_add', image: img(99) } } }), ri);
-  assert.equal(ri.body.rejected, 'image_limit');
-  assert.equal((await kv.get(kvKey('r1'))).images.length, 20);
+  // 이미지는 개수 제한이 없다 — 21번째도 저장된다
+  assert.equal(ri.body.rejected, undefined);
+  assert.equal((await kv.get(kvKey('r1'))).images.length, 21);
 
   const rs = mockRes();
   await freshHandler(api('action'))(mockReq({ body: { roomId: 'r1', userId: 'u1',
