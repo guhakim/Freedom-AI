@@ -1418,10 +1418,22 @@
 </script>
 
 <script>
+function faVisitorId() {
+  // 순방문자 집계용 무작위 ID. 이 브라우저에 한 번 만들어 두고 계속 쓴다 (개인정보 아님).
+  try {
+    let id = localStorage.getItem('fa_vid');
+    if (!id) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
+      localStorage.setItem('fa_vid', id);
+    }
+    return id;
+  } catch { return undefined; }
+}
+
 fetch('/api/stats', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ page: 'index' }),
+  body: JSON.stringify({ page: 'index', vid: faVisitorId() }),
 }).catch(() => {});
 
 document.querySelector('.btn-ghost').addEventListener('click', () => {

@@ -73,8 +73,8 @@ test('POST increments a per-day counter, and GET returns dailyStats newest-first
 
   assert.equal(res.statusCode, 200);
   assert.equal(await kv.get(`fa:stats:daily:${kstToday}`), 2);
-  assert.deepEqual(res.body.dailyStats[0], { date: kstToday, count: 2 });
-  assert.deepEqual(res.body.dailyStats[1], { date: '2020-01-01', count: 5 });
+  assert.deepEqual(res.body.dailyStats[0], { date: kstToday, count: 2, visitors: 0 });
+  assert.deepEqual(res.body.dailyStats[1], { date: '2020-01-01', count: 5, visitors: 0 });
 
   delete process.env.ADMIN_STATS_KEY;
 });
@@ -121,7 +121,37 @@ test('GET always includes today in dailyStats even with zero visits so far, inst
   await handler(mockReq({ method: 'GET', headers: { 'x-admin-key': 'right-key' } }), res);
 
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(res.body.dailyStats[0], { date: kstToday, count: 0 });
+  assert.deepEqual(res.body.dailyStats[0], { date: kstToday, count: 0, visitors: 0 });
+
+  delete process.env.ADMIN_STATS_KEY;
+});
+
+// 회귀 테스트: 페이지뷰는 새로고침마다 늘어 "몇 명이 왔는지"를 알 수 없었다. 같은 브라우저
+// ID로 여러 번 들어와도 순방문자는 1명이어야 하고, 이상한 값(개인정보·긴 문자열)은 버린다.
+test('visitors counts each browser ID once, per total/day/month, and ignores invalid IDs', async () => {
+  const { kv } = installMocks();
+  const handler = freshHandler(STATS);
+  process.env.ADMIN_STATS_KEY = 'right-key';
+  const kstToday = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+  for (const body of [
+    { page: 'index', vid: 'aaaaaaaa-1111' },
+    { page: 'app', vid: 'aaaaaaaa-1111' },
+    { page: 'index', vid: 'bbbbbbbb-2222' },
+    { page: 'index' },
+    { page: 'index', vid: 'someone@example.com' },
+  ]) {
+    await handler(mockReq({ method: 'POST', body }), mockRes());
+  }
+
+  const res = mockRes();
+  await handler(mockReq({ method: 'GET', headers: { 'x-admin-key': 'right-key' } }), res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.pageviews, 5);
+  assert.equal(res.body.visitors, 2);
+  assert.deepEqual(res.body.dailyStats[0], { date: kstToday, count: 5, visitors: 2 });
+  assert.equal(res.body.monthlyStats.find(m => m.month === kstToday.slice(0, 7)).visitors, 2);
 
   delete process.env.ADMIN_STATS_KEY;
 });

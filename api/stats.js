@@ -43,6 +43,22 @@ module.exports = async (req, res) => {
       } catch (e) {
         console.error('stats: daily counter failed', e);
       }
+      // 순방문자(사람 단위) 집계. 페이지뷰는 새로고침할 때마다 늘어서 "몇 명이 왔나"를 알 수
+      // 없었다. 브라우저가 처음 들어올 때 만든 무작위 ID(localStorage)를 집합에 넣어, 같은
+      // 브라우저는 몇 번을 열어도 한 명으로 센다. 개인정보가 아닌 무작위 값만 받는다.
+      const vid = typeof req.body?.vid === 'string' && /^[A-Za-z0-9-]{8,64}$/.test(req.body.vid) ? req.body.vid : null;
+      if (vid) {
+        try {
+          const kstDate = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+          await kv.sadd('fa:stats:visitors', vid);
+          await kv.sadd(`fa:stats:visitors:${kstDate}`, vid);
+          await kv.sadd(`fa:stats:visitors:${kstDate.slice(0, 7)}`, vid);
+          // 일별 집합은 최근 30일만 보여주므로 40일 뒤 지워 저장 공간이 계속 늘지 않게 한다.
+          await kv.expire(`fa:stats:visitors:${kstDate}`, 40 * 24 * 60 * 60);
+        } catch (e) {
+          console.error('stats: visitor counter failed', e);
+        }
+      }
     }
     return res.status(204).end();
   }
@@ -53,16 +69,17 @@ module.exports = async (req, res) => {
     if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
 
     if (!kvOk) {
-      return res.json({ kvConnected: false, users: 0, pageviews: 0, pageviewsIndex: 0, pageviewsApp: 0, dailyStats: [], monthlyStats: [] });
+      return res.json({ kvConnected: false, users: 0, visitors: 0, pageviews: 0, pageviewsIndex: 0, pageviewsApp: 0, dailyStats: [], monthlyStats: [] });
     }
     try {
-      const [users, userEmails, pageviews, pageviewsIndex, pageviewsApp, dailyDates] = await Promise.all([
+      const [users, userEmails, pageviews, pageviewsIndex, pageviewsApp, dailyDates, visitors] = await Promise.all([
         kv.scard('fa:stats:users'),
         kv.smembers('fa:stats:users'),
         kv.get('fa:stats:pageviews'),
         kv.get('fa:stats:pageviews:index'),
         kv.get('fa:stats:pageviews:app'),
         kv.smembers('fa:stats:daily:dates'),
+        kv.scard('fa:stats:visitors'),
       ]);
 
       // 알려진 모든 날짜의 카운트를 한 번에 읽어서(daily 표시용 + monthly 합산용 공용)
@@ -80,6 +97,10 @@ module.exports = async (req, res) => {
       if (!dailyStats.some(d => d.date === todayKst)) {
         dailyStats = [{ date: todayKst, count: 0 }, ...dailyStats].slice(0, 30);
       }
+      // 날짜·월마다 순방문자 수도 붙인다 (집계를 추가하기 전 날짜는 0).
+      dailyStats = await Promise.all(dailyStats.map(async d => ({
+        ...d, visitors: Number(await kv.scard(`fa:stats:visitors:${d.date}`)) || 0,
+      })));
 
       // 월별은 일별 값을 월 단위(앞 7글자 "YYYY-MM")로 합산해서 계산 — 최근 12개월.
       const monthlyMap = new Map();
@@ -91,10 +112,14 @@ module.exports = async (req, res) => {
         .sort((a, b) => b[0].localeCompare(a[0]))
         .slice(0, 12)
         .map(([month, count]) => ({ month, count }));
+      for (const m of monthlyStats) {
+        m.visitors = Number(await kv.scard(`fa:stats:visitors:${m.month}`)) || 0;
+      }
 
       return res.json({
         kvConnected: true,
         users: users || 0,
+        visitors: Number(visitors) || 0,
         userEmails: (userEmails || []).sort(),
         pageviews: Number(pageviews) || 0,
         pageviewsIndex: Number(pageviewsIndex) || 0,
