@@ -89,8 +89,6 @@ html[lang="ja"] { --font-body: 'Noto Sans JP', 'Noto Sans KR', sans-serif; }
 html[lang="ja"] body { word-break: normal; line-break: strict; }
 
 /* ── 카카오 애드핏 ── 채워지기 전(ins가 display:none)에는 높이가 0이라 빈칸이 남지 않는다 */
-/* 본문 아래 한 줄: 300×250을 가운데 정렬로 나란히, 좁은 화면에서는 아래로 쌓인다 */
-.ad-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; max-width: 1000px; box-sizing: border-box; margin: 0 auto; padding: 0 16px 48px; }
+/* 본문 아래 2×2: 300×250 4개를 가운데 정렬로 모아 두고, 좁은 화면에서는 한 줄씩 쌓인다 */
+.ad-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; max-width: 680px; box-sizing: border-box; margin: 0 auto; padding: 0 16px 48px; }
 .ad-cell { width: 300px; }
-/* 글 위쪽 광고 1개 (첫 화면 안) — 아래 ad-row 3개와 합쳐 페이지당 4개 */
-.ad-inline { display: flex; justify-content: center; min-height: 250px; margin: 8px 0 28px; }
