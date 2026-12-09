@@ -30,7 +30,8 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 
 // ── 카카오 애드핏 ──
 // 광고는 모두 300×250이고, 본문 아래(푸터 위)에 한 줄로 가운데 정렬해 나란히 둔다. 본문 사이에는 넣지 않는다.
-// 한 페이지에 3개 — 같은 단위가 한 페이지에 두 번 나오지 않게 페이지마다 돌려 쓴다.
+// 한 페이지에 4개(애드핏 한도) — 2×2로 모아 둔다. 같은 단위가 한 페이지에 두 번 나오지 않게 페이지마다 돌려 쓴다.
+// 예전에 글 소개 문단 바로 아래에도 1개를 넣었더니 글을 읽는 흐름을 끊어서 모두 아래로 내렸다.
 // 개인정보처리방침·이용약관에는 광고를 달지 않는다.
 const ADFIT_RECT = [
   'DAN-2zvZLKdgoZyxejRz', 'DAN-2tj2Kg29rpfyO8zL', 'DAN-s2q9FJ9e6n4qPEUA', 'DAN-dSAYjJO6UExo9Pkr',
@@ -40,7 +41,7 @@ const ADFIT_RECT = [
 ];
 const NO_ADS = new Set(['privacy.html', 'terms.html']);
 const AD_ORDER = ['guide.html', 'faq.html', 'blog.html']; // 나머지(블로그 글)는 뒤에 이어 붙는다
-const ADS_PER_PAGE = 3;
+const ADS_PER_PAGE = 4;
 const rect = (unit) => `  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="${unit}" data-ad-width="300" data-ad-height="250"></ins></div>`;
 
 // 본문 아래 광고 줄 (main 밖, 푸터 바로 위)
