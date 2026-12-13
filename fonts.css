@@ -1,5 +1,8 @@
 /* 폰트 정의 — index.html과 app.html이 함께 쓴다 (따로 받아두면 브라우저가 캐시한다)
 
+   이 파일은 브라우저에 1시간 캐시된다(vercel.json). 내용을 바꾸면 모든 페이지와 tools/build-pages.js의
+   fonts.css?v=숫자도 올려야 한다 — 안 그러면 다시 온 방문자는 새 HTML에 옛 폰트 정의를 쓴다.
+
    본문 폰트는 각 페이지에서 CSS 변수 --font-body로 지정한다:
      한국어·영어 → 'Noto Sans KR', 'Noto Sans JP'
      일본어      → 'Noto Sans JP', 'Noto Sans KR'   (한자 모양이 한국어판과 다르다)

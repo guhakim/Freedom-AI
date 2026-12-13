@@ -106,7 +106,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${lang === 'ja' ? 'Noto+Sans+JP' : 'Noto+Sans+KR'}:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="${root}fonts.css">
+<link rel="stylesheet" href="${root}fonts.css?v=2">
 <link rel="stylesheet" href="${root}pages.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>${ld}
 </head>
