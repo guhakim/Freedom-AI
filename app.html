@@ -1047,7 +1047,17 @@ function applyLang(lang) {
 const tr = (ko, en, ja) => window._faLang === 'en' ? en : window._faLang === 'ja' ? ja : ko;
 window._faT = tr;
 
-try { window._faLang = store.getItem('fa_lang') || 'ko'; } catch (e) { window._faLang = 'ko'; }
+// 처음 보여줄 언어: 주소의 ?lang= → 전에 고른 언어 → 브라우저 언어(한국어·일본어가 아니면 영어).
+// 랜딩 페이지(index.html)의 firstLang()과 같은 규칙 — 한쪽을 바꾸면 다른 쪽도 바꿀 것.
+function firstLang() {
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(asked)) return asked;
+  try { const s = store.getItem('fa_lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+  if (/bot|crawl|spider|slurp|yeti/i.test(navigator.userAgent)) return 'ko';
+  const b = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+  return LANGS.includes(b) ? b : 'en';
+}
+window._faLang = firstLang();
 document.addEventListener('DOMContentLoaded', () => {
   applyLang(window._faLang);
   document.getElementById('lang-toggle')?.addEventListener('click', () => {

@@ -101,7 +101,8 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url(lang)}">
-<meta property="og:image" content="${SITE}/logo.png">
+<meta property="og:image" content="${SITE}/og-image${lang === 'ko' ? '' : '-' + lang}.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${root}logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
