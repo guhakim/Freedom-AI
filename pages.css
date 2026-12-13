@@ -33,7 +33,7 @@ a { color: inherit; }
 }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .logo img { width: 30px; height: 30px; object-fit: contain; }
-.logo span { font-family: 'KOTRA Bold', serif; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.logo span { font-family: 'Archivo Black', 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
 .site-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
 .site-nav a { text-decoration: none; font-size: 15px; color: var(--ink2); }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
