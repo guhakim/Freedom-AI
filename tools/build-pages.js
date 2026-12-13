@@ -101,7 +101,9 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url(lang)}">
-<meta property="og:image" content="${SITE}/logo.png">
+${lang === 'ko' // 공유 이미지의 글자가 한국어라 한국어 페이지에만 쓴다
+    ? `<meta property="og:image" content="${SITE}/og-image.png">\n<meta name="twitter:card" content="summary_large_image">`
+    : `<meta property="og:image" content="${SITE}/logo.png">`}
 <link rel="icon" type="image/png" href="${root}logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
