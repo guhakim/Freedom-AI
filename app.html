@@ -30,7 +30,7 @@
 
   /* 본문 폰트를 한 곳에서 바꿀 수 있게 변수로 둔다. 한글·한자·가나를 한 폰트가 모두 담도록
      언어별로 하나씩 쓴다 — 한자는 한국어와 일본어의 글자 모양이 달라 합치지 않는다.
-     로고는 KOTRA Bold 그대로. (예전 본문 폰트를 바꾼 경위는 fonts.css 주석 참고) */
+     로고는 Archivo Black. (예전 본문 폰트를 바꾼 경위는 fonts.css 주석 참고) */
   :root { --font-body: 'Noto Sans KR', 'Noto Sans JP', sans-serif; }
   html[lang="ja"] { --font-body: 'Noto Sans JP', 'Noto Sans KR', sans-serif; }
 
@@ -119,7 +119,7 @@
     padding:7px 14px; display:flex; align-items:center; gap:3px;
     box-shadow:0 4px 24px rgba(14,14,13,.08); white-space:nowrap; }
 
-  .topbar-logo { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:700; font-family:'KOTRA Bold',sans-serif; color:var(--ink); letter-spacing:-.02em;
+  .topbar-logo { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:700; font-family:'Archivo Black','Noto Sans KR',sans-serif; color:var(--ink); letter-spacing:-.02em;
     padding-right:10px; border-right:.5px solid rgba(14,14,13,.12); margin-right:6px;
     cursor:grab; user-select:none; }
 
@@ -444,9 +444,9 @@
   .name-modal-inner { background:var(--white); border-radius:20px;
     padding:36px 32px; width:340px; max-width:90vw;
     box-shadow:0 24px 64px rgba(14,14,13,.18); text-align:center; }
-  /* 로그인·프로젝트 이름 창의 제목은 랜딩 헤더 로고와 같게(F 마크 + KOTRA Bold) */
+  /* 로그인·프로젝트 이름 창의 제목은 랜딩 헤더 로고와 같게(F 마크 + Archivo Black) */
   .name-modal-logo { display:flex; align-items:center; justify-content:center; gap:10px;
-    font-family:'KOTRA Bold',sans-serif; font-size:24px; font-weight:700; color:var(--ink);
+    font-family:'Archivo Black','Noto Sans KR',sans-serif; font-size:24px; font-weight:700; color:var(--ink);
     letter-spacing:-.02em; margin-bottom:8px; }
   .name-modal-logo img { width:30px; height:30px; display:block; }
   .name-modal-sub { font-size:14px; font-weight:500; color:var(--ink2); margin-bottom:24px; }
