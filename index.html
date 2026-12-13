@@ -1490,9 +1490,18 @@ document.querySelector('.btn-ghost').addEventListener('click', () => {
   // 스크립트 안에서 쓰는 문구(토스트·문의 폼 안내)도 같은 언어를 따라가게 하는 헬퍼
   window._faT = (ko, en, ja) => window._faLang === 'en' ? en : window._faLang === 'ja' ? ja : ko;
 
-  let saved = 'ko';
-  try { saved = localStorage.getItem('fa_lang') || 'ko'; } catch (e) {}
-  applyLang(saved);
+  // 처음 보여줄 언어: 주소의 ?lang= → 전에 고른 언어 → 브라우저 언어(한국어·일본어가 아니면 영어).
+  // 검색 로봇은 브라우저 언어가 늘 영어라, 이 한국어 주소가 영어로 색인되지 않게 한국어로 둔다.
+  // app.html에도 같은 규칙이 있다 — 한쪽을 바꾸면 다른 쪽도 바꿀 것.
+  function firstLang() {
+    const asked = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(asked)) return asked;
+    try { const s = localStorage.getItem('fa_lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+    if (/bot|crawl|spider|slurp|yeti/i.test(navigator.userAgent)) return 'ko';
+    const b = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+    return LANGS.includes(b) ? b : 'en';
+  }
+  applyLang(firstLang());
 
   document.getElementById('lang-toggle')?.addEventListener('click', () => {
     applyLang(LANGS[(LANGS.indexOf(window._faLang) + 1) % LANGS.length]);

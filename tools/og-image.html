@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<!-- 링크 미리보기 이미지(og-image.png, 1200x630)의 원본. 고치면 이 화면을 1200x630으로 다시 캡처해 og-image.png를 바꾼다. -->
+<!-- 링크 미리보기 이미지(og-image.png, 1200x630)의 원본.
+     ?lang=en, ?lang=ja를 붙이면 og-image-en.png, og-image-ja.png용 화면이 된다. 고치면 1200x630으로 다시 캡처한다. -->
 <html lang="ko"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+JP:wght@500;700;900&display=block">
 <link rel="stylesheet" href="../fonts.css?v=2">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -26,4 +27,8 @@ svg.l{position:absolute;left:0;top:0}
 <div class="n" style="left:800px;top:390px;background:#a9f5cd;transform:rotate(2deg)">다 같이<br>정리하기</div>
 <div class="c" style="left:1080px;top:236px"><svg width="30" height="34" viewBox="0 0 30 34"><path d="M2 2 L28 18 L15 20 L9 32 Z" fill="#7c4dff" stroke="#fff" stroke-width="2"/></svg><i style="background:#7c4dff">지영</i></div>
 <div class="c" style="left:1030px;top:526px"><svg width="30" height="34" viewBox="0 0 30 34"><path d="M2 2 L28 18 L15 20 L9 32 Z" fill="#e5484d" stroke="#fff" stroke-width="2"/></svg><i style="background:#e5484d">민수</i></div>
-</body></html>
+<script>
+const T={en:{h:'Think <b>together</b><br>in one space',p:'Free real-time whiteboard<span>Starts in your browser, no install</span>',n:['Collect<br>ideas','Sort them<br>together'],c:['Emma','Leo'],z:84,f:"'Noto Sans KR'"},
+ja:{h:'アイデアを<b>一緒に</b><br>描く空間',p:'無料のリアルタイム共同ホワイトボード<span>インストール不要、ブラウザですぐ開始</span>',n:['アイデアを<br>集める','みんなで<br>整理する'],c:['ゆい','そうた'],z:74,f:"'Noto Sans JP'"}}[new URLSearchParams(location.search).get('lang')];
+if(T){const q=s=>document.querySelectorAll(s);document.body.style.fontFamily=T.f;q('h1')[0].innerHTML=T.h;q('h1')[0].style.fontSize=T.z+'px';q('p')[0].innerHTML=T.p;T.n.forEach((t,i)=>q('.n')[i].innerHTML=t);q('.c')[0].style.left='1050px';q('h1 b')[0].style.padding='2px 22px 8px';T.c.forEach((t,i)=>q('.c i')[i].textContent=t)}
+</script></body></html>
