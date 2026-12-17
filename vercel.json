@@ -45,7 +45,10 @@
     }
   ],
   "redirects": [
-    { "source": "/lib/:path*", "destination": "/", "permanent": false }
+    { "source": "/lib/:path*", "destination": "/", "permanent": false },
+    { "source": "/blog", "destination": "/blog.html", "permanent": true },
+    { "source": "/en/blog", "destination": "/en/blog.html", "permanent": true },
+    { "source": "/ja/blog", "destination": "/ja/blog.html", "permanent": true }
   ],
   "rewrites": [
     { "source": "/", "destination": "/index.html" }

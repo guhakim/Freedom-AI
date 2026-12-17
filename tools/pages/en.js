@@ -160,7 +160,7 @@ const pages = [
 <ul>
   <li><strong>Google AdSense</strong>: Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and other sites on the Internet.</li>
   <li>You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google Ads Settings</a>, and opt out of third-party vendors’ cookies for personalized advertising at <a href="https://www.aboutads.info/choices" rel="noopener" target="_blank">www.aboutads.info</a>.</li>
-  <li>We also show <strong>Kakao AdFit</strong> and <strong>Coupang Partners</strong> ads, and may receive a commission through Coupang Partners.</li>
+  <li>We also show <strong>Kakao AdFit</strong> ads.</li>
 </ul>
 <p>We use browser storage (localStorage) to remember display settings such as your language. This information stays on your device.</p>
 
