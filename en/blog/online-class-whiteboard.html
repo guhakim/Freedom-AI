@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'en', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/online-class-whiteboard.html' + location.hash);
+})();
+</script>
+<title>How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On | Freedom AI</title>
+<meta name="description" content="An online class that only shares a screen turns students into spectators. Here is how to design a lesson around one canvas shared with your students, plus three activities you can use right away.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/en/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/online-class-whiteboard.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On">
+<meta property="og:description" content="An online class that only shares a screen turns students into spectators. Here is how to design a lesson around one canvas shared with your students, plus three activities you can use right away.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/en/blog/online-class-whiteboard.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On","description":"An online class that only shares a screen turns students into spectators. Here is how to design a lesson around one canvas shared with your students, plus three activities you can use right away.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/en/blog/online-class-whiteboard.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="../guide.html">User guide</a>
+    <a href="../blog.html" aria-current="page">Blog</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../../app.html" class="cta">Get started</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">Education</span>
+<h1>How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">The most common scene in an online class is a teacher clicking through slides while students listen with their cameras off. Ask a question, get silence, and the lesson quickly turns into a lecture video. Build in moments where students write and move things themselves, and the mood changes. The key is to stop showing your screen and instead bring everyone onto the same canvas.</p>
+
+<h2>Before class: divide the canvas like a classroom</h2>
+<p>A classroom has a blackboard, group desks and a bulletin board, each in its own place. If you divide the canvas the same way, students never have to wonder where to write what.</p>
+<ul>
+  <li><strong>Top left — today’s goal</strong>: One sentence only, such as “I can explain adding fractions with a picture.”</li>
+  <li><strong>Center — teacher area</strong>: Explanatory diagrams and worked examples go here. Tell students up front that this zone is look-only.</li>
+  <li><strong>Right — group area</strong>: Draw one rectangle per group and write each group’s name on its box.</li>
+  <li><strong>Bottom — question board</strong>: A place where students who find it hard to raise a hand can stick a sticky note with their question.</li>
+</ul>
+<p>Because the canvas is infinite, you can leave generous space and never run out of room. In fact, leaving wide gaps between group boxes keeps students from accidentally touching each other’s work.</p>
+<div class="tip"><p>If the class is new to the tool, spend the first five minutes on one task: write your name on a sticky note and stick it in your group’s box. Most students pick up the tools by doing, with no separate tutorial.</p></div>
+
+<h2>Activity 1. Surface what they think: one-minute sticky notes</h2>
+<p>At the start of a new unit, give students one minute to write whatever comes to mind when they hear a key word. There is no right answer, so the pressure is low, and you can see at a glance what students already know and what they have wrong.</p>
+<p>Drag the notes into clusters as you talk through them — “this is right, this is something we will check today” — and you have your introduction.</p>
+
+<h2>Activity 2. Group problem-solving: drawing together in one box</h2>
+<p>Give each group one problem and have them work out the solution with the pen in their own box. Since everyone’s cursor is visible in real time, you can tell right away who is participating and who has stalled. Jump to a stalled group’s box and leave a quick note — “looks like you got stuck here” — and it is much faster than visiting breakout rooms one by one.</p>
+<p>When the solutions are done, have groups swap boxes. Even just leaving a sticky note next to another group’s work with “one thing I liked, one thing I wonder” creates a real chance to learn from each other.</p>
+
+<h2>Activity 3. Wrap-up: exit cards</h2>
+<p>Three minutes before the end, make three boxes next to the question board: <strong>What I learned today</strong>, <strong>What is still confusing</strong> and <strong>What I want to know more about</strong>. If each student sticks one note in each box before leaving, you have the most accurate material available for planning the next lesson.</p>
+
+<h2>After class: leave the board as it is</h2>
+<p>Don’t erase the board when class ends. Save it as a PNG and post it to the class bulletin board. For absent students it works as a summary of the lesson, and for you it is a record of how students’ thinking changed. Opening the next class with a quick look at the previous board also makes review feel natural.</p>
+
+<h2>Common problems and how to handle them</h2>
+<ul>
+  <li><strong>A student doodling as a joke</strong>: Before the activity, write a rule at the very top of the board: “Write only inside your own group’s box.” When a rule is visible, more students follow it.</li>
+  <li><strong>A student who isn’t participating</strong>: Set up small named sticky-note slots inside each group box in advance. An empty slot stands out, and students often fill it themselves.</li>
+  <li><strong>The screen gets cluttered</strong>: Each time an activity ends, push that area off to the side and start in a fresh area. That is exactly what an infinite canvas is good for.</li>
+</ul>
+<div class="next">Next → <a href="customer-journey-map.html">Mapping the Customer Journey with 30 Sticky Notes</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7umI7PdQvGYewDxt" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-Yoidneee4sSOdfKA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nepiosXHET32MTCn" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="Site links">
+      <a href="../../">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

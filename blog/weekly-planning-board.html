@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ko', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../' + dirs[want] + 'blog/weekly-planning-board.html' + location.hash);
+})();
+</script>
+<title>일주일을 한 장에 — 혼자 쓰는 주간 계획 보드 | Freedom AI</title>
+<meta name="description" content="협업 도구는 팀만 쓰는 게 아닙니다. 할 일 목록 앱으로는 잘 안 보이던 일주일의 흐름을 캔버스 한 장에 펼치는 개인 주간 계획법을 소개합니다.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/weekly-planning-board.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="일주일을 한 장에 — 혼자 쓰는 주간 계획 보드">
+<meta property="og:description" content="협업 도구는 팀만 쓰는 게 아닙니다. 할 일 목록 앱으로는 잘 안 보이던 일주일의 흐름을 캔버스 한 장에 펼치는 개인 주간 계획법을 소개합니다.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/blog/weekly-planning-board.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../fonts.css?v=2">
+<link rel="stylesheet" href="../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"일주일을 한 장에 — 혼자 쓰는 주간 계획 보드","description":"협업 도구는 팀만 쓰는 게 아닙니다. 할 일 목록 앱으로는 잘 안 보이던 일주일의 흐름을 캔버스 한 장에 펼치는 개인 주간 계획법을 소개합니다.","inLanguage":"ko","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/blog/weekly-planning-board.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../" class="logo"><img src="../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="주 메뉴">
+    <a href="../guide.html">사용 가이드</a>
+    <a href="../blog.html" aria-current="page">블로그</a>
+    <a href="../faq.html">자주 묻는 질문</a>
+    <a href="../app.html" class="cta">시작하기</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">생산성</span>
+<h1>일주일을 한 장에 — 혼자 쓰는 주간 계획 보드</h1>
+<p class="meta">2026-12-17 · 읽는 데 6분</p>
+<p class="lead">할 일 목록 앱에는 해야 할 일이 차곡차곡 쌓이지만, 그 일들이 일주일 안에 어떻게 배치되는지는 잘 보이지 않습니다. 목요일에 몰린 일, 아무것도 없는 수요일 오후 같은 것들이요. 캔버스에 일주일을 가로로 펼쳐 두면 할 일이 “목록”이 아니라 “지도”가 됩니다.</p>
+
+<h2>보드 구성: 세 줄이면 충분하다</h2>
+<p>캔버스에 월요일부터 일요일까지 일곱 칸을 가로로 그리고, 그 위아래로 두 영역을 더 만듭니다.</p>
+<ul>
+  <li><strong>맨 위 — 이번 주에 꼭 끝낼 세 가지</strong>: 세 개를 넘기지 않는 것이 핵심입니다.</li>
+  <li><strong>가운데 — 요일 칸</strong>: 일정과 할 일 포스트잇을 붙이는 곳입니다.</li>
+  <li><strong>맨 아래 — 대기실</strong>: 언젠가 할 일, 떠오른 아이디어를 일단 던져 두는 곳입니다.</li>
+</ul>
+
+<h2>일요일 저녁 15분: 계획 세우기</h2>
+<ol>
+  <li><strong>머릿속 비우기 (5분)</strong>: 떠오르는 일을 전부 포스트잇에 적어 대기실에 던집니다. 크기나 순서는 신경 쓰지 않습니다.</li>
+  <li><strong>세 가지 고르기 (3분)</strong>: 대기실에서 이번 주에 끝나면 가장 마음이 가벼워질 일 세 개를 골라 맨 위로 올립니다.</li>
+  <li><strong>요일에 배치하기 (7분)</strong>: 세 가지 일을 작은 단계로 나눠 요일 칸에 붙입니다. 이미 잡힌 약속은 다른 색 포스트잇으로 먼저 붙여 두면 빈 시간이 눈에 들어옵니다.</li>
+</ol>
+<div class="tip"><p>포스트잇 색을 정해 두면 보드가 한눈에 읽힙니다. 예를 들어 노랑은 일, 초록은 운동과 건강, 분홍은 약속. 한 주가 끝났을 때 어떤 색이 많았는지가 그 주의 모습입니다.</p></div>
+
+<h2>평일 아침 2분: 오늘 칸만 본다</h2>
+<p>아침에는 보드 전체를 보지 말고 오늘 칸만 확대해서 봅니다. 핀치 줌으로 오늘 칸을 화면에 꽉 차게 하면, 오늘 할 일만 남고 나머지는 시야에서 사라집니다. 끝낸 일은 펜으로 선을 긋거나 칸 밖으로 옮깁니다. 지우지 않는 게 좋습니다. 주말에 돌아볼 때 무엇을 했는지 보여야 하니까요.</p>
+<p>하루가 밀렸다면 남은 포스트잇을 다음 날 칸으로 끌어다 놓으면 됩니다. 이때 같은 포스트잇이 사흘 넘게 밀린다면, 그 일은 너무 크거나 사실 중요하지 않은 일일 가능성이 큽니다. 더 작게 쪼개거나 대기실로 돌려보내세요.</p>
+
+<h2>마감이 있는 일은 캘린더 할 일로</h2>
+<p>포스트잇은 자유롭게 옮길 수 있어서 좋지만, 날짜가 정해진 일은 놓치기 쉽습니다. 제출 마감, 공과금 납부처럼 날짜가 바뀌지 않는 일은 캘린더 할 일에 날짜를 지정해 따로 적어 두세요. 보드는 흐름을 보는 곳, 캘린더는 놓치면 안 되는 것을 지키는 곳으로 역할을 나누면 둘 다 가벼워집니다.</p>
+
+<h2>일요일에 하는 5분 돌아보기</h2>
+<p>새 주를 계획하기 전에 지난 보드를 보면서 세 가지만 확인합니다.</p>
+<ul>
+  <li>꼭 끝낼 세 가지 중 몇 개를 끝냈나</li>
+  <li>가장 많이 밀린 포스트잇은 무엇이었나</li>
+  <li>예상보다 시간이 오래 걸린 일은 무엇이었나</li>
+</ul>
+<p>지난 보드는 PNG로 저장해 두고 새 주는 옆으로 공간을 옮겨 시작합니다. 몇 주가 쌓이면 내가 한 주에 실제로 해낼 수 있는 양이 보이기 시작합니다. 계획을 잘 세우는 비결은 의지가 아니라 그 감각입니다.</p>
+<div class="next">다음 글 → <a href="mind-map-vs-canvas.html">마인드맵이 막힐 때 무한 캔버스로 생각을 정리하는 법</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nsZl5jT4YUxIqHls" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-pFF5398BxcsgB031" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-OUgljFHsAtvM4pSS" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="사이트 안내">
+      <a href="../">홈</a>
+      <a href="../guide.html">사용 가이드</a>
+      <a href="../blog.html">블로그</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
