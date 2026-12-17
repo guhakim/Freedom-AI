@@ -377,7 +377,7 @@ const posts = [
 
 <h2>Switching to free-form layout in three steps</h2>
 <h3>1. Cut the branches and keep only the sticky notes</h3>
-<p>Leave the mind map where it is, copy the sticky notes, and scatter them in empty space. Because the original stays intact and you can always go back, you can scatter them without worry. On an infinite canvas, this kind of “make another one next to it” work never runs into space limits.</p>
+<p>Leave the mind map where it is, and in the empty space beside it rewrite the ideas from the ends of its branches on new sticky notes, one per note, scattered loosely. The original map stays intact so you can always go back, and rewriting each idea sharpens it a little. On an infinite canvas, this kind of “make another one next to it” work never runs into space limits.</p>
 <h3>2. Group the close ones</h3>
 <p>This time, express relationships through distance instead of hierarchy. Move notes that feel related close together and they snap into place like magnets. There will be moments when ideas from different branches gather into one cluster, and that is exactly the connection a mind map could not show you.</p>
 <h3>3. Draw arrows between clusters</h3>
@@ -389,7 +389,7 @@ const posts = [
 <h2>Summary</h2>
 <ul>
   <li>Use a mind map to get ideas out, and free-form layout to connect them</li>
-  <li>When switching, don’t delete the original; copy it alongside and start from there</li>
+  <li>When switching, don’t delete the original; start fresh in the empty space beside it</li>
   <li>Express relationships with distance and arrows instead of hierarchy</li>
   <li>Where the arrows gather is the core</li>
 </ul>
@@ -423,7 +423,7 @@ const posts = [
 <ul>
   <li>Scroll through the board from start to finish once, checking for typos and missing boxes.</li>
   <li>In the entrance area, write “When you arrive, please stick a note with your name.” Early arrivals have something to do, and you can see right away who has joined.</li>
-  <li>Get a timer ready. Simply announcing the time remaining for each activity makes the session much tighter.</li>
+  <li>Have your phone timer ready. Simply announcing the time remaining for each activity makes the session much tighter.</li>
 </ul>
 
 <h2>During the workshop</h2>
@@ -446,7 +446,7 @@ const posts = [
 <h2>The next day</h2>
 <ul>
   <li>Save the board as a PNG and share it with participants. A single board reads far better than long meeting minutes.</li>
-  <li>Confirm the calendar to-dos were actually assigned to the right owners.</li>
+  <li>Confirm every decision made it into the calendar to-dos, with a date and the owner’s name written in.</li>
   <li>Read the participant feedback and note one thing to build into the next workshop’s schedule.</li>
 </ul>
 <div class="next">Next → <a href="story-mapping-mvp.html">Scoping Your First Version with a User Story Map</a></div>
@@ -480,7 +480,7 @@ const posts = [
 
 <h2>Step 3. Draw a line across</h2>
 <p>This is the heart of the story map. With the pen, draw one line across the entire map. Using only the features above the line, a user should be able to get from the far left to the far right. That is your first version.</p>
-<p>A conversation tends to come up when you draw the line. “AI background removal is what makes us different, so shouldn’t it be in the first version?” The test is a single question: without this feature, is there a step in the backbone that users cannot get through? If not, it goes below the line. In fact, Freedom AI started out with only the canvas, pen, sticky notes and real-time collaboration, and the AI features were layered on top later.</p>
+<p>A conversation tends to come up when you draw the line. “AI background removal is what makes us different, so shouldn’t it be in the first version?” The test is a single question: without this feature, is there a step in the backbone that users cannot get through? If not, it goes below the line. Freedom AI’s own roadmap is laid out the same way: the canvas, pen, sticky notes and real-time collaboration come first, and the AI features are the last layer on top.</p>
 <div class="tip"><p>Don’t draw just one line; draw a second and a third as well. When the promise “let’s put it in the second version” stays on the board, it is easier for the person who proposed a feature that moved below the line to accept it.</p></div>
 
 <h2>Step 4. Look for gaps</h2>
