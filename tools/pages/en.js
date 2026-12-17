@@ -219,6 +219,237 @@ const pages = [
 
 const posts = [
 {
+  file: 'blog/kanban-board-sticky-notes.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'A Kanban Board in Three Columns of Sticky Notes: A Workflow for Small Teams',
+  desc: 'If heavyweight project management tools feel like overkill for your small team, three columns (To Do, In Progress, Done) are enough. Here is how to build a kanban board on a canvas and the rules that keep it moving.',
+  body: `
+<span class="kicker">Work Management</span>
+<h1>A Kanban Board in Three Columns of Sticky Notes: A Workflow for Small Teams</h1>
+<p class="meta">2026-12-17 · 6 min read</p>
+<p class="lead">When a team of three or five adopts a full-blown project management tool, the story is usually the same. Everyone dutifully enters tasks for the first week, then the status in the tool drifts away from reality, and eventually nobody looks at it. Kanban is far simpler. Turn each piece of work into a card, and let everyone watch the cards flow from left to right. That is all there is to it.</p>
+
+<h2>Building the board: three columns are enough to start</h2>
+<p>Draw three tall rectangles side by side on the canvas and label each one at the top.</p>
+<ol>
+  <li><strong>To Do</strong> — work you have agreed to do but haven't touched yet</li>
+  <li><strong>In Progress</strong> — work someone is actively holding right now</li>
+  <li><strong>Done</strong> — work that is finished</li>
+</ol>
+<p>Write one task per sticky note. Keep it to just the “what” and the “who,” like “Fix login screen copy — Minji.” If a task needs a long explanation, it is usually several tasks in disguise. Split it in two.</p>
+<div class="tip"><p>Assign each person a sticky note color and you can see at a glance who is carrying what. If one color dominates the In Progress column, that person is overloaded.</p></div>
+
+<h2>Rule 1. Put a limit on the In Progress column</h2>
+<p>Surprisingly, the most important kanban rule is just this one: decide how many cards can sit in In Progress at once. A common starting point is the number of team members plus one. For a team of three, that means four cards.</p>
+<p>Without a limit, everyone starts new work and nobody finishes anything. With a limit, the moment you want to start something new you have to ask, “The column is full, so what can I finish first?” That one question changes a team's speed.</p>
+<p>Write the number big next to the column title, something like “Max 4.” A rule only gets followed when people can see it.</p>
+
+<h2>Rule 2. Mark blocked work</h2>
+<p>If a task is waiting on someone else's answer or on a decision, leave it in In Progress and stick a second note in a different color right beside it saying why it is stuck, such as “Waiting on final design” or “Waiting for vendor reply.” When the card moves, move this “blocker note” with it.</p>
+<p>If a blocker note stays up for more than three days, it is no longer one person's problem. It is something the team should solve together. Make it the first item at your next short meeting.</p>
+
+<h2>Rule 3. Ten minutes a day, starting from the right</h2>
+<p>Once a day, spend about ten minutes with everyone on the board talking briefly. The order matters here. Don't start with the To Do column. Start from the <strong>right, with the cards closest to done</strong>.</p>
+<ul>
+  <li>“This card is almost finished. Can we close it today? Do you need help?”</li>
+  <li>“Who can unblock the cards with blocker notes?”</li>
+  <li>“If there's room in In Progress, which card should we pull in from To Do?”</li>
+</ul>
+<p>This is much shorter than going around the room reporting what everyone did yesterday, and the conversation naturally leans toward finishing work. Because you can watch other people's cursors move cards around the board in real time, there is almost no need to explain status out loud.</p>
+
+<h2>When the board grows</h2>
+<p>After a few weeks you will want to add more columns. Only split the places where work actually lingers. If many tasks sit waiting for review, for example, add a <strong>Review</strong> column between In Progress and Done. More columns do not mean better management. Every column you add should make it easier to see where cards get stuck.</p>
+<p>When the Done column fills up, save the board as a PNG once a week and clear out the finished cards. After a few weeks of saved images, you will start to see how much your team can realistically finish in a week.</p>
+
+<h2>Summary</h2>
+<ul>
+  <li>Start with three columns: To Do, In Progress, Done.</li>
+  <li>One task per sticky note, with only the “what” and the “who.”</li>
+  <li>Set a maximum for the In Progress column and write it large.</li>
+  <li>Give blocked work a note that says why.</li>
+  <li>Spend ten minutes a day, starting with the cards closest to done.</li>
+</ul>
+<div class="next">Next → <a href="impact-effort-matrix.html">Prioritizing Ideas with an Impact-Effort Matrix</a></div>
+`},
+{
+  file: 'blog/impact-effort-matrix.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'Prioritizing Ideas with an Impact-Effort Matrix',
+  desc: 'If brainstorming left you with a pile of ideas and no clear starting point, a simple four-box grid is all you need. Here is how to place ideas by impact and effort, and the common traps to avoid.',
+  body: `
+<span class="kicker">Decision Making</span>
+<h1>Prioritizing Ideas with an Impact-Effort Matrix</h1>
+<p class="meta">2026-12-17 · 6 min read</p>
+<p class="lead">Idea-gathering meetings are fun. The trouble comes right after. Put forty sticky notes in front of a group, ask “So where do we start?” and the room goes quiet, because every idea looks pretty good. The impact-effort matrix turns that one hard question into two easier ones: “How much will this change things?” and “How much will it cost us to do?”</p>
+
+<h2>Drawing the matrix</h2>
+<p>Draw a large cross on the canvas. With the pen tool, draw one horizontal and one vertical line, then label the top of the vertical axis <strong>High impact</strong> and the right end of the horizontal axis <strong>High effort</strong>. That gives you four boxes.</p>
+<ul>
+  <li><strong>Top left — Quick wins</strong>: high impact, low effort. Do these first.</li>
+  <li><strong>Top right — Big bets</strong>: high impact, high effort. Plan them and tackle them in stages.</li>
+  <li><strong>Bottom left — Fill-ins</strong>: low impact, low effort. Handle them when you have spare time.</li>
+  <li><strong>Bottom right — Skip</strong>: low impact, high effort. Let them go without regret.</li>
+</ul>
+<p>Once each box has a name, the fate of an idea is clear the moment you place it.</p>
+
+<h2>The placement order: one axis at a time</h2>
+<p>If you try to sort ideas straight into the four boxes, the discussion drags on, because people are weighing both criteria at once. Settle one axis at a time instead.</p>
+<h3>1. Start with effort</h3>
+<p>Line up all the idea notes along the horizontal axis, moving low-effort ideas to the left and high-effort ones to the right. The people who will actually do the work know effort best, so give extra weight to developers and owners at this stage.</p>
+<h3>2. Then decide impact</h3>
+<p>Leave each note's horizontal position alone and move them only up or down. Notes likely to change things a lot for customers or the team go up, and smaller ones go down. Here, the opinions of the people closest to customers matter most.</p>
+<p>Splitting it this way cuts down on arguments where “but it's easy” and “but it's important” get tangled together. Each question gets answered at a different time, through different eyes.</p>
+<div class="tip"><p>If several notes describe similar ideas, move them together, stick them in one cluster, and then place the cluster. That saves you from evaluating the same idea twice.</p></div>
+
+<h2>Three common traps</h2>
+<ul>
+  <li><strong>Everything piles up at the top</strong>: your own ideas always look important. Cap the top row, for example “only five notes up here,” so people have to compare.</li>
+  <li><strong>Underestimating effort</strong>: ideas that come with “it's simple, right?” tend to hide the most work. Ask the owner something concrete, like “Can you finish this in a day?”</li>
+  <li><strong>Refusing to let go of the bottom right</strong>: don't delete the ideas you decided not to pursue. Leave them in their box. You can bring them back if circumstances change, and the person who suggested one can see that their idea wasn't brushed aside.</li>
+</ul>
+
+<h2>What to do after the matrix</h2>
+<p>For ideas in the top-left box, assign an owner and a date right away and move them into calendar to-dos. The top-right box is a project in itself, so create a separate board and break it into stages. And save the finished matrix as a PNG. Redraw the same matrix a month later and you can compare which ideas actually made a big difference. That is the best material you will have for making your next round of priorities more accurate.</p>
+<div class="next">Next → <a href="project-kickoff-board.html">Running a Project Kickoff Meeting on a Single Board</a></div>
+`},
+{
+  file: 'blog/project-kickoff-board.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'Running a Project Kickoff Meeting on a Single Board',
+  desc: 'Whatever you fail to settle in a project first meeting will hold you back all the way through. Here is how to run a kickoff that captures goals, scope, roles, risks, and schedule on one board.',
+  body: `
+<span class="kicker">Projects</span>
+<h1>Running a Project Kickoff Meeting on a Single Board</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">Trace a wobbling project back to its roots and you will usually find something that people understood differently in the first meeting. One person thought they were building three features this time, another thought five. The purpose of a kickoff meeting is to surface those differences on day one. Fill in five boxes on a single board and you have done exactly that.</p>
+
+<h2>The board layout: five boxes</h2>
+<p>Place five boxes from left to right on the canvas. The order is the order of the meeting.</p>
+<ol>
+  <li><strong>Why are we doing this?</strong> — what changes when this project is done</li>
+  <li><strong>What are we doing, and not doing?</strong> — scope</li>
+  <li><strong>Who owns what?</strong> — roles</li>
+  <li><strong>What could go wrong?</strong> — risks</li>
+  <li><strong>What comes out, and when?</strong> — schedule and checkpoints</li>
+</ol>
+
+<h2>1. Why are we doing this? (10 minutes)</h2>
+<p>Have everyone write one sentence on a sticky note answering “What will be different if this project succeeds?” Even for the same project, the answers come out quite different: “Fewer customer inquiries,” “More new signups,” “Less repetitive work for the team.” Finding that out now is the whole point.</p>
+<p>After grouping the answers, the facilitator distills them into a single goal statement and posts it large at the top of the box. If you can, include a number. A goal like “Cut repeat inquiries by 30% by the end of March” lets you say later whether you actually succeeded.</p>
+
+<h2>2. Scope (15 minutes)</h2>
+<p>Split this box in two: <strong>In</strong> and <strong>Out</strong>. Surprisingly, the Out side matters more. When someone asks “Shouldn't we do this too?” halfway through the project, the Out list you agreed on the first day protects the team.</p>
+<p>Put ambiguous items across the dividing line between the two, and write down who will decide and by when. It is fine if you can't settle everything now, but you do need to settle who decides and when.</p>
+
+<h2>3. Roles (10 minutes)</h2>
+<p>Give each person one sticky note color (with more than five people, add initials to the notes too), and have everyone write the work they will own on notes in their own color. Then go through the scope items one by one and ask, “Whose color is this?” Any item with no color on it is the thing that nobody does and that blows up midway through the project.</p>
+<div class="tip"><p>Write down the decision makers too. Who gives final sign-off on design? Who approves schedule changes? If nobody knows, even small decisions can take days.</p></div>
+
+<h2>4. Risks (10 minutes)</h2>
+<p>Ask “If this project fails, why would it fail?” and give everyone five minutes to write. A question about imagining failure might sound like it would darken the mood, but in practice it is a safe way to bring out worries people find hard to voice otherwise.</p>
+<p>Roughly sort the collected risks by likelihood and by impact if they happen, then pick only the two or three that rank high on both and attach a countermeasure and an owner to each. Leave the rest in the box and revisit them at the checkpoint.</p>
+
+<h2>5. Schedule (10 minutes)</h2>
+<p>Draw one long horizontal arrow for the timeline, and place intermediate deliverables on it as sticky notes. Don't just write down the final deadline. Add the day users first see something and the day of the midpoint check-in meeting. Put the check-in date in calendar to-dos as well, so the whole team sees the same date.</p>
+
+<h2>After the meeting</h2>
+<p>Save the finished board as a PNG and attach it to the front of your project document. Then leave the board itself in place. Start the midpoint check-in by reopening it and walking through the five boxes one by one. Is the goal still the same? Has the scope quietly grown? Have any of the worries in the risk box actually happened? The board from day one serves as your reference point for the whole project.</p>
+<div class="next">Next → <a href="remote-icebreakers.html">5 Icebreakers to Rescue the First Five Minutes of a Remote Meeting</a></div>
+`},
+{
+  file: 'blog/remote-icebreakers.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: '5 Icebreakers to Rescue the First Five Minutes of a Remote Meeting',
+  desc: 'A meeting that starts with an awkward silence on camera tends to stay quiet to the end. Here are five low-pressure icebreakers you can run on a whiteboard in under five minutes.',
+  body: `
+<span class="kicker">Team Culture</span>
+<h1>5 Icebreakers to Rescue the First Five Minutes of a Remote Meeting</h1>
+<p class="meta">2026-12-17 · 6 min read</p>
+<p class="lead">The first few minutes of a remote meeting usually look the same. “Can you hear me okay?” “Hang on, one more person is joining.” Then an awkward silence. A meeting that starts like that often struggles to get people talking later, too. Get everyone to do something with their hands in the first five minutes and the mood shifts. Every activity below runs on a whiteboard in under five minutes and needs almost no preparation.</p>
+
+<h2>What makes a good icebreaker</h2>
+<p>Before you pick an activity, keep three criteria in mind.</p>
+<ul>
+  <li><strong>No right answer</strong>: questions people can get wrong create tension.</li>
+  <li><strong>No prying into private lives</strong>: avoid topics that may be uncomfortable to answer, such as family, relationships, or where someone lives.</li>
+  <li><strong>Hands before words</strong>: even people who dislike speaking up will easily stick on a single sticky note.</li>
+</ul>
+
+<h2>1. Today's weather</h2>
+<p>Draw four boxes on the board: sunny, cloudy, rainy, and stormy. Everyone puts a sticky note with their name in the box that matches how they feel right now. Only those who want to explain why need to. It takes thirty seconds, but the facilitator instantly sees how the team is doing today. If several names land in the stormy box, you can be considerate and keep the meeting short.</p>
+
+<h2>2. 30-second sketch</h2>
+<p>Give a topic and let everyone draw for thirty seconds with the pen tool. Good topics include “what you ate this morning” or “your favorite thing on your desk.” The worse people are at drawing, the funnier it gets. When everyone is done, try guessing what each person drew. Get one laugh and the rest of the meeting goes much more smoothly.</p>
+
+<h2>3. One photo</h2>
+<p>Ask everyone to drag one photo onto the board: “the view out your window right now” or “the most recent photo in your camera roll that you're happy to share.” A single photo carries more of a story than you'd expect, so even one short question keeps the conversation going. Let anyone who doesn't want to share skip it.</p>
+
+<h2>4. This or that</h2>
+<p>Draw a vertical line down the middle of the board and write an option on each side: “early bird vs. night owl,” “summer vs. winter,” “planner vs. improviser.” Everyone places a name sticky note on their side. Someone always puts theirs right on the line, and just asking them why makes a short conversation. If you pick questions related to how people work, it also helps you learn your teammates' working styles.</p>
+
+<h2>5. One-word check-in</h2>
+<p>For a project meeting, have everyone write their answer to “If you had to describe this project in one word, what would it be?” on a sticky note. Words like “hopeful,” “worried,” “busy,” and “thrilled” will come in. It starts lightly, but it becomes surprisingly serious material on how the team feels about the project. Ask the same question midway through and at the end, and you can compare how the words change.</p>
+
+<div class="tip"><p>Put the icebreaker area at the far left of the meeting board, right at the entrance. People who arrive early can take part while they wait, and latecomers know right away what to do.</p></div>
+
+<h2>Things to watch out for when facilitating</h2>
+<ul>
+  <li>Keep it under five minutes. If an icebreaker runs long, the main agenda starts to feel heavier.</li>
+  <li>Go first yourself. Once the first sticky note is up, the rest follow quickly.</li>
+  <li>Don't repeat the same activity every time. Rotating through these five keeps things fresh for a month.</li>
+  <li>Don't force participation. Simply saying “it's fine to skip” actually increases participation.</li>
+</ul>
+<div class="next">Next → <a href="hand-drawn-wireframes.html">Aligning Screen Plans Fast with Hand-Drawn Wireframes</a></div>
+`},
+{
+  file: 'blog/hand-drawn-wireframes.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'Aligning Screen Plans Fast with Hand-Drawn Wireframes',
+  desc: 'A few screens sketched with a pen before you ever open a design tool can save your team a lot of time. Here is a step-by-step guide to drawing hand-drawn wireframes and gathering feedback on them.',
+  body: `
+<span class="kicker">Design</span>
+<h1>Aligning Screen Plans Fast with Hand-Drawn Wireframes</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">If you open a design tool the moment you start planning a new screen, the first thing you spend time on is choosing button colors and fonts. But what an early meeting really needs to settle is “What is on this screen, and where does the user tap?” A rough pen wireframe keeps everyone focused on exactly that question. Because it looks unpolished, people feel free to say “let's change this.”</p>
+
+<h2>Why hand-drawn</h2>
+<ul>
+  <li><strong>It's fast</strong>: one to two minutes per screen is enough, and throwing one away costs you nothing.</li>
+  <li><strong>Anyone can draw</strong>: you don't have to be a designer to draw boxes and lines. Ideas from planners, developers, and sales all end up on the screen.</li>
+  <li><strong>It heads off off-target feedback</strong>: show a finished mockup and the first comment is “I'm not sure about this blue.” A hand-drawn sketch has no color, so only the structure is left to discuss.</li>
+</ul>
+
+<h2>Step 1. Set up the screen frames first</h2>
+<p>Draw several screen frames on the canvas using the rectangle shape. Use a tall rectangle for a phone screen or a wide one for a web screen. With the frames already in place, whoever draws can focus on the content instead of worrying about size.</p>
+<p>Label each frame with a sticky note naming the screen, such as “Home,” “Search results,” or “Detail view.”</p>
+
+<h2>Step 2. Draw with a fixed set of symbols</h2>
+<p>When everyone uses the same symbols, reading the drawings takes less time. Put a legend in a corner of the board.</p>
+<ul>
+  <li>A box with an X — image</li>
+  <li>Several wavy lines — body text</li>
+  <li>One thick line — heading</li>
+  <li>A rounded rectangle — button</li>
+  <li>An underlined blank — input field</li>
+</ul>
+<p>Write text only where it is really needed. Button labels and screen titles are enough.</p>
+
+<h2>Step 3. Sketch several versions quickly</h2>
+<p>Don't draw just one version of a screen. Have everyone sketch the same screen two or three different ways in three minutes. The first version is usually a familiar layout you have seen before, and new ideas show up in the second and third. When everyone is done, line all the versions up side by side and draw a star next to the parts you like. Redraw the final version by combining those stars.</p>
+<div class="tip"><p>Because you can see other people drawing in real time, it is natural to pick up inspiration from someone else's idea mid-sketch. That is not copying. It is drawing together.</p></div>
+
+<h2>Step 4. Connect the screens with arrows</h2>
+<p>Once you have a handful of screens, draw arrows from each button to the screen it leads to: “Tap this button and you go here.” Drawing the arrows reveals the screens you forgot, such as what users see when an error occurs, what they see when there are no results, and what happens when they tap Back. The point of this step is to trace, with your finger, the flow users will actually go through.</p>
+
+<h2>Step 5. Add reference images alongside</h2>
+<p>For things that are hard to put into words, like “a list with this kind of feel,” drag a reference image and place it next to the wireframe. If you only need part of a screen, you can long-press a screenshot you took, remove the background, and keep just the element you need. Just don't copy another service's screens wholesale. Use references only to show direction.</p>
+
+<h2>Gathering feedback</h2>
+<p>Invite your teammates to the finished wireframes with an invite link, and ask them to leave their comments as sticky notes next to the relevant screen instead of speaking up. Giving them specific questions raises the quality of the feedback.</p>
+<ul>
+  <li>“What would a first-time user tap first on this screen?”</li>
+  <li>“Are any screens missing from this flow?”</li>
+  <li>“Which elements could we do without?”</li>
+</ul>
+<p>Once the feedback has been incorporated, save the board as a PNG and hand it to the designer. All the designer has left to worry about is color and typography, because the team has already agreed on the structure on the hand-drawn sketches.</p>
+<div class="next">Next → <a href="online-class-whiteboard.html">How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On</a></div>
+`},
+{
   file: 'blog/online-class-whiteboard.html', nav: 'blog', article: { date: '2026-12-17' },
   title: 'How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On',
   desc: 'An online class that only shares a screen turns students into spectators. Here is how to design a lesson around one canvas shared with your students, plus three activities you can use right away.',

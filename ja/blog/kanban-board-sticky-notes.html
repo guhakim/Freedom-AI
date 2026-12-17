@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ja', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/kanban-board-sticky-notes.html' + location.hash);
+})();
+</script>
+<title>付箋3列ではじめるカンバンボード — 小さなチームのための仕事の流れの整え方 | Freedom AI</title>
+<meta name="description" content="本格的なプロジェクト管理ツールが重く感じられる小さなチームなら、「やること」「進行中」「完了」の3列で十分です。キャンバス上にカンバンボードをつくり、滞らせずに回すためのルールをまとめました。">
+<link rel="canonical" href="https://freedomai-app.vercel.app/ja/blog/kanban-board-sticky-notes.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/kanban-board-sticky-notes.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/kanban-board-sticky-notes.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/kanban-board-sticky-notes.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/kanban-board-sticky-notes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="付箋3列ではじめるカンバンボード — 小さなチームのための仕事の流れの整え方">
+<meta property="og:description" content="本格的なプロジェクト管理ツールが重く感じられる小さなチームなら、「やること」「進行中」「完了」の3列で十分です。キャンバス上にカンバンボードをつくり、滞らせずに回すためのルールをまとめました。">
+<meta property="og:url" content="https://freedomai-app.vercel.app/ja/blog/kanban-board-sticky-notes.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"付箋3列ではじめるカンバンボード — 小さなチームのための仕事の流れの整え方","description":"本格的なプロジェクト管理ツールが重く感じられる小さなチームなら、「やること」「進行中」「完了」の3列で十分です。キャンバス上にカンバンボードをつくり、滞らせずに回すためのルールをまとめました。","inLanguage":"ja","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/ja/blog/kanban-board-sticky-notes.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="../guide.html">使い方ガイド</a>
+    <a href="../blog.html" aria-current="page">ブログ</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="../../app.html" class="cta">はじめる</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">業務管理</span>
+<h1>付箋3列ではじめるカンバンボード — 小さなチームのための仕事の流れの整え方</h1>
+<p class="meta">2026-12-17 · 6分で読めます</p>
+<p class="lead">3人、5人ほどのチームが本格的なプロジェクト管理ツールを導入すると、よくこんなことが起こります。最初の1週間は熱心に入力するものの、いつの間にかツール上の状態と実際の状態がずれていき、最後には誰も見なくなってしまうのです。カンバンはそれよりずっとシンプルです。仕事をカードにして、そのカードが左から右へ流れていくのを全員で見る。それだけです。</p>
+
+<h2>ボードのつくり方：3列あればはじめられる</h2>
+<p>キャンバスに縦長の四角形を3つ並べて描き、上に名前を書きます。</p>
+<ol>
+  <li><strong>やること</strong> — やると決めたけれど、まだ手をつけていない仕事</li>
+  <li><strong>進行中</strong> — 今、誰かが取り組んでいる仕事</li>
+  <li><strong>完了</strong> — 終わった仕事</li>
+</ol>
+<p>仕事は1つにつき付箋1枚に書きます。付箋には「何を」と「誰が」だけを短く書きましょう。たとえば「ログイン画面の文言を修正 — ミンジ」のようにです。説明が長くなる仕事は、たいてい1つではなく複数の仕事です。2つに分けてください。</p>
+<div class="tip"><p>人ごとに付箋の色を決めておくと、誰がどの仕事を抱えているかがひと目で分かります。進行中の列に1色だけがずらりと並んでいたら、その人に仕事が集中しているサインです。</p></div>
+
+<h2>ルール1. 進行中の列に上限を設ける</h2>
+<p>カンバンでいちばん大切なルールは、意外にもこれ1つです。進行中の列に置けるカードの枚数を決めておくこと。目安は「メンバー数＋1」ほどからはじめます。3人なら4枚です。</p>
+<p>上限がないと、全員が新しい仕事に手をつけるばかりで、終わらせられません。上限があれば、新しい仕事を始めようとした瞬間に「進行中がいっぱいだな、先に終わらせるのはどれだろう」と考えることになります。この問いかけ1つが、チームのスピードを変えます。</p>
+<p>進行中の列の見出しの横に「最大4」のように数字を大きく書いておきましょう。ルールは目に見えてこそ守られます。</p>
+
+<h2>ルール2. 止まっている仕事には印をつける</h2>
+<p>誰かの返事を待っている仕事や、判断が必要な仕事は進行中の列に置いたままにして、すぐ横に別の色の付箋をもう1枚貼り、なぜ止まっているのかを書きます。「デザイン確定待ち」「外部業者の回答待ち」のようにです。カードを動かすときは、この「ストップ付箋」も一緒に動かしてください。</p>
+<p>ストップ付箋が3日以上ついたままなら、個人の問題ではなく、チームで一緒に解決すべき問題です。次の短い打ち合わせの最初の議題にしてください。</p>
+
+<h2>ルール3. 毎日10分、右側から見る</h2>
+<p>1日1回、10分ほど全員でボードに集まって短く話します。このときは順番が大切です。「やること」の列からではなく、<strong>右側、完了に近いカードから</strong>見ていきます。</p>
+<ul>
+  <li>「完了間近のこのカード、今日中に終わりそうですか？ 手伝いは必要ですか？」</li>
+  <li>「ストップ付箋のついたカードは、誰なら解決できますか？」</li>
+  <li>「進行中の列に空きができたなら、やることから次に持ってくるカードはどれですか？」</li>
+</ul>
+<p>各自が昨日やったことを順番に報告するやり方よりずっと短く済み、話が仕事を終わらせる方向へ流れます。ほかの人のカーソルがボード上でカードを動かすのがリアルタイムで見えるので、口頭で状況を説明する必要もほとんどありません。</p>
+
+<h2>ボードが大きくなってきたら</h2>
+<p>数週間使っていると、列をもっと細かく分けたくなってきます。そのときは、実際に仕事が長くとどまる場所だけを分けてください。たとえば、レビュー待ちの仕事が多いなら、進行中と完了の間に<strong>確認中</strong>の列を入れます。列が多いからといって管理がうまくいくわけではありません。列が増えるたびに、カードがどこで止まるのかがより見えやすくなっていることが大切です。</p>
+<p>完了の列がいっぱいになったら、週に1回ボードをPNGで保存して、完了のカードを片づけます。保存した画像を数週間分ならべて見ると、チームが1週間で終えられる仕事の量が自然に見えてきます。</p>
+
+<h2>まとめ</h2>
+<ul>
+  <li>「やること」「進行中」「完了」の3列からはじめる。</li>
+  <li>付箋1枚に仕事1つ、「何を」と「誰が」だけを書く。</li>
+  <li>進行中の列の上限枚数を決めて、大きく書いておく。</li>
+  <li>止まっている仕事には、理由を書いた付箋をつける。</li>
+  <li>毎日10分、完了に近いカードから話す。</li>
+</ul>
+<div class="next">次の記事 → <a href="impact-effort-matrix.html">インパクト・工数マトリクスでアイデアの優先順位を決める</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-s2q9FJ9e6n4qPEUA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-dSAYjJO6UExo9Pkr" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-DJpJjrVTEs6u05Qh" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-fLCP0coiXJu4HhuL" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="サイト案内">
+      <a href="../../">ホーム</a>
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../blog.html">ブログ</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

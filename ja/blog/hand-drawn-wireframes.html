@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ja', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/hand-drawn-wireframes.html' + location.hash);
+})();
+</script>
+<title>手描きワイヤーフレームで画面の企画をすばやくすり合わせる方法 | Freedom AI</title>
+<meta name="description" content="デザインツールを開く前にペンでさっと描いた画面の数枚が、チームの時間を大きく節約してくれます。手描きワイヤーフレームの描き方の順序と、フィードバックのもらい方をステップごとにまとめました。">
+<link rel="canonical" href="https://freedomai-app.vercel.app/ja/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="手描きワイヤーフレームで画面の企画をすばやくすり合わせる方法">
+<meta property="og:description" content="デザインツールを開く前にペンでさっと描いた画面の数枚が、チームの時間を大きく節約してくれます。手描きワイヤーフレームの描き方の順序と、フィードバックのもらい方をステップごとにまとめました。">
+<meta property="og:url" content="https://freedomai-app.vercel.app/ja/blog/hand-drawn-wireframes.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"手描きワイヤーフレームで画面の企画をすばやくすり合わせる方法","description":"デザインツールを開く前にペンでさっと描いた画面の数枚が、チームの時間を大きく節約してくれます。手描きワイヤーフレームの描き方の順序と、フィードバックのもらい方をステップごとにまとめました。","inLanguage":"ja","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/ja/blog/hand-drawn-wireframes.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="../guide.html">使い方ガイド</a>
+    <a href="../blog.html" aria-current="page">ブログ</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="../../app.html" class="cta">はじめる</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">デザイン</span>
+<h1>手描きワイヤーフレームで画面の企画をすばやくすり合わせる方法</h1>
+<p class="meta">2026-12-17 · 7分で読めます</p>
+<p class="lead">新しい画面を企画するときにすぐデザインツールを開くと、ボタンの色やフォントを選ぶことに、まず時間を使ってしまいます。けれども、初期の会議で本当にすり合わせるべきなのは「この画面には何があって、ユーザーはどこをタップするのか」です。ペンでざっくり描いたワイヤーフレームは、まさにその問いだけに集中させてくれます。粗削りに見えるからこそ、誰もが気軽に「ここを直そう」と言えるのです。</p>
+
+<h2>なぜ手描きなのか</h2>
+<ul>
+  <li><strong>速い</strong>：画面1つにつき1〜2分もあれば十分です。捨てるときにも抵抗がありません。</li>
+  <li><strong>誰でも描ける</strong>：デザイナーでなくても、四角と線は描けます。企画担当、開発者、営業担当、それぞれの考えがすべて画面になって出てきます。</li>
+  <li><strong>的外れなフィードバックを防げる</strong>：完成したデザイン案を見ると、「この青はちょっと…」といった話が先に出てしまいます。手描きには色がないので、構造についての話だけが残ります。</li>
+</ul>
+
+<h2>ステップ1. まず画面の枠をつくる</h2>
+<p>キャンバスに、四角形の図形で画面の枠を複数描いておきます。スマホの画面なら縦長の長方形、Web画面なら横に広い長方形です。枠を先につくっておけば、描く人はサイズに悩まず、中身に集中できます。</p>
+<p>枠の上には、付箋で画面の名前を貼ります。「トップ画面」「検索結果」「詳細表示」のようにです。</p>
+
+<h2>ステップ2. 決まった記号で描く</h2>
+<p>全員が同じ記号を使えば、絵を読み解く時間が短くなります。ボードの隅に記号の一覧表をつくっておきましょう。</p>
+<ul>
+  <li>×印の入った四角 — 画像</li>
+  <li>何本もの波線 — 本文</li>
+  <li>太い1本線 — 見出し</li>
+  <li>角の丸い四角 — ボタン</li>
+  <li>下線を引いた空欄 — 入力欄</li>
+</ul>
+<p>文字は本当に必要なところにだけ書きます。ボタンの名前と画面の見出しくらいで十分です。</p>
+
+<h2>ステップ3. 複数の案をすばやく描く</h2>
+<p>1つの画面を1通りだけ描くのではなく、各自が同じ画面を3分間で、2、3通りのやり方で描いてみます。1案目はたいてい、すでに見たことのあるありふれた形で、2案目、3案目から新しい発想が出てきます。描き終わったらすべての案を並べて、よい部分に星印をつけます。最終案は、その星印を集めて描き直します。</p>
+<div class="tip"><p>ほかの人が描いている様子がリアルタイムで見えるので、描いている途中でほかの人のアイデアを見てひらめくことも自然に起こります。それは真似ではなく、一緒に描くということです。</p></div>
+
+<h2>ステップ4. 画面を矢印でつなぐ</h2>
+<p>画面が何枚かたまったら、ボタンから次の画面へ矢印を描きます。「このボタンを押すと、ここへ移動する」。矢印を描いていくと、足りない画面が見えてきます。エラーが出たときの画面、結果が1件もないときの画面、戻るボタンを押したときの画面などです。ユーザーが実際にたどる流れを指でなぞってみることが、このステップの核心です。</p>
+
+<h2>ステップ5. 参考画像を横に貼る</h2>
+<p>「こんな雰囲気の一覧」のように、言葉で説明しにくい部分は、参考画像をドラッグしてワイヤーフレームの横に貼っておきます。画面の一部だけが必要なら、自分で撮ったスクリーンショットを長押しして背景を消し、必要な要素だけを残すこともできます。ただし、ほかのサービスの画面をそのまま写すのではなく、あくまで方向性を示す参考として使ってください。</p>
+
+<h2>フィードバックのもらい方</h2>
+<p>完成したワイヤーフレームに招待リンクでチームメンバーを呼び、意見は口頭ではなく付箋で、該当する画面の横に貼ってもらうようお願いします。このとき質問を決めておくと、フィードバックの質が上がります。</p>
+<ul>
+  <li>「初めて見る人は、この画面でまずどこをタップするでしょうか？」</li>
+  <li>「この流れで抜けている画面はありますか？」</li>
+  <li>「なくてもいい要素はどれですか？」</li>
+</ul>
+<p>フィードバックがすべて反映できたら、ボードをPNGで保存してデザイナーに渡します。デザイナーはあとは色とフォントだけを考えればよくなります。構造についての合意は、すでに手描きの上で済んでいるのですから。</p>
+<div class="next">次の記事 → <a href="online-class-whiteboard.html">オンライン授業で生徒が実際に手を動かすホワイトボード活用法</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-Yoidneee4sSOdfKA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nepiosXHET32MTCn" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nsZl5jT4YUxIqHls" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="サイト案内">
+      <a href="../../">ホーム</a>
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../blog.html">ブログ</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

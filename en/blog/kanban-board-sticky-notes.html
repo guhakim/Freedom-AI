@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'en', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/kanban-board-sticky-notes.html' + location.hash);
+})();
+</script>
+<title>A Kanban Board in Three Columns of Sticky Notes: A Workflow for Small Teams | Freedom AI</title>
+<meta name="description" content="If heavyweight project management tools feel like overkill for your small team, three columns (To Do, In Progress, Done) are enough. Here is how to build a kanban board on a canvas and the rules that keep it moving.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/en/blog/kanban-board-sticky-notes.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/kanban-board-sticky-notes.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/kanban-board-sticky-notes.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/kanban-board-sticky-notes.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/kanban-board-sticky-notes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="A Kanban Board in Three Columns of Sticky Notes: A Workflow for Small Teams">
+<meta property="og:description" content="If heavyweight project management tools feel like overkill for your small team, three columns (To Do, In Progress, Done) are enough. Here is how to build a kanban board on a canvas and the rules that keep it moving.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/en/blog/kanban-board-sticky-notes.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A Kanban Board in Three Columns of Sticky Notes: A Workflow for Small Teams","description":"If heavyweight project management tools feel like overkill for your small team, three columns (To Do, In Progress, Done) are enough. Here is how to build a kanban board on a canvas and the rules that keep it moving.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/en/blog/kanban-board-sticky-notes.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="../guide.html">User guide</a>
+    <a href="../blog.html" aria-current="page">Blog</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../../app.html" class="cta">Get started</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">Work Management</span>
+<h1>A Kanban Board in Three Columns of Sticky Notes: A Workflow for Small Teams</h1>
+<p class="meta">2026-12-17 · 6 min read</p>
+<p class="lead">When a team of three or five adopts a full-blown project management tool, the story is usually the same. Everyone dutifully enters tasks for the first week, then the status in the tool drifts away from reality, and eventually nobody looks at it. Kanban is far simpler. Turn each piece of work into a card, and let everyone watch the cards flow from left to right. That is all there is to it.</p>
+
+<h2>Building the board: three columns are enough to start</h2>
+<p>Draw three tall rectangles side by side on the canvas and label each one at the top.</p>
+<ol>
+  <li><strong>To Do</strong> — work you have agreed to do but haven't touched yet</li>
+  <li><strong>In Progress</strong> — work someone is actively holding right now</li>
+  <li><strong>Done</strong> — work that is finished</li>
+</ol>
+<p>Write one task per sticky note. Keep it to just the “what” and the “who,” like “Fix login screen copy — Minji.” If a task needs a long explanation, it is usually several tasks in disguise. Split it in two.</p>
+<div class="tip"><p>Assign each person a sticky note color and you can see at a glance who is carrying what. If one color dominates the In Progress column, that person is overloaded.</p></div>
+
+<h2>Rule 1. Put a limit on the In Progress column</h2>
+<p>Surprisingly, the most important kanban rule is just this one: decide how many cards can sit in In Progress at once. A common starting point is the number of team members plus one. For a team of three, that means four cards.</p>
+<p>Without a limit, everyone starts new work and nobody finishes anything. With a limit, the moment you want to start something new you have to ask, “The column is full, so what can I finish first?” That one question changes a team's speed.</p>
+<p>Write the number big next to the column title, something like “Max 4.” A rule only gets followed when people can see it.</p>
+
+<h2>Rule 2. Mark blocked work</h2>
+<p>If a task is waiting on someone else's answer or on a decision, leave it in In Progress and stick a second note in a different color right beside it saying why it is stuck, such as “Waiting on final design” or “Waiting for vendor reply.” When the card moves, move this “blocker note” with it.</p>
+<p>If a blocker note stays up for more than three days, it is no longer one person's problem. It is something the team should solve together. Make it the first item at your next short meeting.</p>
+
+<h2>Rule 3. Ten minutes a day, starting from the right</h2>
+<p>Once a day, spend about ten minutes with everyone on the board talking briefly. The order matters here. Don't start with the To Do column. Start from the <strong>right, with the cards closest to done</strong>.</p>
+<ul>
+  <li>“This card is almost finished. Can we close it today? Do you need help?”</li>
+  <li>“Who can unblock the cards with blocker notes?”</li>
+  <li>“If there's room in In Progress, which card should we pull in from To Do?”</li>
+</ul>
+<p>This is much shorter than going around the room reporting what everyone did yesterday, and the conversation naturally leans toward finishing work. Because you can watch other people's cursors move cards around the board in real time, there is almost no need to explain status out loud.</p>
+
+<h2>When the board grows</h2>
+<p>After a few weeks you will want to add more columns. Only split the places where work actually lingers. If many tasks sit waiting for review, for example, add a <strong>Review</strong> column between In Progress and Done. More columns do not mean better management. Every column you add should make it easier to see where cards get stuck.</p>
+<p>When the Done column fills up, save the board as a PNG once a week and clear out the finished cards. After a few weeks of saved images, you will start to see how much your team can realistically finish in a week.</p>
+
+<h2>Summary</h2>
+<ul>
+  <li>Start with three columns: To Do, In Progress, Done.</li>
+  <li>One task per sticky note, with only the “what” and the “who.”</li>
+  <li>Set a maximum for the In Progress column and write it large.</li>
+  <li>Give blocked work a note that says why.</li>
+  <li>Spend ten minutes a day, starting with the cards closest to done.</li>
+</ul>
+<div class="next">Next → <a href="impact-effort-matrix.html">Prioritizing Ideas with an Impact-Effort Matrix</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-s2q9FJ9e6n4qPEUA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-dSAYjJO6UExo9Pkr" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-DJpJjrVTEs6u05Qh" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-fLCP0coiXJu4HhuL" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="Site links">
+      <a href="../../">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

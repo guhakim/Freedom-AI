@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ko', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../' + dirs[want] + 'blog/hand-drawn-wireframes.html' + location.hash);
+})();
+</script>
+<title>손그림 와이어프레임으로 화면 기획을 빠르게 맞추는 법 | Freedom AI</title>
+<meta name="description" content="디자인 도구를 열기 전에 펜으로 쓱쓱 그린 화면 몇 장이 팀의 시간을 크게 아껴 줍니다. 손그림 와이어프레임을 그리는 순서와 피드백을 받는 방법을 단계별로 정리했습니다.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="손그림 와이어프레임으로 화면 기획을 빠르게 맞추는 법">
+<meta property="og:description" content="디자인 도구를 열기 전에 펜으로 쓱쓱 그린 화면 몇 장이 팀의 시간을 크게 아껴 줍니다. 손그림 와이어프레임을 그리는 순서와 피드백을 받는 방법을 단계별로 정리했습니다.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../fonts.css?v=2">
+<link rel="stylesheet" href="../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"손그림 와이어프레임으로 화면 기획을 빠르게 맞추는 법","description":"디자인 도구를 열기 전에 펜으로 쓱쓱 그린 화면 몇 장이 팀의 시간을 크게 아껴 줍니다. 손그림 와이어프레임을 그리는 순서와 피드백을 받는 방법을 단계별로 정리했습니다.","inLanguage":"ko","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../" class="logo"><img src="../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="주 메뉴">
+    <a href="../guide.html">사용 가이드</a>
+    <a href="../blog.html" aria-current="page">블로그</a>
+    <a href="../faq.html">자주 묻는 질문</a>
+    <a href="../app.html" class="cta">시작하기</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">디자인</span>
+<h1>손그림 와이어프레임으로 화면 기획을 빠르게 맞추는 법</h1>
+<p class="meta">2026-12-17 · 읽는 데 7분</p>
+<p class="lead">새 화면을 기획할 때 곧바로 디자인 도구를 열면, 버튼 색과 글꼴을 고르는 데 먼저 시간을 쓰게 됩니다. 그런데 초기 회의에서 정말 맞춰야 할 것은 “이 화면에 무엇이 있고, 사용자가 어디를 누르는가”입니다. 펜으로 대충 그린 와이어프레임은 바로 그 질문에만 집중하게 해 줍니다. 엉성해 보이기 때문에 오히려 모두가 편하게 고치자고 말할 수 있습니다.</p>
+
+<h2>왜 손그림인가</h2>
+<ul>
+  <li><strong>빠르다</strong>: 화면 하나에 1~2분이면 충분합니다. 버리는 데도 부담이 없습니다.</li>
+  <li><strong>누구나 그린다</strong>: 디자이너가 아니어도 네모와 선은 그릴 수 있습니다. 기획자, 개발자, 영업 담당자의 생각이 모두 화면으로 나옵니다.</li>
+  <li><strong>엉뚱한 피드백을 막는다</strong>: 완성된 시안을 보면 “이 파란색은 좀…” 같은 이야기가 먼저 나옵니다. 손그림에는 색이 없으니 구조에 대한 이야기만 남습니다.</li>
+</ul>
+
+<h2>1단계. 화면 틀을 먼저 만든다</h2>
+<p>캔버스에 사각형 도형으로 화면 틀을 여러 개 그려 둡니다. 휴대폰 화면이라면 세로로 긴 직사각형, 웹 화면이라면 가로로 넓은 직사각형입니다. 틀을 미리 만들어 두면 그리는 사람이 크기를 고민하지 않고 내용에만 집중할 수 있습니다.</p>
+<p>틀 위에는 포스트잇으로 화면 이름을 붙입니다. “첫 화면”, “검색 결과”, “상세 보기”처럼요.</p>
+
+<h2>2단계. 정해진 기호로 그린다</h2>
+<p>모두가 같은 기호를 쓰면 그림을 읽는 시간이 줄어듭니다. 보드 구석에 기호표를 하나 만들어 두세요.</p>
+<ul>
+  <li>X가 그려진 네모 — 이미지</li>
+  <li>여러 줄의 물결선 — 본문 글</li>
+  <li>굵은 한 줄 — 제목</li>
+  <li>모서리가 둥근 네모 — 버튼</li>
+  <li>밑줄 그은 빈칸 — 입력창</li>
+</ul>
+<p>글자는 꼭 필요한 곳에만 씁니다. 버튼 이름, 화면 제목 정도면 충분합니다.</p>
+
+<h2>3단계. 여러 안을 빠르게 그린다</h2>
+<p>한 화면을 하나만 그리지 말고, 각자 같은 화면을 3분 동안 두세 가지 방식으로 그려 봅니다. 첫 번째 안은 대개 이미 본 적 있는 흔한 모양이고, 두 번째, 세 번째 안에서 새로운 생각이 나옵니다. 다 그리면 모든 안을 나란히 늘어놓고 좋은 부분에 별표를 그립니다. 최종 안은 그 별표들을 모아 다시 그립니다.</p>
+<div class="tip"><p>다른 사람이 그리는 모습이 실시간으로 보이기 때문에, 그리는 도중에 남의 아이디어를 보고 영감을 얻는 일도 자연스럽게 생깁니다. 그건 베끼기가 아니라 함께 그리기입니다.</p></div>
+
+<h2>4단계. 화면을 화살표로 잇는다</h2>
+<p>화면이 몇 장 모이면 버튼에서 다음 화면으로 화살표를 그립니다. “이 버튼을 누르면 여기로 간다.” 화살표를 그리다 보면 빠진 화면이 드러납니다. 오류가 났을 때 보이는 화면, 결과가 하나도 없을 때의 화면, 뒤로 가기를 눌렀을 때의 화면 같은 것들이요. 사용자가 실제로 겪을 흐름을 손가락으로 따라가 보는 것이 이 단계의 핵심입니다.</p>
+
+<h2>5단계. 참고 이미지를 옆에 붙인다</h2>
+<p>“이런 느낌의 목록”처럼 말로 설명하기 어려운 부분은 참고 이미지를 끌어다 와이어프레임 옆에 붙여 둡니다. 화면 일부만 필요하다면, 직접 찍은 캡처 이미지를 길게 눌러 배경을 지우고 필요한 요소만 남길 수도 있습니다. 다만 다른 서비스 화면을 그대로 옮기려는 게 아니라, 방향을 보여 주는 참고로만 쓰세요.</p>
+
+<h2>피드백 받는 법</h2>
+<p>완성된 와이어프레임에 팀원을 초대 링크로 부르고, 의견은 말 대신 포스트잇으로 해당 화면 옆에 붙여 달라고 부탁합니다. 이때 질문을 정해 주면 피드백의 질이 올라갑니다.</p>
+<ul>
+  <li>“처음 보는 사람이 이 화면에서 무엇을 먼저 누를까요?”</li>
+  <li>“이 흐름에서 빠진 화면이 있나요?”</li>
+  <li>“없어도 되는 요소는 무엇인가요?”</li>
+</ul>
+<p>피드백이 모두 반영되면 보드를 PNG로 저장해 디자이너에게 넘깁니다. 디자이너는 이제 색과 글꼴만 고민하면 됩니다. 구조에 대한 합의는 이미 손그림 위에서 끝났으니까요.</p>
+<div class="next">다음 글 → <a href="online-class-whiteboard.html">온라인 수업에서 학생이 실제로 손을 움직이게 만드는 화이트보드 활용법</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-Yoidneee4sSOdfKA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nepiosXHET32MTCn" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nsZl5jT4YUxIqHls" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="사이트 안내">
+      <a href="../">홈</a>
+      <a href="../guide.html">사용 가이드</a>
+      <a href="../blog.html">블로그</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
