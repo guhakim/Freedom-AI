@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'en', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/hand-drawn-wireframes.html' + location.hash);
+})();
+</script>
+<title>Aligning Screen Plans Fast with Hand-Drawn Wireframes | Freedom AI</title>
+<meta name="description" content="A few screens sketched with a pen before you ever open a design tool can save your team a lot of time. Here is a step-by-step guide to drawing hand-drawn wireframes and gathering feedback on them.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/en/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/hand-drawn-wireframes.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Aligning Screen Plans Fast with Hand-Drawn Wireframes">
+<meta property="og:description" content="A few screens sketched with a pen before you ever open a design tool can save your team a lot of time. Here is a step-by-step guide to drawing hand-drawn wireframes and gathering feedback on them.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/en/blog/hand-drawn-wireframes.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Aligning Screen Plans Fast with Hand-Drawn Wireframes","description":"A few screens sketched with a pen before you ever open a design tool can save your team a lot of time. Here is a step-by-step guide to drawing hand-drawn wireframes and gathering feedback on them.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/en/blog/hand-drawn-wireframes.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="../guide.html">User guide</a>
+    <a href="../blog.html" aria-current="page">Blog</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../../app.html" class="cta">Get started</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">Design</span>
+<h1>Aligning Screen Plans Fast with Hand-Drawn Wireframes</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">If you open a design tool the moment you start planning a new screen, the first thing you spend time on is choosing button colors and fonts. But what an early meeting really needs to settle is “What is on this screen, and where does the user tap?” A rough pen wireframe keeps everyone focused on exactly that question. Because it looks unpolished, people feel free to say “let's change this.”</p>
+
+<h2>Why hand-drawn</h2>
+<ul>
+  <li><strong>It's fast</strong>: one to two minutes per screen is enough, and throwing one away costs you nothing.</li>
+  <li><strong>Anyone can draw</strong>: you don't have to be a designer to draw boxes and lines. Ideas from planners, developers, and sales all end up on the screen.</li>
+  <li><strong>It heads off off-target feedback</strong>: show a finished mockup and the first comment is “I'm not sure about this blue.” A hand-drawn sketch has no color, so only the structure is left to discuss.</li>
+</ul>
+
+<h2>Step 1. Set up the screen frames first</h2>
+<p>Draw several screen frames on the canvas using the rectangle shape. Use a tall rectangle for a phone screen or a wide one for a web screen. With the frames already in place, whoever draws can focus on the content instead of worrying about size.</p>
+<p>Label each frame with a sticky note naming the screen, such as “Home,” “Search results,” or “Detail view.”</p>
+
+<h2>Step 2. Draw with a fixed set of symbols</h2>
+<p>When everyone uses the same symbols, reading the drawings takes less time. Put a legend in a corner of the board.</p>
+<ul>
+  <li>A box with an X — image</li>
+  <li>Several wavy lines — body text</li>
+  <li>One thick line — heading</li>
+  <li>A rounded rectangle — button</li>
+  <li>An underlined blank — input field</li>
+</ul>
+<p>Write text only where it is really needed. Button labels and screen titles are enough.</p>
+
+<h2>Step 3. Sketch several versions quickly</h2>
+<p>Don't draw just one version of a screen. Have everyone sketch the same screen two or three different ways in three minutes. The first version is usually a familiar layout you have seen before, and new ideas show up in the second and third. When everyone is done, line all the versions up side by side and draw a star next to the parts you like. Redraw the final version by combining those stars.</p>
+<div class="tip"><p>Because you can see other people drawing in real time, it is natural to pick up inspiration from someone else's idea mid-sketch. That is not copying. It is drawing together.</p></div>
+
+<h2>Step 4. Connect the screens with arrows</h2>
+<p>Once you have a handful of screens, draw arrows from each button to the screen it leads to: “Tap this button and you go here.” Drawing the arrows reveals the screens you forgot, such as what users see when an error occurs, what they see when there are no results, and what happens when they tap Back. The point of this step is to trace, with your finger, the flow users will actually go through.</p>
+
+<h2>Step 5. Add reference images alongside</h2>
+<p>For things that are hard to put into words, like “a list with this kind of feel,” drag a reference image and place it next to the wireframe. If you only need part of a screen, you can long-press a screenshot you took, remove the background, and keep just the element you need. Just don't copy another service's screens wholesale. Use references only to show direction.</p>
+
+<h2>Gathering feedback</h2>
+<p>Invite your teammates to the finished wireframes with an invite link, and ask them to leave their comments as sticky notes next to the relevant screen instead of speaking up. Giving them specific questions raises the quality of the feedback.</p>
+<ul>
+  <li>“What would a first-time user tap first on this screen?”</li>
+  <li>“Are any screens missing from this flow?”</li>
+  <li>“Which elements could we do without?”</li>
+</ul>
+<p>Once the feedback has been incorporated, save the board as a PNG and hand it to the designer. All the designer has left to worry about is color and typography, because the team has already agreed on the structure on the hand-drawn sketches.</p>
+<div class="next">Next → <a href="online-class-whiteboard.html">How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-Yoidneee4sSOdfKA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nepiosXHET32MTCn" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nsZl5jT4YUxIqHls" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="Site links">
+      <a href="../../">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

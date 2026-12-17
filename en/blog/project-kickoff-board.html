@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'en', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/project-kickoff-board.html' + location.hash);
+})();
+</script>
+<title>Running a Project Kickoff Meeting on a Single Board | Freedom AI</title>
+<meta name="description" content="Whatever you fail to settle in a project first meeting will hold you back all the way through. Here is how to run a kickoff that captures goals, scope, roles, risks, and schedule on one board.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/en/blog/project-kickoff-board.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/project-kickoff-board.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/project-kickoff-board.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/project-kickoff-board.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/project-kickoff-board.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Running a Project Kickoff Meeting on a Single Board">
+<meta property="og:description" content="Whatever you fail to settle in a project first meeting will hold you back all the way through. Here is how to run a kickoff that captures goals, scope, roles, risks, and schedule on one board.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/en/blog/project-kickoff-board.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Running a Project Kickoff Meeting on a Single Board","description":"Whatever you fail to settle in a project first meeting will hold you back all the way through. Here is how to run a kickoff that captures goals, scope, roles, risks, and schedule on one board.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/en/blog/project-kickoff-board.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="../guide.html">User guide</a>
+    <a href="../blog.html" aria-current="page">Blog</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../../app.html" class="cta">Get started</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">Projects</span>
+<h1>Running a Project Kickoff Meeting on a Single Board</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">Trace a wobbling project back to its roots and you will usually find something that people understood differently in the first meeting. One person thought they were building three features this time, another thought five. The purpose of a kickoff meeting is to surface those differences on day one. Fill in five boxes on a single board and you have done exactly that.</p>
+
+<h2>The board layout: five boxes</h2>
+<p>Place five boxes from left to right on the canvas. The order is the order of the meeting.</p>
+<ol>
+  <li><strong>Why are we doing this?</strong> — what changes when this project is done</li>
+  <li><strong>What are we doing, and not doing?</strong> — scope</li>
+  <li><strong>Who owns what?</strong> — roles</li>
+  <li><strong>What could go wrong?</strong> — risks</li>
+  <li><strong>What comes out, and when?</strong> — schedule and checkpoints</li>
+</ol>
+
+<h2>1. Why are we doing this? (10 minutes)</h2>
+<p>Have everyone write one sentence on a sticky note answering “What will be different if this project succeeds?” Even for the same project, the answers come out quite different: “Fewer customer inquiries,” “More new signups,” “Less repetitive work for the team.” Finding that out now is the whole point.</p>
+<p>After grouping the answers, the facilitator distills them into a single goal statement and posts it large at the top of the box. If you can, include a number. A goal like “Cut repeat inquiries by 30% by the end of March” lets you say later whether you actually succeeded.</p>
+
+<h2>2. Scope (15 minutes)</h2>
+<p>Split this box in two: <strong>In</strong> and <strong>Out</strong>. Surprisingly, the Out side matters more. When someone asks “Shouldn't we do this too?” halfway through the project, the Out list you agreed on the first day protects the team.</p>
+<p>Put ambiguous items across the dividing line between the two, and write down who will decide and by when. It is fine if you can't settle everything now, but you do need to settle who decides and when.</p>
+
+<h2>3. Roles (10 minutes)</h2>
+<p>Give each person one sticky note color (with more than five people, add initials to the notes too), and have everyone write the work they will own on notes in their own color. Then go through the scope items one by one and ask, “Whose color is this?” Any item with no color on it is the thing that nobody does and that blows up midway through the project.</p>
+<div class="tip"><p>Write down the decision makers too. Who gives final sign-off on design? Who approves schedule changes? If nobody knows, even small decisions can take days.</p></div>
+
+<h2>4. Risks (10 minutes)</h2>
+<p>Ask “If this project fails, why would it fail?” and give everyone five minutes to write. A question about imagining failure might sound like it would darken the mood, but in practice it is a safe way to bring out worries people find hard to voice otherwise.</p>
+<p>Roughly sort the collected risks by likelihood and by impact if they happen, then pick only the two or three that rank high on both and attach a countermeasure and an owner to each. Leave the rest in the box and revisit them at the checkpoint.</p>
+
+<h2>5. Schedule (10 minutes)</h2>
+<p>Draw one long horizontal arrow for the timeline, and place intermediate deliverables on it as sticky notes. Don't just write down the final deadline. Add the day users first see something and the day of the midpoint check-in meeting. Put the check-in date in calendar to-dos as well, so the whole team sees the same date.</p>
+
+<h2>After the meeting</h2>
+<p>Save the finished board as a PNG and attach it to the front of your project document. Then leave the board itself in place. Start the midpoint check-in by reopening it and walking through the five boxes one by one. Is the goal still the same? Has the scope quietly grown? Have any of the worries in the risk box actually happened? The board from day one serves as your reference point for the whole project.</p>
+<div class="next">Next → <a href="remote-icebreakers.html">5 Icebreakers to Rescue the First Five Minutes of a Remote Meeting</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2zvZLKdgoZyxejRz" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2tj2Kg29rpfyO8zL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-s2q9FJ9e6n4qPEUA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-dSAYjJO6UExo9Pkr" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="Site links">
+      <a href="../../">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'en', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/impact-effort-matrix.html' + location.hash);
+})();
+</script>
+<title>Prioritizing Ideas with an Impact-Effort Matrix | Freedom AI</title>
+<meta name="description" content="If brainstorming left you with a pile of ideas and no clear starting point, a simple four-box grid is all you need. Here is how to place ideas by impact and effort, and the common traps to avoid.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/en/blog/impact-effort-matrix.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/impact-effort-matrix.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/impact-effort-matrix.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/impact-effort-matrix.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/impact-effort-matrix.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Prioritizing Ideas with an Impact-Effort Matrix">
+<meta property="og:description" content="If brainstorming left you with a pile of ideas and no clear starting point, a simple four-box grid is all you need. Here is how to place ideas by impact and effort, and the common traps to avoid.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/en/blog/impact-effort-matrix.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Prioritizing Ideas with an Impact-Effort Matrix","description":"If brainstorming left you with a pile of ideas and no clear starting point, a simple four-box grid is all you need. Here is how to place ideas by impact and effort, and the common traps to avoid.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/en/blog/impact-effort-matrix.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="../guide.html">User guide</a>
+    <a href="../blog.html" aria-current="page">Blog</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../../app.html" class="cta">Get started</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">Decision Making</span>
+<h1>Prioritizing Ideas with an Impact-Effort Matrix</h1>
+<p class="meta">2026-12-17 · 6 min read</p>
+<p class="lead">Idea-gathering meetings are fun. The trouble comes right after. Put forty sticky notes in front of a group, ask “So where do we start?” and the room goes quiet, because every idea looks pretty good. The impact-effort matrix turns that one hard question into two easier ones: “How much will this change things?” and “How much will it cost us to do?”</p>
+
+<h2>Drawing the matrix</h2>
+<p>Draw a large cross on the canvas. With the pen tool, draw one horizontal and one vertical line, then label the top of the vertical axis <strong>High impact</strong> and the right end of the horizontal axis <strong>High effort</strong>. That gives you four boxes.</p>
+<ul>
+  <li><strong>Top left — Quick wins</strong>: high impact, low effort. Do these first.</li>
+  <li><strong>Top right — Big bets</strong>: high impact, high effort. Plan them and tackle them in stages.</li>
+  <li><strong>Bottom left — Fill-ins</strong>: low impact, low effort. Handle them when you have spare time.</li>
+  <li><strong>Bottom right — Skip</strong>: low impact, high effort. Let them go without regret.</li>
+</ul>
+<p>Once each box has a name, the fate of an idea is clear the moment you place it.</p>
+
+<h2>The placement order: one axis at a time</h2>
+<p>If you try to sort ideas straight into the four boxes, the discussion drags on, because people are weighing both criteria at once. Settle one axis at a time instead.</p>
+<h3>1. Start with effort</h3>
+<p>Line up all the idea notes along the horizontal axis, moving low-effort ideas to the left and high-effort ones to the right. The people who will actually do the work know effort best, so give extra weight to developers and owners at this stage.</p>
+<h3>2. Then decide impact</h3>
+<p>Leave each note's horizontal position alone and move them only up or down. Notes likely to change things a lot for customers or the team go up, and smaller ones go down. Here, the opinions of the people closest to customers matter most.</p>
+<p>Splitting it this way cuts down on arguments where “but it's easy” and “but it's important” get tangled together. Each question gets answered at a different time, through different eyes.</p>
+<div class="tip"><p>If several notes describe similar ideas, move them together, stick them in one cluster, and then place the cluster. That saves you from evaluating the same idea twice.</p></div>
+
+<h2>Three common traps</h2>
+<ul>
+  <li><strong>Everything piles up at the top</strong>: your own ideas always look important. Cap the top row, for example “only five notes up here,” so people have to compare.</li>
+  <li><strong>Underestimating effort</strong>: ideas that come with “it's simple, right?” tend to hide the most work. Ask the owner something concrete, like “Can you finish this in a day?”</li>
+  <li><strong>Refusing to let go of the bottom right</strong>: don't delete the ideas you decided not to pursue. Leave them in their box. You can bring them back if circumstances change, and the person who suggested one can see that their idea wasn't brushed aside.</li>
+</ul>
+
+<h2>What to do after the matrix</h2>
+<p>For ideas in the top-left box, assign an owner and a date right away and move them into calendar to-dos. The top-right box is a project in itself, so create a separate board and break it into stages. And save the finished matrix as a PNG. Redraw the same matrix a month later and you can compare which ideas actually made a big difference. That is the best material you will have for making your next round of priorities more accurate.</p>
+<div class="next">Next → <a href="project-kickoff-board.html">Running a Project Kickoff Meeting on a Single Board</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-pFF5398BxcsgB031" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-OUgljFHsAtvM4pSS" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2zvZLKdgoZyxejRz" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2tj2Kg29rpfyO8zL" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="Site links">
+      <a href="../../">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
