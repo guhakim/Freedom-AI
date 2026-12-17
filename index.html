@@ -711,11 +711,6 @@
   }
   /* 광고가 채워지기 전(ins가 display:none)에는 여백까지 사라져 빈 띠가 남지 않는다 */
   .ad-slot .kakao_ad_area { margin: 24px 16px; }
-  /* ── 쿠팡 파트너스 배너 ── */
-  .coupang-slot { padding: 24px 16px; text-align: center; background: var(--paper2); }
-  .coupang-slot iframe { max-width: 100%; }
-  .ad-slot > .coupang-slot { flex-basis: 100%; width: 100%; box-sizing: border-box; align-self: flex-start; } /* 격자가 아닐 때는 광고 아래 한 줄을 다 쓴다 */
-  .coupang-disclosure { margin-top: 8px; font-size: 12px; color: var(--ink3); }
 
   /* ── FOOTER ── */
   footer {
@@ -1238,7 +1233,7 @@
 
 
 <!-- ══════════════════════════
-     AD — 300×250 3개를 한 줄로 + 쿠팡 1개.
+     AD — 300×250 3개를 한 줄로. (쿠팡 파트너스 배너는 사이트 주제와 맞지 않아 뺐다.)
      (예전 5열 격자·양옆 300×250 등 최대 16개를 두었다가 애드센스 "가치 없는 콘텐츠" 판정을 받았다.
       나머지 애드핏 단위는 안내·블로그 페이지에 페이지당 3개씩 나눠 단다 — tools/build-pages.js)
 ══════════════════════════ -->
@@ -1257,14 +1252,6 @@
        data-ad-height="250"></ins>
   <script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
 
-  <!-- 쿠팡 파트너스 다이나믹 배너 — 대가성 문구는 배너 바로 아래에 둔다 -->
-  <div class="coupang-slot" id="coupang-bottom">
-    <script src="https://ads-partners.coupang.com/g.js"></script>
-    <script>
-      new PartnersCoupang.G({"id":1046696,"template":"carousel","trackingCode":"AF6245340","width":String(Math.min(680,document.documentElement.clientWidth-32)),"height":"140","tsource":""});
-    </script>
-    <p class="coupang-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </div>
 </div>
 
 
