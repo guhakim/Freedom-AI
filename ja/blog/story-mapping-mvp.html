@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ja', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/story-mapping-mvp.html' + location.hash);
+})();
+</script>
+<title>ユーザーストーリーマップで最初のバージョンの範囲を決める | Freedom AI</title>
+<meta name="description" content="つくりたい機能に終わりはなく、時間には限りがあります。ユーザーストーリーマップをキャンバスに広げ、最初のバージョンに入れるものと外すものをチームで一緒に切り分ける方法を、ステップごとに説明します。">
+<link rel="canonical" href="https://freedomai-app.vercel.app/ja/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/story-mapping-mvp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ユーザーストーリーマップで最初のバージョンの範囲を決める">
+<meta property="og:description" content="つくりたい機能に終わりはなく、時間には限りがあります。ユーザーストーリーマップをキャンバスに広げ、最初のバージョンに入れるものと外すものをチームで一緒に切り分ける方法を、ステップごとに説明します。">
+<meta property="og:url" content="https://freedomai-app.vercel.app/ja/blog/story-mapping-mvp.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ユーザーストーリーマップで最初のバージョンの範囲を決める","description":"つくりたい機能に終わりはなく、時間には限りがあります。ユーザーストーリーマップをキャンバスに広げ、最初のバージョンに入れるものと外すものをチームで一緒に切り分ける方法を、ステップごとに説明します。","inLanguage":"ja","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/ja/blog/story-mapping-mvp.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="../guide.html">使い方ガイド</a>
+    <a href="../blog.html" aria-current="page">ブログ</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="../../app.html" class="cta">はじめる</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">プロダクト</span>
+<h1>ユーザーストーリーマップで最初のバージョンの範囲を決める</h1>
+<p class="meta">2026-12-17 · 7分で読めます</p>
+<p class="lead">新しいサービスを準備していると、機能リストはあっという間に数十行になります。リストで見ればどれも必要そうに見え、優先順位をつけようとすると、みんなが「これが1番」と言います。ユーザーストーリーマップは、機能を「ユーザーが行うことの順序」の上に配置して、最初のバージョンにかならず必要なものと、あとでもいいものを目で見て切り分けられるようにしてくれます。</p>
+
+<h2>ストーリーマップのかたち</h2>
+<p>ストーリーマップは2つの軸でできています。</p>
+<ul>
+  <li><strong>横軸 — ユーザーの大きな活動</strong>：左から右へ、ユーザーがサービスを使う順に並べます。</li>
+  <li><strong>縦軸 — 詳細な機能</strong>：各活動の下に、その活動を助ける機能を、重要なものから上から下へ積みます。</li>
+</ul>
+<p>リストが1列なら、ストーリーマップは表のように広く展開されます。だから、スペースに余裕のあるキャンバスと相性がいいのです。</p>
+
+<h2>ステップ1. 大きな活動を横に置く</h2>
+<p>みんなで見るキャンバスの上のほうに、ユーザーが最初から最後まで行うことを動詞で書きます。オンラインホワイトボードのサービスを例にすると、こうなります。</p>
+<p><strong>登録する → ボードをつくる → 内容を書き込む → メンバーを呼ぶ → 一緒に整理する → 結果を共有する</strong></p>
+<p>この列を「骨格」と呼びます。骨格に抜けているところがあれば、ユーザーはそこで行き詰まるということです。</p>
+
+<h2>ステップ2. 下に機能を積む</h2>
+<p>各活動の下に、その活動を可能にする機能を付箋で貼ります。メンバー全員が同時に貼り、同じ機能は重ねておきます。たとえば「内容を書き込む」の下には、ペン、付箋、図形、画像の挿入、AI背景除去といった機能が積まれます。</p>
+<p>そのあと、各列の中で順番を決めます。上へ行くほど「これがないとその活動自体が成り立たない」、下へ行くほど「あると嬉しい」です。</p>
+
+<h2>ステップ3. 横に線を引く</h2>
+<p>ここがストーリーマップの核心です。ペンで、マップ全体を横切る線を1本引きます。線より上にある機能だけで、ユーザーが左端から右端まで進めなければなりません。それが最初のバージョンです。</p>
+<p>線を引くときによく出る会話があります。「AI背景除去はうちのサービスの強みなので、最初のバージョンに入れるべきではないですか？」このときの基準はひとつです。その機能がないと、ユーザーが骨格のどれかの段階を通過できないか？ そうでなければ、線の下に下ろします。実際にFreedom AIも、最初はキャンバス・ペン・付箋・リアルタイム共同編集だけで始め、AI機能はその上にあとから積み上げました。</p>
+<div class="tip"><p>線は1本だけでなく、2本目、3本目もあらかじめ引いておきましょう。「2番目のバージョンに入れよう」という約束がボードの上に残れば、線の下に下りた機能を提案した人も納得しやすくなります。</p></div>
+
+<h2>ステップ4. 抜けているところを探す</h2>
+<p>線の上の機能だけを残して、骨格を最初からたどってみます。この過程で、見落としていた機能がよく見つかります。「メンバーを呼ぶ」の下に招待リンクはあるのに、「招待された人が初めて入ったとき、何が見えるのか」は空になっている、といった具合です。こうした抜けは、リストで見ているときには絶対に見えません。</p>
+
+<h2>ストーリーマップを使い続けるには</h2>
+<ul>
+  <li>開発が終わった機能の付箋は、色を変えるかチェックマークをつけておきます。進行状況ボードの役割も兼ねます。</li>
+  <li>ユーザーの意見が入ってきたら、該当する活動の下に別の色の付箋で貼ります。意見が集中する列が、次のバージョンで強化すべき場所です。</li>
+  <li>バージョンが終わるたびにボードをPNGで保存しておけば、プロダクトがどんな順序で育ってきたかの記録になります。</li>
+</ul>
+<div class="next">次の記事 → <a href="online-whiteboard-meeting.html">オンラインホワイトボードで会議時間を半分にする5つのステップ</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-fLCP0coiXJu4HhuL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7umI7PdQvGYewDxt" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-Yoidneee4sSOdfKA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nepiosXHET32MTCn" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="サイト案内">
+      <a href="../../">ホーム</a>
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../blog.html">ブログ</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

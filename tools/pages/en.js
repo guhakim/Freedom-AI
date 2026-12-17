@@ -219,6 +219,282 @@ const pages = [
 
 const posts = [
 {
+  file: 'blog/online-class-whiteboard.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On',
+  desc: 'An online class that only shares a screen turns students into spectators. Here is how to design a lesson around one canvas shared with your students, plus three activities you can use right away.',
+  body: `
+<span class="kicker">Education</span>
+<h1>How to Use a Whiteboard in Online Classes So Students Actually Get Hands-On</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">The most common scene in an online class is a teacher clicking through slides while students listen with their cameras off. Ask a question, get silence, and the lesson quickly turns into a lecture video. Build in moments where students write and move things themselves, and the mood changes. The key is to stop showing your screen and instead bring everyone onto the same canvas.</p>
+
+<h2>Before class: divide the canvas like a classroom</h2>
+<p>A classroom has a blackboard, group desks and a bulletin board, each in its own place. If you divide the canvas the same way, students never have to wonder where to write what.</p>
+<ul>
+  <li><strong>Top left — today’s goal</strong>: One sentence only, such as “I can explain adding fractions with a picture.”</li>
+  <li><strong>Center — teacher area</strong>: Explanatory diagrams and worked examples go here. Tell students up front that this zone is look-only.</li>
+  <li><strong>Right — group area</strong>: Draw one rectangle per group and write each group’s name on its box.</li>
+  <li><strong>Bottom — question board</strong>: A place where students who find it hard to raise a hand can stick a sticky note with their question.</li>
+</ul>
+<p>Because the canvas is infinite, you can leave generous space and never run out of room. In fact, leaving wide gaps between group boxes keeps students from accidentally touching each other’s work.</p>
+<div class="tip"><p>If the class is new to the tool, spend the first five minutes on one task: write your name on a sticky note and stick it in your group’s box. Most students pick up the tools by doing, with no separate tutorial.</p></div>
+
+<h2>Activity 1. Surface what they think: one-minute sticky notes</h2>
+<p>At the start of a new unit, give students one minute to write whatever comes to mind when they hear a key word. There is no right answer, so the pressure is low, and you can see at a glance what students already know and what they have wrong.</p>
+<p>Drag the notes into clusters as you talk through them — “this is right, this is something we will check today” — and you have your introduction.</p>
+
+<h2>Activity 2. Group problem-solving: drawing together in one box</h2>
+<p>Give each group one problem and have them work out the solution with the pen in their own box. Since everyone’s cursor is visible in real time, you can tell right away who is participating and who has stalled. Jump to a stalled group’s box and leave a quick note — “looks like you got stuck here” — and it is much faster than visiting breakout rooms one by one.</p>
+<p>When the solutions are done, have groups swap boxes. Even just leaving a sticky note next to another group’s work with “one thing I liked, one thing I wonder” creates a real chance to learn from each other.</p>
+
+<h2>Activity 3. Wrap-up: exit cards</h2>
+<p>Three minutes before the end, make three boxes next to the question board: <strong>What I learned today</strong>, <strong>What is still confusing</strong> and <strong>What I want to know more about</strong>. If each student sticks one note in each box before leaving, you have the most accurate material available for planning the next lesson.</p>
+
+<h2>After class: leave the board as it is</h2>
+<p>Don’t erase the board when class ends. Save it as a PNG and post it to the class bulletin board. For absent students it works as a summary of the lesson, and for you it is a record of how students’ thinking changed. Opening the next class with a quick look at the previous board also makes review feel natural.</p>
+
+<h2>Common problems and how to handle them</h2>
+<ul>
+  <li><strong>A student doodling as a joke</strong>: Before the activity, write a rule at the very top of the board: “Write only inside your own group’s box.” When a rule is visible, more students follow it.</li>
+  <li><strong>A student who isn’t participating</strong>: Set up small named sticky-note slots inside each group box in advance. An empty slot stands out, and students often fill it themselves.</li>
+  <li><strong>The screen gets cluttered</strong>: Each time an activity ends, push that area off to the side and start in a fresh area. That is exactly what an infinite canvas is good for.</li>
+</ul>
+<div class="next">Next → <a href="customer-journey-map.html">Mapping the Customer Journey with 30 Sticky Notes</a></div>
+`},
+{
+  file: 'blog/customer-journey-map.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'Mapping the Customer Journey with 30 Sticky Notes',
+  desc: 'A customer journey map lays out everything from the moment a customer discovers your service to the moment they leave, all on one page. Here are the steps your team can finish in an hour, plus the common mistakes.',
+  body: `
+<span class="kicker">Planning</span>
+<h1>Mapping the Customer Journey with 30 Sticky Notes</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">When someone in a planning meeting says “this is how users will use it,” everyone is usually picturing a different user. A customer journey map is a tool for pulling those pictures out onto one page and getting them aligned. You don’t need heavy research: your team can draw a first map from what it already knows.</p>
+
+<h2>Prep: one customer, one goal</h2>
+<p>The most common mistake with journey maps is trying to draw “all users” at once. Before you start, describe one specific customer on a single sticky note.</p>
+<p>For example: “A thirtysomething office worker who cooks dinner alone after work, with the goal of getting a meal on the table in 20 minutes.” A different customer means a different journey, so save the others for the next map.</p>
+
+<h2>Step 1. Lay out the stages along the horizontal axis (10 minutes)</h2>
+<p>Draw five large rectangles side by side across the top of the canvas and name each stage. Stages vary by service, but these five are enough to start with.</p>
+<ol>
+  <li><strong>Aware</strong> — Where did they first see us?</li>
+  <li><strong>Considering</strong> — The moment they compare us with other options</li>
+  <li><strong>First use</strong> — From signing up to getting a first result</li>
+  <li><strong>Ongoing use</strong> — The second visit, the tenth visit</li>
+  <li><strong>Leaving or recommending</strong> — The moment they quit or tell someone else</li>
+</ol>
+<p>Connect the stages with arrows. Arrows naturally raise the question, “What makes them move on to the next stage?”</p>
+
+<h2>Step 2. Write down the actions (15 minutes)</h2>
+<p>For each stage, write what the customer actually does on yellow sticky notes: “types ‘easy dinner’ into the search bar,” “reads three reviews.” Stick to visible actions. Save feelings and interpretation for later.</p>
+<p>If everyone writes at the same time, you will get several notes for the same action. Move the duplicates close together and stack them. When many people wrote the same thing, that is how you know the action is real.</p>
+
+<h2>Step 3. Draw the emotional highs and lows (10 minutes)</h2>
+<p>Below the actions, draw a single line with the pen. When the customer is feeling good, the line goes up; when they are frustrated, it goes down. The deepest dip is exactly where you should fix things.</p>
+<p>As you draw the line, have people explain out loud, “Why did the mood drop here?” Write each explanation on a pink sticky note and stick it next to the line. You will get sentences like “too many fields in the signup form” or “no idea what to do on the first screen.”</p>
+
+<h2>Step 4. Pick your opportunities (15 minutes)</h2>
+<p>At each dip in the emotion line, add improvement ideas on green sticky notes. Once the ideas are in, everyone votes with three dots each. Move only the top two or three into this quarter’s work, and leave the rest on the map. The map is also something you will pull out again next quarter.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Writing stages from the company’s point of view</strong>: Instead of “lead generation” or “conversion,” use the words the customer would actually use.</li>
+  <li><strong>Drawing only the happy path</strong>: The path of customers who give up halfway matters more. Draw the arrows for leaving, too.</li>
+  <li><strong>Drawing it once and calling it done</strong>: Swap in new sticky notes whenever real customer interviews or support inquiries come in, and the map gets more accurate over time.</li>
+</ul>
+<div class="tip"><p>Your first map is a record of “what we believe about our customers.” It is fine if parts of it are wrong. The first goal is to put those beliefs in a form where you can see that they are wrong.</p></div>
+<div class="next">Next → <a href="weekly-planning-board.html">A Week on One Page: A Personal Weekly Planning Board</a></div>
+`},
+{
+  file: 'blog/weekly-planning-board.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'A Week on One Page: A Personal Weekly Planning Board',
+  desc: 'Collaboration tools are not just for teams. Here is a personal weekly planning method that lays out the shape of your week on a single canvas, something a to-do list app never quite shows.',
+  body: `
+<span class="kicker">Productivity</span>
+<h1>A Week on One Page: A Personal Weekly Planning Board</h1>
+<p class="meta">2026-12-17 · 6 min read</p>
+<p class="lead">A to-do app stacks up everything you need to do, but it doesn’t show how those tasks are distributed across the week: the pile-up on Thursday, the empty Wednesday afternoon. Spread the week across a canvas and your tasks stop being a list and become a map.</p>
+
+<h2>Board layout: three rows are enough</h2>
+<p>Draw seven boxes across the canvas, Monday through Sunday, then add two more areas above and below them.</p>
+<ul>
+  <li><strong>Top — three things to finish this week</strong>: The key is never going past three.</li>
+  <li><strong>Middle — the day boxes</strong>: This is where you stick sticky notes for appointments and tasks.</li>
+  <li><strong>Bottom — the waiting room</strong>: Somewhere to toss someday tasks and stray ideas for now.</li>
+</ul>
+
+<h2>Sunday evening, 15 minutes: make the plan</h2>
+<ol>
+  <li><strong>Empty your head (5 minutes)</strong>: Write everything that comes to mind on sticky notes and throw them into the waiting room. Don’t worry about size or order.</li>
+  <li><strong>Pick three (3 minutes)</strong>: From the waiting room, choose the three things that would feel best to have finished this week and move them to the top.</li>
+  <li><strong>Place them on days (7 minutes)</strong>: Break those three things into small steps and stick them in the day boxes. If you put commitments you already have on the board first, in a different color, the free time stands out.</li>
+</ol>
+<div class="tip"><p>Assigning colors makes the board readable at a glance. For example: yellow for work, green for exercise and health, pink for social plans. At the end of the week, which colors dominate is the portrait of that week.</p></div>
+
+<h2>Weekday mornings, 2 minutes: look only at today</h2>
+<p>In the morning, don’t look at the whole board. Zoom in on today’s box. Pinch-zoom until it fills the screen, and only today’s tasks remain while everything else drops out of view. Cross off finished tasks with the pen, or move them out of the box. It is better not to erase them, because when you look back at the weekend you want to see what you did.</p>
+<p>If a day slips, just drag the leftover notes into tomorrow’s box. But if the same note slips for more than three days, that task is probably too big, or not really important. Break it down further, or send it back to the waiting room.</p>
+
+<h2>Put deadline tasks in calendar to-dos</h2>
+<p>Sticky notes are great because you can move them freely, but that also makes date-bound tasks easy to miss. For things whose dates never change, like a submission deadline or a utility bill, set the date in a calendar to-do and keep it separate. Let the board be where you see the flow of the week and the calendar be where you guard what must not be missed, and both stay light.</p>
+
+<h2>Sunday’s five-minute look back</h2>
+<p>Before planning the new week, look at last week’s board and check just three things.</p>
+<ul>
+  <li>How many of your three must-do items did you finish?</li>
+  <li>Which sticky note got pushed back the most?</li>
+  <li>What took longer than you expected?</li>
+</ul>
+<p>Save last week’s board as a PNG, then shift over to fresh space and start the new week. After a few weeks, you begin to see how much you can actually get done in a week. The secret to good planning is not willpower; it is that sense of your own capacity.</p>
+<div class="next">Next → <a href="mind-map-vs-canvas.html">When Your Mind Map Gets Stuck, Organize Your Thinking on an Infinite Canvas</a></div>
+`},
+{
+  file: 'blog/mind-map-vs-canvas.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'When Your Mind Map Gets Stuck, Organize Your Thinking on an Infinite Canvas',
+  desc: 'A mind map that branches out from a central topic is handy, but it hits a limit once your ideas start to tangle. Here is when and how to mix mind maps with free-form layout.',
+  body: `
+<span class="kicker">Thinking</span>
+<h1>When Your Mind Map Gets Stuck, Organize Your Thinking on an Infinite Canvas</h1>
+<p class="meta">2026-12-17 · 6 min read</p>
+<p class="lead">A mind map is a great tool for getting ideas out of your head. Write the central topic, branch outward, and thoughts follow one after another. But once the branches go three or four levels deep, something odd happens. You realize that ideas on different branches are actually connected, and a tree structure has no place to show that connection.</p>
+
+<h2>When a mind map works well</h2>
+<ul>
+  <li>When you have one clear topic and are filling in details as you go down</li>
+  <li>When the end product is naturally hierarchical, like a presentation outline or the skeleton of an article</li>
+  <li>When you need to jot down whatever comes to mind quickly</li>
+</ul>
+<p>In these cases, just use a mind map. Put one sticky note in the middle of the canvas and connect branches with arrows, and you have a mind map.</p>
+
+<h2>Signs your mind map is stuck</h2>
+<ul>
+  <li>You are writing the same thing on two different branches</li>
+  <li>You spend a long time wondering, “Which branch does this go under?”</li>
+  <li>A small idea at the end of a branch starts to look like the most important one</li>
+</ul>
+<p>When you see these signs, it is time to set the tree structure aside for a while.</p>
+
+<h2>Switching to free-form layout in three steps</h2>
+<h3>1. Cut the branches and keep only the sticky notes</h3>
+<p>Leave the mind map where it is, copy the sticky notes, and scatter them in empty space. Because the original stays intact and you can always go back, you can scatter them without worry. On an infinite canvas, this kind of “make another one next to it” work never runs into space limits.</p>
+<h3>2. Group the close ones</h3>
+<p>This time, express relationships through distance instead of hierarchy. Move notes that feel related close together and they snap into place like magnets. There will be moments when ideas from different branches gather into one cluster, and that is exactly the connection a mind map could not show you.</p>
+<h3>3. Draw arrows between clusters</h3>
+<p>Once you have clusters, mark the relationships between them with arrows: “cause → effect,” “this has to happen before that can.” If the arrows pile up on one cluster, that cluster is likely the heart of the topic.</p>
+
+<h2>Example: “Why our team meetings are inefficient”</h2>
+<p>Start with a mind map and you get branches like “agenda,” “attendees,” “time” and “tools.” Switch to free-form layout, though, and “the agenda isn’t shared in advance” (from the agenda branch) and “people who don’t need to be there attend” (from the attendees branch) end up in one cluster. Both problems came from the same cause: the purpose of the meeting was unclear. The solution converges too: always write one line stating the purpose in the meeting invitation.</p>
+
+<h2>Summary</h2>
+<ul>
+  <li>Use a mind map to get ideas out, and free-form layout to connect them</li>
+  <li>When switching, don’t delete the original; copy it alongside and start from there</li>
+  <li>Express relationships with distance and arrows instead of hierarchy</li>
+  <li>Where the arrows gather is the core</li>
+</ul>
+<div class="next">Next → <a href="remote-workshop-checklist.html">A Checklist for Remote Workshop Facilitators: From Prep to Wrap-Up</a></div>
+`},
+{
+  file: 'blog/remote-workshop-checklist.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'A Checklist for Remote Workshop Facilitators: From Prep to Wrap-Up',
+  desc: 'For a two- or three-hour remote workshop, the facilitator’s preparation decides half the outcome. Here is everything to take care of, in chronological order, from a week before to the day after.',
+  body: `
+<span class="kicker">Workshops</span>
+<h1>A Checklist for Remote Workshop Facilitators: From Prep to Wrap-Up</h1>
+<p class="meta">2026-12-17 · 8 min read</p>
+<p class="lead">A one-hour meeting and a three-hour workshop are completely different jobs. In a workshop, participants have to build something together, and there will always be a stretch where attention sags. In person you can carry the room with energy, but on a screen the problem shows up for everyone to see. This checklist gathers what a facilitator needs to take care of, in chronological order.</p>
+
+<h2>One week before</h2>
+<ul>
+  <li><strong>Define the outcome in one sentence</strong>: “When the workshop ends, what will we have in hand?” For example: “Five priority projects for next quarter, each with an owner.” Without this sentence, a workshop ends as a nice conversation.</li>
+  <li><strong>Break the schedule into 15 to 25 minute blocks</strong>: Focus drifts when one activity runs past 30 minutes. Always build in a 10-minute break every 90 minutes.</li>
+  <li><strong>Keep it to eight participants or fewer</strong>: If there are more, split into groups and give each group a helper.</li>
+</ul>
+
+<h2>Three days before</h2>
+<ul>
+  <li><strong>Build the board in advance</strong>: Lay out the canvas from left to right in the order of the activities. Above each area, write the activity name, the time allotted and a one-line description. Even if participants get lost, one look at the board tells them where they are.</li>
+  <li><strong>Stick one example note in each area</strong>: A box with an example fills up much faster than an empty one.</li>
+  <li><strong>Send the invite link along with the schedule</strong>: If there is pre-work, have people fill it in ahead of time in a “Pre-work” box on the same board.</li>
+</ul>
+
+<h2>The day itself, 10 minutes before</h2>
+<ul>
+  <li>Scroll through the board from start to finish once, checking for typos and missing boxes.</li>
+  <li>In the entrance area, write “When you arrive, please stick a note with your name.” Early arrivals have something to do, and you can see right away who has joined.</li>
+  <li>Get a timer ready. Simply announcing the time remaining for each activity makes the session much tighter.</li>
+</ul>
+
+<h2>During the workshop</h2>
+<ul>
+  <li><strong>Use the first 10 minutes to warm up</strong>: Ask one light question unrelated to the topic and have people answer on sticky notes. It also gives them time to get used to the tool.</li>
+  <li><strong>Write before you speak</strong>: For each activity, give three to five minutes of quiet writing first. It is the simplest way to stop the best talkers from dominating the workshop.</li>
+  <li><strong>Watch the cursors</strong>: If a cursor hasn’t moved for a while, call that person by name and ask for their view.</li>
+  <li><strong>Use a parking lot box</strong>: When the conversation drifts off topic, say “Good point, let me park that,” and move it to a separate box set aside for this. You keep to time without cutting anyone off.</li>
+</ul>
+<div class="tip"><p>The moment right after a break is when things come apart most easily. As soon as people are back, give a one-minute summary of the results so far to pick the thread up again.</p></div>
+
+<h2>The last 20 minutes</h2>
+<ul>
+  <li>Check the outcome box. Is the result you defined in that one sentence on the board?</li>
+  <li>Attach an owner and a date to each decision and move it into calendar to-dos.</li>
+  <li>Go through the parking lot together and sort each item into “next meeting,” “separate owner” or “drop.”</li>
+  <li>Use the last three minutes to collect “what worked and what to change” on sticky notes. It is the best prep material for your next workshop.</li>
+</ul>
+
+<h2>The next day</h2>
+<ul>
+  <li>Save the board as a PNG and share it with participants. A single board reads far better than long meeting minutes.</li>
+  <li>Confirm the calendar to-dos were actually assigned to the right owners.</li>
+  <li>Read the participant feedback and note one thing to build into the next workshop’s schedule.</li>
+</ul>
+<div class="next">Next → <a href="story-mapping-mvp.html">Scoping Your First Version with a User Story Map</a></div>
+`},
+{
+  file: 'blog/story-mapping-mvp.html', nav: 'blog', article: { date: '2026-12-17' },
+  title: 'Scoping Your First Version with a User Story Map',
+  desc: 'The features you want to build are endless, and your time is not. Here is a step-by-step guide to spreading a user story map across the canvas so your team can decide together what goes into the first version and what stays out.',
+  body: `
+<span class="kicker">Product</span>
+<h1>Scoping Your First Version with a User Story Map</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">When you prepare a new service, the feature list quickly runs to dozens of lines. On a list, everything looks necessary, and if you ask people to prioritize, everyone says theirs is number one. A user story map places features along “the order of what users do,” so you can see for yourself what the first version must have and what can wait.</p>
+
+<h2>The shape of a story map</h2>
+<p>A story map has two axes.</p>
+<ul>
+  <li><strong>Horizontal axis — the user’s big activities</strong>: Arranged from left to right in the order in which users go through the service.</li>
+  <li><strong>Vertical axis — detailed features</strong>: Under each activity, stack the features that support it, most important at the top and least at the bottom.</li>
+</ul>
+<p>If a list is a single line, a story map spreads out wide like a table. That makes it a natural fit for a canvas with plenty of room.</p>
+
+<h2>Step 1. Lay out the big activities horizontally</h2>
+<p>At the top of the shared canvas, write what the user does from start to finish, as verbs. Using an online whiteboard service as the example, it looks like this.</p>
+<p><strong>Sign up → Create a board → Fill in content → Invite teammates → Organize together → Share the result</strong></p>
+<p>This row is called the “backbone.” If there is a gap in the backbone, it means users get stuck at that point.</p>
+
+<h2>Step 2. Stack features underneath</h2>
+<p>Under each activity, stick sticky notes for the features that make it possible. Everyone on the team adds notes at the same time, and identical features are stacked on top of each other. For example, under “Fill in content” you would end up with the pen, sticky notes, shapes, image upload and AI background removal.</p>
+<p>Next, set the order within each column. The higher up, the more it is “without this, the activity itself doesn’t work”; the lower down, the more it is “nice to have.”</p>
+
+<h2>Step 3. Draw a line across</h2>
+<p>This is the heart of the story map. With the pen, draw one line across the entire map. Using only the features above the line, a user should be able to get from the far left to the far right. That is your first version.</p>
+<p>A conversation tends to come up when you draw the line. “AI background removal is what makes us different, so shouldn’t it be in the first version?” The test is a single question: without this feature, is there a step in the backbone that users cannot get through? If not, it goes below the line. In fact, Freedom AI started out with only the canvas, pen, sticky notes and real-time collaboration, and the AI features were layered on top later.</p>
+<div class="tip"><p>Don’t draw just one line; draw a second and a third as well. When the promise “let’s put it in the second version” stays on the board, it is easier for the person who proposed a feature that moved below the line to accept it.</p></div>
+
+<h2>Step 4. Look for gaps</h2>
+<p>Keep only the features above the line and walk the backbone from the start. This is often where you discover missing features. Under “Invite teammates” there might be only an invite link, while “what does an invited person see the first time they arrive?” is empty. Gaps like this never show up when you look at a list.</p>
+
+<h2>Keeping your story map alive</h2>
+<ul>
+  <li>Change the color of a sticky note, or add a check mark, once its feature is built. The map doubles as a progress board.</li>
+  <li>When user feedback comes in, stick it under the relevant activity on a different color of note. The columns where feedback clusters are where the next version needs reinforcement.</li>
+  <li>Save the board as a PNG at the end of each version, and you will have a record of the order in which the product grew.</li>
+</ul>
+<div class="next">Next → <a href="online-whiteboard-meeting.html">Cut Meeting Time in Half with an Online Whiteboard: 5 Steps</a></div>
+`},
+{
   file: 'blog/online-whiteboard-meeting.html', nav: 'blog', article: { date: '2026-11-14' },
   title: 'Cut Meeting Time in Half with an Online Whiteboard: 5 Steps',
   desc: 'Meetings that run on talk alone drag on and end without clear conclusions. Here is a practical way to run one with a single whiteboard, from organizing the agenda to recording decisions.',

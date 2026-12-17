@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ja', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/weekly-planning-board.html' + location.hash);
+})();
+</script>
+<title>1週間を1枚に — ひとりで使う週間計画ボード | Freedom AI</title>
+<meta name="description" content="コラボレーションツールはチームだけのものではありません。ToDoアプリでは見えにくかった1週間の流れを、キャンバス1枚に広げる個人用の週間計画法を紹介します。">
+<link rel="canonical" href="https://freedomai-app.vercel.app/ja/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/weekly-planning-board.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="1週間を1枚に — ひとりで使う週間計画ボード">
+<meta property="og:description" content="コラボレーションツールはチームだけのものではありません。ToDoアプリでは見えにくかった1週間の流れを、キャンバス1枚に広げる個人用の週間計画法を紹介します。">
+<meta property="og:url" content="https://freedomai-app.vercel.app/ja/blog/weekly-planning-board.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"1週間を1枚に — ひとりで使う週間計画ボード","description":"コラボレーションツールはチームだけのものではありません。ToDoアプリでは見えにくかった1週間の流れを、キャンバス1枚に広げる個人用の週間計画法を紹介します。","inLanguage":"ja","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/ja/blog/weekly-planning-board.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="../guide.html">使い方ガイド</a>
+    <a href="../blog.html" aria-current="page">ブログ</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="../../app.html" class="cta">はじめる</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">生産性</span>
+<h1>1週間を1枚に — ひとりで使う週間計画ボード</h1>
+<p class="meta">2026-12-17 · 6分で読めます</p>
+<p class="lead">ToDoアプリにはやるべきことがきれいに積み上がっていきますが、それらが1週間のなかでどう並んでいるかは、あまり見えてきません。木曜日に集中している仕事や、何も入っていない水曜日の午後のようなものです。キャンバスに1週間を横に広げておくと、やることは「リスト」ではなく「地図」になります。</p>
+
+<h2>ボードの構成：3段あれば十分</h2>
+<p>キャンバスに月曜日から日曜日までの7つの枠を横に描き、その上下に2つのエリアを加えます。</p>
+<ul>
+  <li><strong>いちばん上 — 今週かならず終わらせる3つ</strong>：3つを超えないことが大切です。</li>
+  <li><strong>真ん中 — 曜日の枠</strong>：予定とやることの付箋を貼る場所です。</li>
+  <li><strong>いちばん下 — 待機室</strong>：いつかやること、思いついたアイデアをひとまず放り込んでおく場所です。</li>
+</ul>
+
+<h2>日曜日の夜15分：計画を立てる</h2>
+<ol>
+  <li><strong>頭の中を空にする（5分）</strong>：思い浮かぶことをすべて付箋に書いて待機室に放り込みます。大きさや順番は気にしません。</li>
+  <li><strong>3つを選ぶ（3分）</strong>：待機室から、今週終わると気持ちがいちばん軽くなることを3つ選んで、いちばん上に移します。</li>
+  <li><strong>曜日に配置する（7分）</strong>：3つの仕事を小さなステップに分けて、曜日の枠に貼ります。すでに決まっている予定を別の色の付箋で先に貼っておくと、空いている時間が見えてきます。</li>
+</ol>
+<div class="tip"><p>付箋の色を決めておくと、ボードがひと目で読めるようになります。たとえば黄色は仕事、緑は運動と健康、ピンクは約束。1週間が終わったときにどの色が多かったかが、その週の姿です。</p></div>
+
+<h2>平日の朝2分：今日の枠だけを見る</h2>
+<p>朝はボード全体を見ずに、今日の枠だけを拡大して見ます。ピンチ操作で今日の枠を画面いっぱいにすれば、今日やることだけが残り、ほかは視界から消えます。終わったことはペンで線を引くか、枠の外へ移します。消さないほうがおすすめです。週末に振り返るとき、何をしたのかが見えている必要があるからです。</p>
+<p>1日ぶんが先送りになったなら、残った付箋を翌日の枠へドラッグするだけです。このとき、同じ付箋が3日以上先送りになっているなら、その仕事は大きすぎるか、実はそれほど重要ではない可能性が高いです。もっと小さく分けるか、待機室に戻しましょう。</p>
+
+<h2>期限のある仕事はカレンダーのToDoへ</h2>
+<p>付箋は自由に動かせるのが利点ですが、日付が決まっている仕事は見落としやすくなります。提出期限や公共料金の支払いのように日付が変わらないものは、カレンダーのToDoに日付を指定して別に書いておきましょう。ボードは流れを見る場所、カレンダーは逃してはいけないことを守る場所と役割を分ければ、どちらも軽くなります。</p>
+
+<h2>日曜日にする5分の振り返り</h2>
+<p>新しい週を計画する前に、先週のボードを見ながら3つだけ確認します。</p>
+<ul>
+  <li>かならず終わらせる3つのうち、いくつ終わったか</li>
+  <li>いちばん多く先送りになった付箋は何だったか</li>
+  <li>予想より時間がかかった仕事は何だったか</li>
+</ul>
+<p>先週のボードはPNGで保存しておき、新しい週は隣にスペースを移して始めます。何週間か積み重なると、自分が1週間に実際にこなせる量が見えてきます。計画を上手に立てるコツは、意志の力ではなく、その感覚です。</p>
+<div class="next">次の記事 → <a href="mind-map-vs-canvas.html">マインドマップに行き詰まったとき、無限キャンバスで考えを整理する方法</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nsZl5jT4YUxIqHls" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-pFF5398BxcsgB031" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-OUgljFHsAtvM4pSS" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="サイト案内">
+      <a href="../../">ホーム</a>
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../blog.html">ブログ</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

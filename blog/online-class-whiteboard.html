@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ko', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../' + dirs[want] + 'blog/online-class-whiteboard.html' + location.hash);
+})();
+</script>
+<title>온라인 수업에서 학생이 실제로 손을 움직이게 만드는 화이트보드 활용법 | Freedom AI</title>
+<meta name="description" content="화면 공유만 하는 온라인 수업은 학생을 구경꾼으로 만듭니다. 한 장의 캔버스를 학생과 나눠 쓰는 수업 설계법과 바로 쓸 수 있는 활동 세 가지를 소개합니다.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/online-class-whiteboard.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="온라인 수업에서 학생이 실제로 손을 움직이게 만드는 화이트보드 활용법">
+<meta property="og:description" content="화면 공유만 하는 온라인 수업은 학생을 구경꾼으로 만듭니다. 한 장의 캔버스를 학생과 나눠 쓰는 수업 설계법과 바로 쓸 수 있는 활동 세 가지를 소개합니다.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/blog/online-class-whiteboard.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../fonts.css?v=2">
+<link rel="stylesheet" href="../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"온라인 수업에서 학생이 실제로 손을 움직이게 만드는 화이트보드 활용법","description":"화면 공유만 하는 온라인 수업은 학생을 구경꾼으로 만듭니다. 한 장의 캔버스를 학생과 나눠 쓰는 수업 설계법과 바로 쓸 수 있는 활동 세 가지를 소개합니다.","inLanguage":"ko","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/blog/online-class-whiteboard.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../" class="logo"><img src="../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="주 메뉴">
+    <a href="../guide.html">사용 가이드</a>
+    <a href="../blog.html" aria-current="page">블로그</a>
+    <a href="../faq.html">자주 묻는 질문</a>
+    <a href="../app.html" class="cta">시작하기</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">교육</span>
+<h1>온라인 수업에서 학생이 실제로 손을 움직이게 만드는 화이트보드 활용법</h1>
+<p class="meta">2026-12-17 · 읽는 데 7분</p>
+<p class="lead">온라인 수업에서 가장 흔한 장면은 선생님이 슬라이드를 넘기고 학생들은 카메라를 끈 채 듣는 모습입니다. 질문을 던져도 대답이 없으면 수업은 금세 강의 영상처럼 됩니다. 학생이 무언가를 직접 쓰고 옮기는 순간을 수업 안에 만들어 두면 분위기가 달라집니다. 핵심은 선생님의 화면을 보여 주는 대신, 모두가 같은 캔버스에 들어오게 하는 것입니다.</p>
+
+<h2>수업 전: 캔버스를 “교실 배치”처럼 나눈다</h2>
+<p>교실에는 칠판, 모둠 책상, 게시판이 따로 있습니다. 캔버스도 같은 방식으로 나눠 두면 학생이 어디에 무엇을 써야 할지 헤매지 않습니다.</p>
+<ul>
+  <li><strong>왼쪽 위 — 오늘의 목표</strong>: “분수의 덧셈을 그림으로 설명할 수 있다”처럼 한 문장만 적습니다.</li>
+  <li><strong>가운데 — 선생님 영역</strong>: 설명용 그림과 예제를 둡니다. 학생에게는 “이 칸은 보기만 하기”라고 미리 약속합니다.</li>
+  <li><strong>오른쪽 — 모둠 영역</strong>: 사각형 도형으로 모둠 수만큼 칸을 만들고, 칸마다 모둠 이름을 적습니다.</li>
+  <li><strong>아래 — 질문 게시판</strong>: 손을 들기 어려운 학생이 포스트잇으로 질문을 붙이는 곳입니다.</li>
+</ul>
+<p>무한 캔버스라서 칸을 넉넉하게 잡아도 공간이 모자라지 않습니다. 오히려 모둠 칸 사이를 충분히 띄워야 학생들이 서로의 칸을 실수로 건드리지 않습니다.</p>
+<div class="tip"><p>처음 쓰는 반이라면 첫 5분은 “자기 이름을 포스트잇에 쓰고 모둠 칸에 붙이기”만 시켜 보세요. 도구 사용법을 따로 설명하지 않아도 대부분 손으로 익힙니다.</p></div>
+
+<h2>활동 1. 생각 꺼내기 — 1분 포스트잇</h2>
+<p>새 단원을 시작할 때 “이 단어를 들으면 떠오르는 것”을 1분 동안 포스트잇에 쓰게 합니다. 정답이 없는 질문이라 부담이 적고, 선생님은 학생들이 이미 알고 있는 것과 잘못 알고 있는 것을 한눈에 확인할 수 있습니다.</p>
+<p>모인 포스트잇을 선생님이 몇 개씩 끌어다 묶으면서 “이건 맞는 이야기, 이건 오늘 확인해 볼 이야기”라고 말로 정리해 주면 그대로 도입부가 됩니다.</p>
+
+<h2>활동 2. 모둠 풀이 — 같은 칸에서 함께 그리기</h2>
+<p>모둠별로 문제 하나를 주고, 자기 모둠 칸에서 풀이를 펜으로 그리게 합니다. 다른 사람의 커서가 실시간으로 보이기 때문에, 누가 참여하고 누가 멈춰 있는지 선생님이 바로 알 수 있습니다. 멈춰 있는 모둠 칸으로 이동해 “여기서 막혔구나” 하고 한마디 남기면, 소회의실을 하나씩 돌아다니는 것보다 훨씬 빠릅니다.</p>
+<p>풀이가 끝나면 모둠끼리 칸을 바꿔 보게 하세요. 다른 모둠의 풀이 옆에 포스트잇으로 “좋은 점 하나, 궁금한 점 하나”를 남기는 것만으로도 서로 배우는 시간이 생깁니다.</p>
+
+<h2>활동 3. 마무리 — 출구 카드</h2>
+<p>수업 끝 3분 전, 질문 게시판 옆에 세 칸을 만듭니다. <strong>오늘 알게 된 것</strong>, <strong>아직 헷갈리는 것</strong>, <strong>더 알고 싶은 것</strong>. 학생이 각 칸에 포스트잇을 하나씩 붙이고 나가면, 그게 다음 수업을 준비하는 가장 정확한 자료가 됩니다.</p>
+
+<h2>수업 후: 보드를 그대로 남긴다</h2>
+<p>수업이 끝난 보드는 지우지 말고 PNG로 저장해 학급 게시판에 올려 두세요. 결석한 학생에게는 수업 내용 요약이 되고, 선생님에게는 학생들의 생각이 어떻게 바뀌었는지 보여 주는 기록이 됩니다. 다음 시간에 지난 보드를 잠깐 보여 주며 시작하면 복습도 자연스럽게 됩니다.</p>
+
+<h2>자주 생기는 문제와 대처</h2>
+<ul>
+  <li><strong>장난으로 그림을 그리는 학생</strong>: 활동 시작 전에 “자기 모둠 칸 밖에는 쓰지 않기” 규칙을 보드 맨 위에 적어 둡니다. 규칙이 눈에 보이면 지키는 비율이 높아집니다.</li>
+  <li><strong>참여하지 않는 학생</strong>: 모둠 칸 안에 이름이 적힌 작은 포스트잇 자리를 미리 만들어 두면, 빈자리가 눈에 띄어 스스로 채우는 경우가 많습니다.</li>
+  <li><strong>화면이 복잡해짐</strong>: 활동이 하나 끝날 때마다 해당 영역을 옆으로 밀어 두고 새 영역에서 시작합니다. 무한 캔버스의 장점을 살리는 방법입니다.</li>
+</ul>
+<div class="next">다음 글 → <a href="customer-journey-map.html">포스트잇 30장으로 고객 여정 지도 그리기</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7umI7PdQvGYewDxt" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-Yoidneee4sSOdfKA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nepiosXHET32MTCn" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="사이트 안내">
+      <a href="../">홈</a>
+      <a href="../guide.html">사용 가이드</a>
+      <a href="../blog.html">블로그</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

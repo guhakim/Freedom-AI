@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ja', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/online-class-whiteboard.html' + location.hash);
+})();
+</script>
+<title>オンライン授業で生徒が実際に手を動かすホワイトボード活用法 | Freedom AI</title>
+<meta name="description" content="画面共有だけのオンライン授業は、生徒を傍観者にしてしまいます。1枚のキャンバスを生徒と分け合う授業の設計法と、すぐ使える3つの活動を紹介します。">
+<link rel="canonical" href="https://freedomai-app.vercel.app/ja/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/online-class-whiteboard.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/online-class-whiteboard.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="オンライン授業で生徒が実際に手を動かすホワイトボード活用法">
+<meta property="og:description" content="画面共有だけのオンライン授業は、生徒を傍観者にしてしまいます。1枚のキャンバスを生徒と分け合う授業の設計法と、すぐ使える3つの活動を紹介します。">
+<meta property="og:url" content="https://freedomai-app.vercel.app/ja/blog/online-class-whiteboard.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"オンライン授業で生徒が実際に手を動かすホワイトボード活用法","description":"画面共有だけのオンライン授業は、生徒を傍観者にしてしまいます。1枚のキャンバスを生徒と分け合う授業の設計法と、すぐ使える3つの活動を紹介します。","inLanguage":"ja","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/ja/blog/online-class-whiteboard.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="../guide.html">使い方ガイド</a>
+    <a href="../blog.html" aria-current="page">ブログ</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="../../app.html" class="cta">はじめる</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">教育</span>
+<h1>オンライン授業で生徒が実際に手を動かすホワイトボード活用法</h1>
+<p class="meta">2026-12-17 · 7分で読めます</p>
+<p class="lead">オンライン授業でよく見かけるのは、先生がスライドをめくり、生徒がカメラを切ったまま聞いている光景です。問いかけても返事がなければ、授業はすぐに講義動画のようになってしまいます。生徒が自分で書いたり動かしたりする瞬間を授業の中につくっておくと、雰囲気は変わります。ポイントは、先生の画面を見せる代わりに、全員を同じキャンバスに入れることです。</p>
+
+<h2>授業の前：キャンバスを「教室のレイアウト」のように区切る</h2>
+<p>教室には黒板、グループ用の机、掲示板がそれぞれあります。キャンバスも同じように区切っておけば、生徒はどこに何を書けばいいか迷いません。</p>
+<ul>
+  <li><strong>左上 — 今日のゴール</strong>：「分数のたし算を図で説明できる」のように、1文だけ書きます。</li>
+  <li><strong>中央 — 先生のエリア</strong>：説明用の図や例題を置きます。生徒には「ここは見るだけ」と先に約束しておきます。</li>
+  <li><strong>右 — グループのエリア</strong>：四角形の図形でグループの数だけ枠をつくり、枠ごとにグループ名を書きます。</li>
+  <li><strong>下 — 質問ボード</strong>：手を挙げにくい生徒が、付箋で質問を貼る場所です。</li>
+</ul>
+<p>無限キャンバスなので、枠を広めにとっても場所が足りなくなることはありません。むしろグループの枠の間をしっかり空けておくほうが、生徒どうしが誤ってほかの枠を触ってしまうのを防げます。</p>
+<div class="tip"><p>初めて使うクラスなら、最初の5分は「自分の名前を付箋に書いてグループの枠に貼る」だけにしてみてください。使い方を別に説明しなくても、たいていは手を動かすうちに慣れていきます。</p></div>
+
+<h2>活動1. 考えを出す — 1分付箋</h2>
+<p>新しい単元の始めに、「この言葉を聞いて思い浮かぶこと」を1分間で付箋に書いてもらいます。正解のない問いなので気負わずに書け、先生は生徒がすでに知っていることと、勘違いしていることをひと目で確認できます。</p>
+<p>集まった付箋を先生が何枚かずつドラッグしてまとめながら、「これは合っている話、これは今日確かめてみる話」と言葉で整理すれば、そのまま授業の導入になります。</p>
+
+<h2>活動2. グループで解く — 同じ枠の中で一緒に描く</h2>
+<p>グループごとに問題を1つ渡し、自分たちの枠の中でペンを使って解き方を描いてもらいます。ほかの人のカーソルがリアルタイムで見えるので、誰が参加していて、どこが止まっているのかを先生がすぐに把握できます。止まっているグループの枠へ移動して「ここで詰まっているんだね」と一言残せば、ブレイクアウトルームを1つずつ回るよりずっと早く済みます。</p>
+<p>解き終わったら、グループどうしで枠を交換してみましょう。ほかのグループの解答の横に、付箋で「いいところを1つ、気になるところを1つ」残すだけでも、お互いに学び合う時間になります。</p>
+
+<h2>活動3. 締めくくり — 出口カード</h2>
+<p>授業の終わる3分前に、質問ボードの横に3つの枠をつくります。<strong>今日わかったこと</strong>、<strong>まだ迷っていること</strong>、<strong>もっと知りたいこと</strong>。生徒が各枠に付箋を1枚ずつ貼って退室すれば、それが次の授業を準備するいちばん確かな材料になります。</p>
+
+<h2>授業のあと：ボードをそのまま残す</h2>
+<p>授業が終わったボードは消さずにPNGで保存し、クラスの掲示板に載せておきましょう。欠席した生徒には授業内容のまとめになり、先生には生徒たちの考えがどう変わったかが分かる記録になります。次の時間に前回のボードを少し見せてから始めれば、復習も自然にできます。</p>
+
+<h2>よくあるトラブルと対処法</h2>
+<ul>
+  <li><strong>ふざけて落書きをする生徒</strong>：活動を始める前に、「自分のグループの枠の外には書かない」というルールをボードの一番上に書いておきます。ルールが目に見えると、守る生徒が増えます。</li>
+  <li><strong>参加しない生徒</strong>：グループの枠の中に、名前を書いた小さな付箋の置き場をあらかじめつくっておくと、空いている場所が目立って、自分から埋めることが多くなります。</li>
+  <li><strong>画面がごちゃごちゃしてくる</strong>：活動が1つ終わるたびに、そのエリアを横へ寄せて、新しいエリアで始めます。無限キャンバスの良さを生かした方法です。</li>
+</ul>
+<div class="next">次の記事 → <a href="customer-journey-map.html">付箋30枚でつくるカスタマージャーニーマップ</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7umI7PdQvGYewDxt" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-Yoidneee4sSOdfKA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nepiosXHET32MTCn" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="サイト案内">
+      <a href="../../">ホーム</a>
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../blog.html">ブログ</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
