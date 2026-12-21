@@ -19,11 +19,15 @@ const { origin, host } = new URL(urlList[0]);
   if (process.argv.includes('--dry-run')) return console.log(urlList.join('\n'));
   const live = await fetch(`${origin}/${keyFile}`);
   if (!live.ok || (await live.text()).trim() !== key) throw new Error('키 파일이 아직 배포되지 않았습니다');
-  const res = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host, key, keyLocation: `${origin}/${keyFile}`, urlList }),
-  });
-  console.log(`응답 ${res.status} ${await res.text()}`);   // 200 접수, 202 접수 후 키 확인 중
-  if (!res.ok) process.exitCode = 1;
+  // 네이버는 keyLocation을 함께 보내면 422로 거절한 적이 있어(2026-12-13) 직접, keyLocation 없이 보낸다.
+  // 키 파일이 루트에 있으면 keyLocation은 생략해도 된다.
+  for (const api of ['https://api.indexnow.org/indexnow', 'https://searchadvisor.naver.com/indexnow']) {
+    const res = await fetch(api, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host, key, urlList }),
+    });
+    console.log(`${new URL(api).host}: 응답 ${res.status} ${await res.text()}`);   // 200 접수, 202 접수 후 키 확인 중
+    if (!res.ok) process.exitCode = 1;
+  }
 })().catch((e) => { console.error(e.message); process.exitCode = 1; });
