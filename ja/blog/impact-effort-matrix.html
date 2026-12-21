@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ja', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/impact-effort-matrix.html' + location.hash);
+})();
+</script>
+<title>インパクト・工数マトリクスでアイデアの優先順位を決める | Freedom AI</title>
+<meta name="description" content="ブレインストーミングでアイデアはたくさん集まったのに、何から手をつけるか決められないときは、4マスの表1つで十分です。インパクトと工数という2つの基準でアイデアを配置する方法と、よくある落とし穴をまとめました。">
+<link rel="canonical" href="https://freedomai-app.vercel.app/ja/blog/impact-effort-matrix.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/impact-effort-matrix.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/impact-effort-matrix.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/impact-effort-matrix.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/impact-effort-matrix.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="インパクト・工数マトリクスでアイデアの優先順位を決める">
+<meta property="og:description" content="ブレインストーミングでアイデアはたくさん集まったのに、何から手をつけるか決められないときは、4マスの表1つで十分です。インパクトと工数という2つの基準でアイデアを配置する方法と、よくある落とし穴をまとめました。">
+<meta property="og:url" content="https://freedomai-app.vercel.app/ja/blog/impact-effort-matrix.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"インパクト・工数マトリクスでアイデアの優先順位を決める","description":"ブレインストーミングでアイデアはたくさん集まったのに、何から手をつけるか決められないときは、4マスの表1つで十分です。インパクトと工数という2つの基準でアイデアを配置する方法と、よくある落とし穴をまとめました。","inLanguage":"ja","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/ja/blog/impact-effort-matrix.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="../guide.html">使い方ガイド</a>
+    <a href="../blog.html" aria-current="page">ブログ</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="../../app.html" class="cta">はじめる</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">意思決定</span>
+<h1>インパクト・工数マトリクスでアイデアの優先順位を決める</h1>
+<p class="meta">2026-12-17 · 6分で読めます</p>
+<p class="lead">アイデアを出し合う会議は楽しいものです。問題はその後です。付箋40枚を前にして「それで、何から始めますか？」と尋ねると、会議室が静まり返ります。どのアイデアもそれなりによく見えるからです。インパクト・工数マトリクスは、この問いを2つのもっと答えやすい問いに分けてくれます。「これをやると、どれくらい変わるか」、そして「これをやるのに、どれくらいかかるか」です。</p>
+
+<h2>マトリクスを描く</h2>
+<p>キャンバスに大きな十字を描きます。ペンで横線と縦線を1本ずつ引き、縦軸の上に<strong>インパクト大</strong>、横軸の右に<strong>工数大</strong>と書きます。すると4つのマスができます。</p>
+<ul>
+  <li><strong>左上 — すぐにやる</strong>：インパクトは大きく、工数は小さい。最初に取りかかる仕事です。</li>
+  <li><strong>右上 — しっかり準備する</strong>：インパクトも工数も大きい。計画を立てて段階的に進めます。</li>
+  <li><strong>左下 — 余裕があればやる</strong>：インパクトも工数も小さい。時間に余裕があるときに片づけます。</li>
+  <li><strong>右下 — やらない</strong>：インパクトは小さく、工数は大きい。思いきって手放します。</li>
+</ul>
+<p>マスごとに名前を書いておけば、アイデアを置いた瞬間に、そのアイデアの行く末がいっしょに見えます。</p>
+
+<h2>配置の順番：一度に1軸ずつ</h2>
+<p>アイデアをいきなり4つのマスに振り分けようとすると、議論が長引きます。2つの基準を同時に考えることになるからです。そうせずに、軸を1つずつ決めていきます。</p>
+<h3>1. まず工数を決める</h3>
+<p>アイデアの付箋を全部、横軸の上に一列に並べ、工数が少ないものは左へ、多いものは右へ動かします。工数は、実際に作業をする人がいちばんよく分かっています。この段階では、開発者や担当者の意見を重く見ます。</p>
+<h3>2. 次にインパクトを決める</h3>
+<p>横の位置はそのままにして、それぞれの付箋を上下にだけ動かします。お客様やチームに大きな変化をもたらすものは上へ、小さいものは下へ。インパクトについては、お客様にいちばん近い人の意見が重要です。</p>
+<p>こうして分けると、「これは簡単でしょう」と「これは大事でしょう」が混ざってぶつかり合うことが減ります。2つの問いに、違う時間に、違う人の目で答えているからです。</p>
+<div class="tip"><p>似たアイデアが何枚もあるときは、近くに寄せて1つの束にまとめてから配置しましょう。同じアイデアを2回評価する時間を減らせます。</p></div>
+
+<h2>よくある落とし穴3つ</h2>
+<ul>
+  <li><strong>すべてが上に偏る</strong>：自分のアイデアはどれも重要に見えるものです。そんなときは「上のマスには5枚まで」のように枚数を制限しましょう。お互いを比べざるをえなくなります。</li>
+  <li><strong>工数を過小評価する</strong>：「簡単ですよ」という言葉が出たアイデアほど、隠れた作業が多いものです。担当者に「1日で終わりますか？」と具体的に聞いてみてください。</li>
+  <li><strong>右下を捨てられない</strong>：やらないと決めたものも、消さずにマスに残しておきましょう。あとで状況が変わればまた取り出せますし、なにより提案した人が、自分のアイデアは無視されなかったと分かります。</li>
+</ul>
+
+<h2>マトリクスのあとにすること</h2>
+<p>左上のマスのアイデアは、すぐに担当者と日付を決めて、カレンダーのToDoに移します。右上のマスは、それ自体が1つのプロジェクトですから、別のボードをつくって段階に分けます。そして、完成したマトリクスはPNGで保存しておきましょう。1か月後に同じマトリクスを描き直してみると、どのアイデアが実際に大きな効果をもたらしたのかを比べられます。それが、次の優先順位をより正確にするための最良の材料になります。</p>
+<div class="next">次の記事 → <a href="project-kickoff-board.html">プロジェクトのキックオフ会議をボード1枚で終わらせる方法</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-pFF5398BxcsgB031" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-OUgljFHsAtvM4pSS" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2zvZLKdgoZyxejRz" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2tj2Kg29rpfyO8zL" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="サイト案内">
+      <a href="../../">ホーム</a>
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../blog.html">ブログ</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

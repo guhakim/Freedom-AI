@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'en', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/weekly-planning-board.html' + location.hash);
+})();
+</script>
+<title>A Week on One Page: A Personal Weekly Planning Board | Freedom AI</title>
+<meta name="description" content="Collaboration tools are not just for teams. Here is a personal weekly planning method that lays out the shape of your week on a single canvas, something a to-do list app never quite shows.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/en/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/weekly-planning-board.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/weekly-planning-board.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="A Week on One Page: A Personal Weekly Planning Board">
+<meta property="og:description" content="Collaboration tools are not just for teams. Here is a personal weekly planning method that lays out the shape of your week on a single canvas, something a to-do list app never quite shows.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/en/blog/weekly-planning-board.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A Week on One Page: A Personal Weekly Planning Board","description":"Collaboration tools are not just for teams. Here is a personal weekly planning method that lays out the shape of your week on a single canvas, something a to-do list app never quite shows.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/en/blog/weekly-planning-board.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="../guide.html">User guide</a>
+    <a href="../blog.html" aria-current="page">Blog</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../../app.html" class="cta">Get started</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">Productivity</span>
+<h1>A Week on One Page: A Personal Weekly Planning Board</h1>
+<p class="meta">2026-12-17 · 6 min read</p>
+<p class="lead">A to-do app stacks up everything you need to do, but it doesn’t show how those tasks are distributed across the week: the pile-up on Thursday, the empty Wednesday afternoon. Spread the week across a canvas and your tasks stop being a list and become a map.</p>
+
+<h2>Board layout: three rows are enough</h2>
+<p>Draw seven boxes across the canvas, Monday through Sunday, then add two more areas above and below them.</p>
+<ul>
+  <li><strong>Top — three things to finish this week</strong>: The key is never going past three.</li>
+  <li><strong>Middle — the day boxes</strong>: This is where you stick sticky notes for appointments and tasks.</li>
+  <li><strong>Bottom — the waiting room</strong>: Somewhere to toss someday tasks and stray ideas for now.</li>
+</ul>
+
+<h2>Sunday evening, 15 minutes: make the plan</h2>
+<ol>
+  <li><strong>Empty your head (5 minutes)</strong>: Write everything that comes to mind on sticky notes and throw them into the waiting room. Don’t worry about size or order.</li>
+  <li><strong>Pick three (3 minutes)</strong>: From the waiting room, choose the three things that would feel best to have finished this week and move them to the top.</li>
+  <li><strong>Place them on days (7 minutes)</strong>: Break those three things into small steps and stick them in the day boxes. If you put commitments you already have on the board first, in a different color, the free time stands out.</li>
+</ol>
+<div class="tip"><p>Assigning colors makes the board readable at a glance. For example: yellow for work, green for exercise and health, pink for social plans. At the end of the week, which colors dominate is the portrait of that week.</p></div>
+
+<h2>Weekday mornings, 2 minutes: look only at today</h2>
+<p>In the morning, don’t look at the whole board. Zoom in on today’s box. Pinch-zoom until it fills the screen, and only today’s tasks remain while everything else drops out of view. Cross off finished tasks with the pen, or move them out of the box. It is better not to erase them, because when you look back at the weekend you want to see what you did.</p>
+<p>If a day slips, just drag the leftover notes into tomorrow’s box. But if the same note slips for more than three days, that task is probably too big, or not really important. Break it down further, or send it back to the waiting room.</p>
+
+<h2>Put deadline tasks in calendar to-dos</h2>
+<p>Sticky notes are great because you can move them freely, but that also makes date-bound tasks easy to miss. For things whose dates never change, like a submission deadline or a utility bill, set the date in a calendar to-do and keep it separate. Let the board be where you see the flow of the week and the calendar be where you guard what must not be missed, and both stay light.</p>
+
+<h2>Sunday’s five-minute look back</h2>
+<p>Before planning the new week, look at last week’s board and check just three things.</p>
+<ul>
+  <li>How many of your three must-do items did you finish?</li>
+  <li>Which sticky note got pushed back the most?</li>
+  <li>What took longer than you expected?</li>
+</ul>
+<p>Save last week’s board as a PNG, then shift over to fresh space and start the new week. After a few weeks, you begin to see how much you can actually get done in a week. The secret to good planning is not willpower; it is that sense of your own capacity.</p>
+<div class="next">Next → <a href="mind-map-vs-canvas.html">When Your Mind Map Gets Stuck, Organize Your Thinking on an Infinite Canvas</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-dSAYjJO6UExo9Pkr" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-DJpJjrVTEs6u05Qh" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-fLCP0coiXJu4HhuL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7umI7PdQvGYewDxt" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="Site links">
+      <a href="../../">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

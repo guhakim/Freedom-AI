@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'en', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/story-mapping-mvp.html' + location.hash);
+})();
+</script>
+<title>Scoping Your First Version with a User Story Map | Freedom AI</title>
+<meta name="description" content="The features you want to build are endless, and your time is not. Here is a step-by-step guide to spreading a user story map across the canvas so your team can decide together what goes into the first version and what stays out.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/en/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/story-mapping-mvp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Scoping Your First Version with a User Story Map">
+<meta property="og:description" content="The features you want to build are endless, and your time is not. Here is a step-by-step guide to spreading a user story map across the canvas so your team can decide together what goes into the first version and what stays out.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/en/blog/story-mapping-mvp.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Scoping Your First Version with a User Story Map","description":"The features you want to build are endless, and your time is not. Here is a step-by-step guide to spreading a user story map across the canvas so your team can decide together what goes into the first version and what stays out.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/en/blog/story-mapping-mvp.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="../guide.html">User guide</a>
+    <a href="../blog.html" aria-current="page">Blog</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../../app.html" class="cta">Get started</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">Product</span>
+<h1>Scoping Your First Version with a User Story Map</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">When you prepare a new service, the feature list quickly runs to dozens of lines. On a list, everything looks necessary, and if you ask people to prioritize, everyone says theirs is number one. A user story map places features along “the order of what users do,” so you can see for yourself what the first version must have and what can wait.</p>
+
+<h2>The shape of a story map</h2>
+<p>A story map has two axes.</p>
+<ul>
+  <li><strong>Horizontal axis — the user’s big activities</strong>: Arranged from left to right in the order in which users go through the service.</li>
+  <li><strong>Vertical axis — detailed features</strong>: Under each activity, stack the features that support it, most important at the top and least at the bottom.</li>
+</ul>
+<p>If a list is a single line, a story map spreads out wide like a table. That makes it a natural fit for a canvas with plenty of room.</p>
+
+<h2>Step 1. Lay out the big activities horizontally</h2>
+<p>At the top of the shared canvas, write what the user does from start to finish, as verbs. Using an online whiteboard service as the example, it looks like this.</p>
+<p><strong>Sign up → Create a board → Fill in content → Invite teammates → Organize together → Share the result</strong></p>
+<p>This row is called the “backbone.” If there is a gap in the backbone, it means users get stuck at that point.</p>
+
+<h2>Step 2. Stack features underneath</h2>
+<p>Under each activity, stick sticky notes for the features that make it possible. Everyone on the team adds notes at the same time, and identical features are stacked on top of each other. For example, under “Fill in content” you would end up with the pen, sticky notes, shapes, image upload and AI background removal.</p>
+<p>Next, set the order within each column. The higher up, the more it is “without this, the activity itself doesn’t work”; the lower down, the more it is “nice to have.”</p>
+
+<h2>Step 3. Draw a line across</h2>
+<p>This is the heart of the story map. With the pen, draw one line across the entire map. Using only the features above the line, a user should be able to get from the far left to the far right. That is your first version.</p>
+<p>A conversation tends to come up when you draw the line. “AI background removal is what makes us different, so shouldn’t it be in the first version?” The test is a single question: without this feature, is there a step in the backbone that users cannot get through? If not, it goes below the line. Freedom AI’s own roadmap is laid out the same way: the canvas, pen, sticky notes and real-time collaboration come first, and the AI features are the last layer on top.</p>
+<div class="tip"><p>Don’t draw just one line; draw a second and a third as well. When the promise “let’s put it in the second version” stays on the board, it is easier for the person who proposed a feature that moved below the line to accept it.</p></div>
+
+<h2>Step 4. Look for gaps</h2>
+<p>Keep only the features above the line and walk the backbone from the start. This is often where you discover missing features. Under “Invite teammates” there might be only an invite link, while “what does an invited person see the first time they arrive?” is empty. Gaps like this never show up when you look at a list.</p>
+
+<h2>Keeping your story map alive</h2>
+<ul>
+  <li>Change the color of a sticky note, or add a check mark, once its feature is built. The map doubles as a progress board.</li>
+  <li>When user feedback comes in, stick it under the relevant activity on a different color of note. The columns where feedback clusters are where the next version needs reinforcement.</li>
+  <li>Save the board as a PNG at the end of each version, and you will have a record of the order in which the product grew.</li>
+</ul>
+<div class="next">Next → <a href="online-whiteboard-meeting.html">Cut Meeting Time in Half with an Online Whiteboard: 5 Steps</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-OUgljFHsAtvM4pSS" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2zvZLKdgoZyxejRz" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2tj2Kg29rpfyO8zL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-s2q9FJ9e6n4qPEUA" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="Site links">
+      <a href="../../">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

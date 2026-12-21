@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'en', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/customer-journey-map.html' + location.hash);
+})();
+</script>
+<title>Mapping the Customer Journey with 30 Sticky Notes | Freedom AI</title>
+<meta name="description" content="A customer journey map lays out everything from the moment a customer discovers your service to the moment they leave, all on one page. Here are the steps your team can finish in an hour, plus the common mistakes.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/en/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/customer-journey-map.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mapping the Customer Journey with 30 Sticky Notes">
+<meta property="og:description" content="A customer journey map lays out everything from the moment a customer discovers your service to the moment they leave, all on one page. Here are the steps your team can finish in an hour, plus the common mistakes.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/en/blog/customer-journey-map.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mapping the Customer Journey with 30 Sticky Notes","description":"A customer journey map lays out everything from the moment a customer discovers your service to the moment they leave, all on one page. Here are the steps your team can finish in an hour, plus the common mistakes.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/en/blog/customer-journey-map.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="Main menu">
+    <a href="../guide.html">User guide</a>
+    <a href="../blog.html" aria-current="page">Blog</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../../app.html" class="cta">Get started</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">Planning</span>
+<h1>Mapping the Customer Journey with 30 Sticky Notes</h1>
+<p class="meta">2026-12-17 · 7 min read</p>
+<p class="lead">When someone in a planning meeting says “this is how users will use it,” everyone is usually picturing a different user. A customer journey map is a tool for pulling those pictures out onto one page and getting them aligned. You don’t need heavy research: your team can draw a first map from what it already knows.</p>
+
+<h2>Prep: one customer, one goal</h2>
+<p>The most common mistake with journey maps is trying to draw “all users” at once. Before you start, describe one specific customer on a single sticky note.</p>
+<p>For example: “A thirtysomething office worker who cooks dinner alone after work, with the goal of getting a meal on the table in 20 minutes.” A different customer means a different journey, so save the others for the next map.</p>
+
+<h2>Step 1. Lay out the stages along the horizontal axis (10 minutes)</h2>
+<p>Draw five large rectangles side by side across the top of the canvas and name each stage. Stages vary by service, but these five are enough to start with.</p>
+<ol>
+  <li><strong>Aware</strong> — Where did they first see us?</li>
+  <li><strong>Considering</strong> — The moment they compare us with other options</li>
+  <li><strong>First use</strong> — From signing up to getting a first result</li>
+  <li><strong>Ongoing use</strong> — The second visit, the tenth visit</li>
+  <li><strong>Leaving or recommending</strong> — The moment they quit or tell someone else</li>
+</ol>
+<p>Connect the stages with arrows. Arrows naturally raise the question, “What makes them move on to the next stage?”</p>
+
+<h2>Step 2. Write down the actions (15 minutes)</h2>
+<p>For each stage, write what the customer actually does on yellow sticky notes: “types ‘easy dinner’ into the search bar,” “reads three reviews.” Stick to visible actions. Save feelings and interpretation for later.</p>
+<p>If everyone writes at the same time, you will get several notes for the same action. Move the duplicates close together and stack them. When many people wrote the same thing, that is how you know the action is real.</p>
+
+<h2>Step 3. Draw the emotional highs and lows (10 minutes)</h2>
+<p>Below the actions, draw a single line with the pen. When the customer is feeling good, the line goes up; when they are frustrated, it goes down. The deepest dip is exactly where you should fix things.</p>
+<p>As you draw the line, have people explain out loud, “Why did the mood drop here?” Write each explanation on a pink sticky note and stick it next to the line. You will get sentences like “too many fields in the signup form” or “no idea what to do on the first screen.”</p>
+
+<h2>Step 4. Pick your opportunities (15 minutes)</h2>
+<p>At each dip in the emotion line, add improvement ideas on green sticky notes. Once the ideas are in, everyone votes with three dots each. Move only the top two or three into this quarter’s work, and leave the rest on the map. The map is also something you will pull out again next quarter.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Writing stages from the company’s point of view</strong>: Instead of “lead generation” or “conversion,” use the words the customer would actually use.</li>
+  <li><strong>Drawing only the happy path</strong>: The path of customers who give up halfway matters more. Draw the arrows for leaving, too.</li>
+  <li><strong>Drawing it once and calling it done</strong>: Swap in new sticky notes whenever real customer interviews or support inquiries come in, and the map gets more accurate over time.</li>
+</ul>
+<div class="tip"><p>Your first map is a record of “what we believe about our customers.” It is fine if parts of it are wrong. The first goal is to put those beliefs in a form where you can see that they are wrong.</p></div>
+<div class="next">Next → <a href="weekly-planning-board.html">A Week on One Page: A Personal Weekly Planning Board</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-dSAYjJO6UExo9Pkr" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-DJpJjrVTEs6u05Qh" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-fLCP0coiXJu4HhuL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7umI7PdQvGYewDxt" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="Site links">
+      <a href="../../">Home</a>
+      <a href="../guide.html">User guide</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

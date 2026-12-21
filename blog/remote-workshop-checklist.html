@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ko', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../' + dirs[want] + 'blog/remote-workshop-checklist.html' + location.hash);
+})();
+</script>
+<title>원격 워크숍 진행자를 위한 체크리스트 — 준비부터 마무리까지 | Freedom AI</title>
+<meta name="description" content="두세 시간짜리 원격 워크숍은 진행자의 준비가 결과의 절반을 정합니다. 일주일 전부터 워크숍 다음 날까지 진행자가 챙길 것을 시간 순서대로 정리했습니다.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/blog/remote-workshop-checklist.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/remote-workshop-checklist.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/remote-workshop-checklist.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/remote-workshop-checklist.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/remote-workshop-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="원격 워크숍 진행자를 위한 체크리스트 — 준비부터 마무리까지">
+<meta property="og:description" content="두세 시간짜리 원격 워크숍은 진행자의 준비가 결과의 절반을 정합니다. 일주일 전부터 워크숍 다음 날까지 진행자가 챙길 것을 시간 순서대로 정리했습니다.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/blog/remote-workshop-checklist.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../fonts.css?v=2">
+<link rel="stylesheet" href="../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"원격 워크숍 진행자를 위한 체크리스트 — 준비부터 마무리까지","description":"두세 시간짜리 원격 워크숍은 진행자의 준비가 결과의 절반을 정합니다. 일주일 전부터 워크숍 다음 날까지 진행자가 챙길 것을 시간 순서대로 정리했습니다.","inLanguage":"ko","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/blog/remote-workshop-checklist.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../" class="logo"><img src="../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="주 메뉴">
+    <a href="../guide.html">사용 가이드</a>
+    <a href="../blog.html" aria-current="page">블로그</a>
+    <a href="../faq.html">자주 묻는 질문</a>
+    <a href="../app.html" class="cta">시작하기</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">워크숍</span>
+<h1>원격 워크숍 진행자를 위한 체크리스트 — 준비부터 마무리까지</h1>
+<p class="meta">2026-12-17 · 읽는 데 8분</p>
+<p class="lead">한 시간짜리 회의와 세 시간짜리 워크숍은 완전히 다른 일입니다. 워크숍은 참석자가 결과물을 함께 만들어야 하고, 중간에 집중력이 떨어지는 구간이 반드시 옵니다. 오프라인이라면 분위기로 넘길 수 있는 문제도 화면 너머에서는 그대로 드러납니다. 아래 체크리스트는 시간 순서대로 진행자가 챙길 것을 모은 것입니다.</p>
+
+<h2>일주일 전</h2>
+<ul>
+  <li><strong>결과물을 한 문장으로 정한다</strong>: “워크숍이 끝나면 우리 손에 무엇이 남는가?” 예: “다음 분기 우선순위 과제 5개와 담당자”. 이 문장이 없으면 워크숍은 좋은 대화로 끝납니다.</li>
+  <li><strong>시간표를 15~25분 단위로 쪼갠다</strong>: 한 활동이 30분을 넘으면 집중이 흐트러집니다. 90분마다 10분 쉬는 시간을 꼭 넣습니다.</li>
+  <li><strong>참석자를 8명 이하로</strong>: 더 많다면 모둠을 나누고 모둠마다 진행 보조를 한 명씩 둡니다.</li>
+</ul>
+
+<h2>사흘 전</h2>
+<ul>
+  <li><strong>보드를 미리 만든다</strong>: 활동 순서대로 캔버스를 왼쪽에서 오른쪽으로 배치합니다. 각 영역 위에 활동 이름, 소요 시간, 한 줄 설명을 적어 둡니다. 참석자가 길을 잃어도 보드만 보면 지금 어디쯤인지 알 수 있습니다.</li>
+  <li><strong>예시 포스트잇을 하나씩 붙여 둔다</strong>: 빈 칸보다 예시가 하나 있는 칸이 훨씬 빨리 채워집니다.</li>
+  <li><strong>초대 링크를 일정과 함께 보낸다</strong>: 사전 과제가 있다면 같은 보드의 “사전 과제” 칸에 미리 적어 오게 합니다.</li>
+</ul>
+
+<h2>당일, 시작 10분 전</h2>
+<ul>
+  <li>보드를 처음부터 끝까지 한 번 훑으며 오타나 빠진 칸을 확인합니다.</li>
+  <li>입구 영역에 “들어오면 자기 이름 포스트잇을 붙여 주세요”라고 적어 둡니다. 일찍 온 사람이 할 일이 생기고, 진행자는 누가 왔는지 바로 압니다.</li>
+  <li>휴대폰 타이머를 준비합니다. 활동마다 남은 시간을 말로 알려 주는 것만으로도 진행이 단단해집니다.</li>
+</ul>
+
+<h2>진행 중</h2>
+<ul>
+  <li><strong>첫 10분은 몸풀기</strong>: 주제와 상관없는 가벼운 질문 하나에 포스트잇으로 답하게 합니다. 도구에 익숙해지는 시간이기도 합니다.</li>
+  <li><strong>말하기 전에 쓰기</strong>: 활동마다 먼저 조용히 쓰는 시간을 3~5분 줍니다. 말 잘하는 사람이 워크숍을 독점하지 않게 하는 가장 간단한 방법입니다.</li>
+  <li><strong>커서를 관찰한다</strong>: 한참 움직이지 않는 커서가 있다면 그 사람 이름을 불러 의견을 물어봅니다.</li>
+  <li><strong>주차장 칸을 쓴다</strong>: 주제를 벗어난 이야기가 나오면 “좋은 이야기인데 주차장에 붙여 둘게요”라고 말하고 따로 마련한 칸에 옮깁니다. 이야기를 끊지 않으면서 시간을 지킬 수 있습니다.</li>
+</ul>
+<div class="tip"><p>쉬는 시간 직후가 가장 흐트러지기 쉬운 순간입니다. 돌아오자마자 지금까지 나온 결과를 1분 동안 짧게 요약하면 흐름이 다시 이어집니다.</p></div>
+
+<h2>마무리 20분</h2>
+<ul>
+  <li>결과물 칸을 확인합니다. 처음 정한 한 문장의 결과가 보드 위에 있나요?</li>
+  <li>결정 사항마다 담당자와 날짜를 붙여 캘린더 할 일로 옮깁니다.</li>
+  <li>주차장 칸을 함께 보며 각 항목을 “다음 회의에서”, “담당자 따로”, “버림” 중 하나로 정리합니다.</li>
+  <li>마지막 3분은 “오늘 워크숍에서 좋았던 점과 바꿀 점”을 포스트잇으로 받습니다. 다음 워크숍의 가장 좋은 준비 자료입니다.</li>
+</ul>
+
+<h2>다음 날</h2>
+<ul>
+  <li>보드를 PNG로 저장해 참석자에게 공유합니다. 긴 회의록보다 보드 한 장이 훨씬 잘 읽힙니다.</li>
+  <li>결정 사항이 빠짐없이 캘린더 할 일에 날짜와 담당자 이름과 함께 적혀 있는지 확인합니다.</li>
+  <li>참석자 피드백을 읽고 다음 워크숍 시간표에 반영할 것 하나를 적어 둡니다.</li>
+</ul>
+<div class="next">다음 글 → <a href="story-mapping-mvp.html">사용자 스토리 맵으로 첫 버전의 범위 정하기</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nepiosXHET32MTCn" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-gYI8qTv0yTAsGTr0" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-nsZl5jT4YUxIqHls" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-pFF5398BxcsgB031" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="사이트 안내">
+      <a href="../">홈</a>
+      <a href="../guide.html">사용 가이드</a>
+      <a href="../blog.html">블로그</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

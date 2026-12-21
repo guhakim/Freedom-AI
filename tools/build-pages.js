@@ -14,7 +14,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://freedomai-app.vercel.app';
-const UPDATED = '2026-11-15';
+const UPDATED = '2026-12-17';
 const LANGS = ['ko', 'en', 'ja'];
 const DIR = { ko: '', en: 'en/', ja: 'ja/' };
 

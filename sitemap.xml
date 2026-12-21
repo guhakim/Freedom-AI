@@ -2,114 +2,246 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://freedomai-app.vercel.app/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/guide.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/faq.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/privacy.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/terms.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/kanban-board-sticky-notes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/impact-effort-matrix.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/project-kickoff-board.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/remote-icebreakers.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/hand-drawn-wireframes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/online-class-whiteboard.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/customer-journey-map.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/weekly-planning-board.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/mind-map-vs-canvas.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/remote-workshop-checklist.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/blog/story-mapping-mvp.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/blog/online-whiteboard-meeting.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/blog/brainstorming-methods.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/blog/kpt-retrospective.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/blog/moodboard-ai-background.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/blog.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/guide.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/faq.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/privacy.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/terms.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/kanban-board-sticky-notes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/impact-effort-matrix.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/project-kickoff-board.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/remote-icebreakers.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/hand-drawn-wireframes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/online-class-whiteboard.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/customer-journey-map.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/weekly-planning-board.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/mind-map-vs-canvas.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/remote-workshop-checklist.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/en/blog/story-mapping-mvp.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/blog/online-whiteboard-meeting.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/blog/brainstorming-methods.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/blog/kpt-retrospective.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/blog/moodboard-ai-background.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/en/blog.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/guide.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/faq.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/privacy.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/terms.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/kanban-board-sticky-notes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/impact-effort-matrix.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/project-kickoff-board.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/remote-icebreakers.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/hand-drawn-wireframes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/online-class-whiteboard.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/customer-journey-map.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/weekly-planning-board.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/mind-map-vs-canvas.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/remote-workshop-checklist.html</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://freedomai-app.vercel.app/ja/blog/story-mapping-mvp.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/blog/online-whiteboard-meeting.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/blog/brainstorming-methods.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/blog/kpt-retrospective.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/blog/moodboard-ai-background.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://freedomai-app.vercel.app/ja/blog.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

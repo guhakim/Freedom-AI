@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ko', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../' + dirs[want] + 'blog/story-mapping-mvp.html' + location.hash);
+})();
+</script>
+<title>사용자 스토리 맵으로 첫 버전의 범위 정하기 | Freedom AI</title>
+<meta name="description" content="만들고 싶은 기능은 끝이 없고 시간은 정해져 있습니다. 사용자 스토리 맵을 캔버스에 펼쳐 첫 버전에 넣을 것과 뺄 것을 팀이 함께 가르는 방법을 단계별로 설명합니다.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/story-mapping-mvp.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/story-mapping-mvp.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사용자 스토리 맵으로 첫 버전의 범위 정하기">
+<meta property="og:description" content="만들고 싶은 기능은 끝이 없고 시간은 정해져 있습니다. 사용자 스토리 맵을 캔버스에 펼쳐 첫 버전에 넣을 것과 뺄 것을 팀이 함께 가르는 방법을 단계별로 설명합니다.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/blog/story-mapping-mvp.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../fonts.css?v=2">
+<link rel="stylesheet" href="../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"사용자 스토리 맵으로 첫 버전의 범위 정하기","description":"만들고 싶은 기능은 끝이 없고 시간은 정해져 있습니다. 사용자 스토리 맵을 캔버스에 펼쳐 첫 버전에 넣을 것과 뺄 것을 팀이 함께 가르는 방법을 단계별로 설명합니다.","inLanguage":"ko","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/blog/story-mapping-mvp.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../" class="logo"><img src="../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="주 메뉴">
+    <a href="../guide.html">사용 가이드</a>
+    <a href="../blog.html" aria-current="page">블로그</a>
+    <a href="../faq.html">자주 묻는 질문</a>
+    <a href="../app.html" class="cta">시작하기</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">제품</span>
+<h1>사용자 스토리 맵으로 첫 버전의 범위 정하기</h1>
+<p class="meta">2026-12-17 · 읽는 데 7분</p>
+<p class="lead">새 서비스를 준비할 때 기능 목록은 금방 수십 줄이 됩니다. 목록으로만 보면 모두 필요해 보이고, 우선순위를 매기면 다들 1순위라고 말합니다. 사용자 스토리 맵은 기능을 “사용자가 하는 일의 순서” 위에 배치해서, 첫 버전에 꼭 있어야 하는 것과 나중에 해도 되는 것을 눈으로 가를 수 있게 해 줍니다.</p>
+
+<h2>스토리 맵의 모양</h2>
+<p>스토리 맵은 두 축으로 이루어집니다.</p>
+<ul>
+  <li><strong>가로축 — 사용자의 큰 활동</strong>: 왼쪽에서 오른쪽으로, 사용자가 서비스를 쓰는 순서대로 놓습니다.</li>
+  <li><strong>세로축 — 세부 기능</strong>: 각 활동 아래에 그 활동을 돕는 기능을 중요한 것부터 위에서 아래로 쌓습니다.</li>
+</ul>
+<p>목록이 한 줄이라면 스토리 맵은 표처럼 넓게 펼쳐집니다. 그래서 공간이 넉넉한 캔버스와 잘 어울립니다.</p>
+
+<h2>1단계. 큰 활동을 가로로 놓는다</h2>
+<p>함께 보는 캔버스 위쪽에, 사용자가 처음부터 끝까지 하는 일을 동사로 적습니다. 온라인 화이트보드 서비스를 예로 들면 이렇습니다.</p>
+<p><strong>가입한다 → 보드를 만든다 → 내용을 채운다 → 팀원을 부른다 → 함께 정리한다 → 결과를 공유한다</strong></p>
+<p>이 줄을 “뼈대”라고 부릅니다. 뼈대에 빈 곳이 있으면 사용자가 그 지점에서 막힌다는 뜻입니다.</p>
+
+<h2>2단계. 아래로 기능을 쌓는다</h2>
+<p>각 활동 아래에 그 활동을 가능하게 하는 기능을 포스트잇으로 붙입니다. 팀원 모두가 동시에 붙이고, 같은 기능은 겹쳐 둡니다. 예를 들어 “내용을 채운다” 아래에는 펜, 포스트잇, 도형, 이미지 넣기, AI 배경 제거 같은 기능이 쌓입니다.</p>
+<p>그다음 각 열 안에서 순서를 정합니다. 위로 갈수록 “이게 없으면 이 활동 자체가 안 된다”, 아래로 갈수록 “있으면 좋다”입니다.</p>
+
+<h2>3단계. 가로로 선을 긋는다</h2>
+<p>이제 스토리 맵의 핵심입니다. 펜으로 맵 전체를 가로지르는 선을 하나 긋습니다. 선 위에 있는 기능만으로 사용자가 왼쪽 끝부터 오른쪽 끝까지 갈 수 있어야 합니다. 그게 첫 번째 버전입니다.</p>
+<p>선을 그을 때 자주 나오는 대화가 있습니다. “AI 배경 제거는 우리 서비스의 차별점인데 첫 버전에 넣어야 하지 않나요?” 이때 기준은 하나입니다. 그 기능이 없으면 사용자가 뼈대의 어느 한 단계를 통과할 수 없는가? 아니라면 선 아래로 내립니다. Freedom AI의 로드맵도 같은 방식으로 짜여 있습니다. 캔버스·펜·포스트잇·실시간 협업이 첫 단계이고, AI 기능은 그 위에 쌓는 마지막 단계입니다.</p>
+<div class="tip"><p>선을 한 번에 하나만 긋지 말고, 두 번째와 세 번째 선도 미리 그어 두세요. “두 번째 버전에 넣자”라는 약속이 보드 위에 남으면, 선 아래로 내려간 기능을 제안한 사람도 납득하기 쉽습니다.</p></div>
+
+<h2>4단계. 빈 곳을 찾는다</h2>
+<p>선 위의 기능만 남기고 뼈대를 처음부터 따라가 봅니다. 이 과정에서 놓친 기능이 자주 발견됩니다. “팀원을 부른다” 아래에 초대 링크만 있고 “초대받은 사람이 처음 들어왔을 때 무엇을 보는가”는 비어 있는 식입니다. 이런 빈 곳은 목록으로 볼 때는 절대 보이지 않습니다.</p>
+
+<h2>스토리 맵을 계속 쓰는 법</h2>
+<ul>
+  <li>개발이 끝난 기능의 포스트잇은 색을 바꾸거나 체크 표시를 해 둡니다. 진행 상황판 역할을 겸합니다.</li>
+  <li>사용자 의견이 들어오면 해당 활동 아래에 다른 색 포스트잇으로 붙입니다. 의견이 몰리는 열이 다음 버전에서 보강할 곳입니다.</li>
+  <li>버전이 끝날 때마다 보드를 PNG로 저장해 두면, 제품이 어떤 순서로 자라 왔는지 기록이 됩니다.</li>
+</ul>
+<div class="next">다음 글 → <a href="online-whiteboard-meeting.html">온라인 화이트보드로 회의 시간을 절반으로 줄이는 5단계</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-OUgljFHsAtvM4pSS" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2zvZLKdgoZyxejRz" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2tj2Kg29rpfyO8zL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-s2q9FJ9e6n4qPEUA" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="사이트 안내">
+      <a href="../">홈</a>
+      <a href="../guide.html">사용 가이드</a>
+      <a href="../blog.html">블로그</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

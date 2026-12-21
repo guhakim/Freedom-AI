@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ja', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/project-kickoff-board.html' + location.hash);
+})();
+</script>
+<title>プロジェクトのキックオフ会議をボード1枚で終わらせる方法 | Freedom AI</title>
+<meta name="description" content="新しいプロジェクトの最初の会議で決めきれなかったことは、プロジェクトの間ずっと足を引っ張ります。目標、範囲、役割、リスク、スケジュールをボード1枚に収めるキックオフの進め方を紹介します。">
+<link rel="canonical" href="https://freedomai-app.vercel.app/ja/blog/project-kickoff-board.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/project-kickoff-board.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/project-kickoff-board.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/project-kickoff-board.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/project-kickoff-board.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="プロジェクトのキックオフ会議をボード1枚で終わらせる方法">
+<meta property="og:description" content="新しいプロジェクトの最初の会議で決めきれなかったことは、プロジェクトの間ずっと足を引っ張ります。目標、範囲、役割、リスク、スケジュールをボード1枚に収めるキックオフの進め方を紹介します。">
+<meta property="og:url" content="https://freedomai-app.vercel.app/ja/blog/project-kickoff-board.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"プロジェクトのキックオフ会議をボード1枚で終わらせる方法","description":"新しいプロジェクトの最初の会議で決めきれなかったことは、プロジェクトの間ずっと足を引っ張ります。目標、範囲、役割、リスク、スケジュールをボード1枚に収めるキックオフの進め方を紹介します。","inLanguage":"ja","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/ja/blog/project-kickoff-board.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="../guide.html">使い方ガイド</a>
+    <a href="../blog.html" aria-current="page">ブログ</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="../../app.html" class="cta">はじめる</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">プロジェクト</span>
+<h1>プロジェクトのキックオフ会議をボード1枚で終わらせる方法</h1>
+<p class="meta">2026-12-17 · 7分で読めます</p>
+<p class="lead">プロジェクトが途中でぐらつく理由をさかのぼってみると、たいていは最初の会議で、お互いに違う理解をしていたことが1つはあります。ある人は今回は機能を3つ作ると思っていて、別の人は5つだと思っていた、というように。キックオフ会議の目的は、その食い違いを初日のうちに表に出すことです。ボード1枚の5つのマスを埋めれば、それが実現できます。</p>
+
+<h2>ボードの構成：5つのマス</h2>
+<p>キャンバスに5つのマスを左から右へ配置します。並び順がそのまま会議の進行順です。</p>
+<ol>
+  <li><strong>なぜやるのか</strong> — このプロジェクトが終わると何が変わるのか</li>
+  <li><strong>何をやり、何をやらないのか</strong> — 範囲</li>
+  <li><strong>誰が何を担当するのか</strong> — 役割</li>
+  <li><strong>何がうまくいかない可能性があるか</strong> — リスク</li>
+  <li><strong>いつ何ができあがるのか</strong> — スケジュールと中間チェック</li>
+</ol>
+
+<h2>1. なぜやるのか（10分）</h2>
+<p>各自が付箋に「このプロジェクトが成功したら何が変わるか」を1文で書きます。同じプロジェクトなのに、答えはかなり違ってきます。「お客様からの問い合わせが減る」「新規登録が増える」「チームの繰り返し作業が減る」。この違いを今この場で確認することが肝心です。</p>
+<p>集まった答えをグループ分けしたら、進行役が1つの目標の文にまとめて、マスの一番上に大きく貼ります。できれば数字を入れましょう。「3月末までに繰り返しの問い合わせを30％減らす」のように数字があれば、あとで成功したかどうかを言えます。</p>
+
+<h2>2. 範囲（15分）</h2>
+<p>このマスはさらに2つに分けます。<strong>やる</strong>と<strong>やらない</strong>です。意外にも、重要なのは「やらない」のほうです。プロジェクトの途中で「これもやるべきではないですか？」という声が出たとき、初日に合意した「やらない」リストがチームを守ってくれます。</p>
+<p>判断に迷う項目は2つのマスの境界線にまたがせて置き、決める人と日付を書いておきます。今ここですべてを決めきれなくてもかまいませんが、誰がいつ決めるかは決めておく必要があります。</p>
+
+<h2>3. 役割（10分）</h2>
+<p>人ごとに付箋の色を1つずつ決め（5人を超えるときは付箋に名前の頭文字も書きます）、各自が自分の色の付箋に担当する仕事を書いて貼ります。そして、範囲のマスの項目を1つずつ見ながら「これは誰の色ですか？」と尋ねます。どの色も貼られていない項目があれば、それこそがプロジェクトの途中で誰もやらないまま放置されて、問題になる仕事です。</p>
+<div class="tip"><p>決定権を持つ人も書いておきましょう。デザインは誰が最終決定するのか、スケジュールの変更は誰が承認するのか。これが分からないと、小さな決定1つに何日もかかってしまいます。</p></div>
+
+<h2>4. リスク（10分）</h2>
+<p>「このプロジェクトが失敗するとしたら、その理由は何だろう？」と問いかけて、5分間で各自に書いてもらいます。失敗を想像する問いは雰囲気を暗くしそうに思えますが、実際は、ふだん言いにくかった心配ごとを出すための安心できる方法です。</p>
+<p>集まったリスクを「起こる可能性」と「起きたときの被害の大きさ」でおおまかに分けて、両方が高いものを2、3個だけ選び、対策と担当者をつけます。残りはマスにそのまま置いておき、中間チェックのときに改めて見ます。</p>
+
+<h2>5. スケジュール（10分）</h2>
+<p>横長の矢印を1本引いて時間軸をつくり、その上に中間成果物を付箋で置いていきます。最終的な締め切りだけを書くのではなく、ユーザーがはじめて成果を見られる日と、中間チェックの会議の日も合わせて書きます。中間チェックの日付はカレンダーのToDoにも入れておけば、チーム全員に同じ日付が見えます。</p>
+
+<h2>会議が終わったあとで</h2>
+<p>完成したボードをPNGで保存して、プロジェクトの資料の一番前に貼りましょう。そしてボード自体は消さずに残しておきます。中間チェックの会議は、このボードをもう一度開いて、5つのマスを1つずつ確認することから始めればよいのです。目標は変わっていないか、範囲がいつのまにか広がっていないか、リスクのマスにあった心配ごとのうち、実際に起きたものはないか。初日のボードが、プロジェクトの間ずっと基準点になります。</p>
+<div class="next">次の記事 → <a href="remote-icebreakers.html">リモート会議の最初の5分を盛り上げるアイスブレイク5選</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2zvZLKdgoZyxejRz" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-2tj2Kg29rpfyO8zL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-s2q9FJ9e6n4qPEUA" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-dSAYjJO6UExo9Pkr" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="サイト案内">
+      <a href="../../">ホーム</a>
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../blog.html">ブログ</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

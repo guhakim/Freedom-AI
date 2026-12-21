@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ko', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../' + dirs[want] + 'blog/customer-journey-map.html' + location.hash);
+})();
+</script>
+<title>포스트잇 30장으로 고객 여정 지도 그리기 | Freedom AI</title>
+<meta name="description" content="고객이 우리 서비스를 알게 되는 순간부터 떠나는 순간까지를 한 장에 펼치는 고객 여정 지도. 팀이 한 시간 안에 완성할 수 있는 단계별 진행법과 흔한 실수를 정리했습니다.">
+<link rel="canonical" href="https://freedomai-app.vercel.app/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/customer-journey-map.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="포스트잇 30장으로 고객 여정 지도 그리기">
+<meta property="og:description" content="고객이 우리 서비스를 알게 되는 순간부터 떠나는 순간까지를 한 장에 펼치는 고객 여정 지도. 팀이 한 시간 안에 완성할 수 있는 단계별 진행법과 흔한 실수를 정리했습니다.">
+<meta property="og:url" content="https://freedomai-app.vercel.app/blog/customer-journey-map.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../fonts.css?v=2">
+<link rel="stylesheet" href="../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"포스트잇 30장으로 고객 여정 지도 그리기","description":"고객이 우리 서비스를 알게 되는 순간부터 떠나는 순간까지를 한 장에 펼치는 고객 여정 지도. 팀이 한 시간 안에 완성할 수 있는 단계별 진행법과 흔한 실수를 정리했습니다.","inLanguage":"ko","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/blog/customer-journey-map.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../" class="logo"><img src="../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="주 메뉴">
+    <a href="../guide.html">사용 가이드</a>
+    <a href="../blog.html" aria-current="page">블로그</a>
+    <a href="../faq.html">자주 묻는 질문</a>
+    <a href="../app.html" class="cta">시작하기</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">기획</span>
+<h1>포스트잇 30장으로 고객 여정 지도 그리기</h1>
+<p class="meta">2026-12-17 · 읽는 데 7분</p>
+<p class="lead">기획 회의에서 “사용자는 이렇게 쓸 거예요”라는 말이 나오면, 대개 각자 머릿속에 다른 사용자를 떠올리고 있습니다. 고객 여정 지도는 그 그림을 한 장으로 꺼내 맞추는 도구입니다. 거창한 리서치 없이도, 팀이 이미 알고 있는 것만으로 첫 번째 지도를 그릴 수 있습니다.</p>
+
+<h2>준비: 한 명의 고객, 하나의 목표</h2>
+<p>여정 지도에서 가장 흔한 실수는 “모든 사용자”를 한 번에 그리려는 것입니다. 시작하기 전에 포스트잇 한 장에 고객 한 명을 구체적으로 적습니다.</p>
+<p>예를 들어 “퇴근 후 혼자 저녁을 차려 먹는 30대 직장인, 목표는 20분 안에 한 끼 해결”처럼요. 고객이 달라지면 여정도 달라지므로, 다른 고객은 다음 지도에서 다룹니다.</p>
+
+<h2>1단계. 가로축에 단계를 놓는다 (10분)</h2>
+<p>캔버스 위쪽에 큰 사각형 다섯 개를 가로로 나란히 그리고 단계 이름을 적습니다. 서비스마다 다르지만 처음에는 아래 다섯 단계로 시작해도 충분합니다.</p>
+<ol>
+  <li><strong>알게 됨</strong> — 어디서 처음 우리를 보았나</li>
+  <li><strong>살펴봄</strong> — 다른 선택지와 비교하는 순간</li>
+  <li><strong>처음 사용</strong> — 가입하고 첫 결과를 얻기까지</li>
+  <li><strong>계속 사용</strong> — 두 번째, 열 번째 방문</li>
+  <li><strong>떠남 또는 추천</strong> — 그만두거나 남에게 알리는 순간</li>
+</ol>
+<p>단계 사이는 화살표로 이어 두세요. 화살표가 있으면 “여기서 다음으로 넘어가는 이유가 뭐지?”라는 질문이 자연스럽게 나옵니다.</p>
+
+<h2>2단계. 행동을 적는다 (15분)</h2>
+<p>단계마다 고객이 실제로 하는 행동을 노란 포스트잇에 적습니다. “검색창에 ‘간단 저녁’ 입력”, “리뷰 세 개 읽음”처럼 눈에 보이는 행동만 씁니다. 감정이나 해석은 이 단계에서 쓰지 않습니다.</p>
+<p>팀원 모두가 동시에 적으면 같은 행동이 여러 장 나옵니다. 겹치는 포스트잇은 가까이 가져가 붙여 두세요. 여러 명이 같은 것을 썼다는 건 그만큼 확실한 행동이라는 뜻입니다.</p>
+
+<h2>3단계. 감정의 높낮이를 그린다 (10분)</h2>
+<p>행동 아래에 펜으로 선 하나를 그립니다. 고객의 기분이 좋을 때는 위로, 답답할 때는 아래로. 선이 가장 깊이 내려가는 곳이 바로 고칠 곳입니다.</p>
+<p>선을 그릴 때는 “왜 여기서 기분이 떨어졌을까?”를 서로 말로 설명하게 하세요. 그 설명을 분홍색 포스트잇에 적어 선 옆에 붙입니다. “회원가입 칸이 너무 많음”, “첫 화면에서 뭘 해야 할지 모름” 같은 문장이 나옵니다.</p>
+
+<h2>4단계. 기회를 고른다 (15분)</h2>
+<p>감정선이 내려간 지점마다 초록색 포스트잇으로 개선 아이디어를 붙입니다. 아이디어가 모이면 각자 점 세 개씩 찍어 투표합니다. 점이 많이 모인 두세 개만 이번 분기 할 일로 옮기고, 나머지는 지도에 그대로 둡니다. 지도는 다음 분기에 다시 꺼내 볼 자료이기도 하니까요.</p>
+
+<h2>자주 하는 실수</h2>
+<ul>
+  <li><strong>회사 입장의 단계를 쓴다</strong>: “리드 생성”, “전환” 같은 말 대신 고객이 실제로 하는 말로 적습니다.</li>
+  <li><strong>행복한 경로만 그린다</strong>: 중간에 포기하는 고객의 길이 더 중요합니다. 떠나는 화살표도 그려 두세요.</li>
+  <li><strong>한 번 그리고 끝낸다</strong>: 실제 고객 인터뷰나 문의 내용이 들어올 때마다 포스트잇을 바꿔 붙이면 지도가 점점 정확해집니다.</li>
+</ul>
+<div class="tip"><p>처음 지도는 “우리가 고객에 대해 믿고 있는 것”의 기록입니다. 틀린 부분이 있어도 괜찮습니다. 틀렸다는 걸 확인할 수 있는 형태로 꺼내 놓는 것이 첫 번째 목적입니다.</p></div>
+<div class="next">다음 글 → <a href="weekly-planning-board.html">일주일을 한 장에 — 혼자 쓰는 주간 계획 보드</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-dSAYjJO6UExo9Pkr" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-DJpJjrVTEs6u05Qh" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-fLCP0coiXJu4HhuL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7umI7PdQvGYewDxt" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="사이트 안내">
+      <a href="../">홈</a>
+      <a href="../guide.html">사용 가이드</a>
+      <a href="../blog.html">블로그</a>
+      <a href="../faq.html">자주 묻는 질문</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

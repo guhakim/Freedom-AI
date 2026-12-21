@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// 랜딩 페이지에서 고른 언어(fa_lang)와 이 페이지 언어가 다르면 그 언어 주소로 옮긴다
+(function () {
+  var here = 'ja', want;
+  try { want = localStorage.getItem('fa_lang'); } catch (e) {}
+  if (!want || want === here || ['ko', 'en', 'ja'].indexOf(want) < 0) return;
+  var dirs = { ko: '', en: 'en/', ja: 'ja/' };
+  location.replace('../../' + dirs[want] + 'blog/customer-journey-map.html' + location.hash);
+})();
+</script>
+<title>付箋30枚でつくるカスタマージャーニーマップ | Freedom AI</title>
+<meta name="description" content="お客様がサービスを知った瞬間から離れる瞬間までを1枚に広げるカスタマージャーニーマップ。チームが1時間で完成させられる手順と、よくある失敗をまとめました。">
+<link rel="canonical" href="https://freedomai-app.vercel.app/ja/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="ko" href="https://freedomai-app.vercel.app/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="en" href="https://freedomai-app.vercel.app/en/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="ja" href="https://freedomai-app.vercel.app/ja/blog/customer-journey-map.html">
+<link rel="alternate" hreflang="x-default" href="https://freedomai-app.vercel.app/blog/customer-journey-map.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freedom AI">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="付箋30枚でつくるカスタマージャーニーマップ">
+<meta property="og:description" content="お客様がサービスを知った瞬間から離れる瞬間までを1枚に広げるカスタマージャーニーマップ。チームが1時間で完成させられる手順と、よくある失敗をまとめました。">
+<meta property="og:url" content="https://freedomai-app.vercel.app/ja/blog/customer-journey-map.html">
+<meta property="og:image" content="https://freedomai-app.vercel.app/og-image-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<link rel="stylesheet" href="../../pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3217274047131813" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"付箋30枚でつくるカスタマージャーニーマップ","description":"お客様がサービスを知った瞬間から離れる瞬間までを1枚に広げるカスタマージャーニーマップ。チームが1時間で完成させられる手順と、よくある失敗をまとめました。","inLanguage":"ja","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Freedom AI"},"publisher":{"@type":"Organization","name":"Freedom AI","logo":{"@type":"ImageObject","url":"https://freedomai-app.vercel.app/logo.png"}},"mainEntityOfPage":"https://freedomai-app.vercel.app/ja/blog/customer-journey-map.html"}</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="../../" class="logo"><img src="../../logo-mark.png" alt=""><span>Freedom Ai</span></a>
+  <nav class="site-nav" aria-label="メインメニュー">
+    <a href="../guide.html">使い方ガイド</a>
+    <a href="../blog.html" aria-current="page">ブログ</a>
+    <a href="../faq.html">よくある質問</a>
+    <a href="../../app.html" class="cta">はじめる</a>
+  </nav>
+</header>
+<main>
+<span class="kicker">企画</span>
+<h1>付箋30枚でつくるカスタマージャーニーマップ</h1>
+<p class="meta">2026-12-17 · 7分で読めます</p>
+<p class="lead">企画会議で「ユーザーはこう使うはずです」という言葉が出たとき、たいていは全員が頭の中に別々のユーザーを思い浮かべています。カスタマージャーニーマップは、その絵を1枚に取り出してそろえるための道具です。大がかりなリサーチをしなくても、チームがすでに知っていることだけで、最初のマップはつくれます。</p>
+
+<h2>準備：ひとりのお客様、ひとつの目標</h2>
+<p>ジャーニーマップでいちばん多い失敗は、「すべてのユーザー」を一度に描こうとすることです。始める前に、付箋1枚にお客様をひとり、具体的に書いておきます。</p>
+<p>たとえば「仕事帰りにひとりで夕食を作る30代の会社員。目標は20分で1食を済ませること」のように。お客様が変われば道のりも変わるので、ほかのお客様は次のマップで扱います。</p>
+
+<h2>ステップ1. 横軸に段階を置く（10分）</h2>
+<p>キャンバスの上のほうに、大きな四角形を5つ横に並べて描き、段階の名前を書きます。サービスによって違いますが、最初は次の5段階で十分です。</p>
+<ol>
+  <li><strong>知る</strong> — どこで初めて私たちを見たか</li>
+  <li><strong>比べる</strong> — ほかの選択肢と比較する瞬間</li>
+  <li><strong>使い始める</strong> — 登録して最初の成果を得るまで</li>
+  <li><strong>使い続ける</strong> — 2回目、10回目の利用</li>
+  <li><strong>離れる、または薦める</strong> — やめる、または人に伝える瞬間</li>
+</ol>
+<p>段階のあいだは矢印でつないでおきましょう。矢印があると、「ここから次へ進む理由は何だろう？」という問いが自然に出てきます。</p>
+
+<h2>ステップ2. 行動を書く（15分）</h2>
+<p>段階ごとに、お客様が実際にしている行動を黄色の付箋に書きます。「検索窓に『簡単 夕食』と入力」「レビューを3件読む」のように、目に見える行動だけを書きます。感情や解釈は、この段階では書きません。</p>
+<p>チーム全員が同時に書くと、同じ行動の付箋が何枚も出てきます。重なった付箋は近づけて貼っておきましょう。複数の人が同じことを書いたということは、それだけ確かな行動だという意味です。</p>
+
+<h2>ステップ3. 感情の浮き沈みを描く（10分）</h2>
+<p>行動の下に、ペンで線を1本描きます。お客様の気分がいいときは上へ、もどかしいときは下へ。線がいちばん深く落ち込むところが、まさに直すべき場所です。</p>
+<p>線を描くときは、「なぜここで気分が落ちたのだろう？」を互いに口に出して説明し合いましょう。その説明をピンク色の付箋に書いて、線の横に貼ります。「会員登録の入力項目が多すぎる」「最初の画面で何をすればいいか分からない」といった文が出てきます。</p>
+
+<h2>ステップ4. 改善の機会を選ぶ（15分）</h2>
+<p>感情の線が下がったところごとに、緑色の付箋で改善アイデアを貼ります。アイデアが集まったら、ひとり3つずつ点を打って投票します。点がたくさん集まった2、3個だけを今四半期の作業に移し、残りはマップにそのまま置いておきます。マップは、次の四半期にもう一度取り出して見る資料でもあるからです。</p>
+
+<h2>よくある失敗</h2>
+<ul>
+  <li><strong>会社側の段階で書いてしまう</strong>：「リード獲得」「コンバージョン」のような言葉ではなく、お客様が実際に口にする言葉で書きます。</li>
+  <li><strong>うまくいく道だけを描く</strong>：途中で諦めるお客様の道のほうが大切です。離れていく矢印も描いておきましょう。</li>
+  <li><strong>一度描いて終わりにする</strong>：実際のお客様へのインタビューや問い合わせの内容が入ってくるたびに付箋を貼り替えれば、マップはだんだん正確になります。</li>
+</ul>
+<div class="tip"><p>最初のマップは、「私たちがお客様について信じていること」の記録です。間違っている部分があっても大丈夫。間違いだと確認できる形で取り出しておくことが、最初の目的です。</p></div>
+<div class="next">次の記事 → <a href="weekly-planning-board.html">1週間を1枚に — ひとりで使う週間計画ボード</a></div>
+</main>
+<aside class="ad-row" aria-label="광고">
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-dSAYjJO6UExo9Pkr" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-DJpJjrVTEs6u05Qh" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-fLCP0coiXJu4HhuL" data-ad-width="300" data-ad-height="250"></ins></div>
+  <div class="ad-cell"><ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-7umI7PdQvGYewDxt" data-ad-width="300" data-ad-height="250"></ins></div>
+</aside>
+<script src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+<footer class="site-footer">
+  <div class="inner">
+    <nav aria-label="サイト案内">
+      <a href="../../">ホーム</a>
+      <a href="../guide.html">使い方ガイド</a>
+      <a href="../blog.html">ブログ</a>
+      <a href="../faq.html">よくある質問</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../terms.html">利用規約</a>
+    </nav>
+    <p>© 2026 Freedom AI. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
