@@ -237,31 +237,6 @@
     border:1px solid var(--ink); border-radius:8px; padding:7px 8px; min-width:0;
     font-family:var(--font-body); outline:none; }
 
-  /* ── AI TRANSFORM MODAL ── */
-  #ai-modal { position:fixed; inset:0; background:rgba(14,14,13,.45);
-    backdrop-filter:blur(6px); z-index:600; display:none;
-    align-items:center; justify-content:center; }
-  #ai-modal.open { display:flex; }
-  #ai-modal-inner { background:var(--white); border-radius:20px;
-    padding:28px 28px 24px; width:340px; display:flex; flex-direction:column; gap:16px; }
-  #ai-modal-title { font-size:16px; font-weight:500; color:var(--ink); }
-  #ai-modal-sub { font-size:13px; color:var(--ink3); margin-top:-8px; }
-  #ai-prompt-input { width:100%; border:.5px solid rgba(14,14,13,.2); border-radius:10px;
-    padding:10px 12px; font-size:14px; font-family:var(--font-body);
-    color:var(--ink); outline:none; resize:none; box-sizing:border-box; }
-  #ai-prompt-input:focus { border-color:var(--ink); }
-  #ai-modal-btns { display:flex; gap:8px; }
-  #ai-cancel-btn { flex:1; padding:10px; border:.5px solid rgba(14,14,13,.2);
-    border-radius:10px; background:none; cursor:pointer; font-size:14px;
-    font-family:var(--font-body); color:var(--ink2); transition:background .15s; }
-  #ai-cancel-btn:hover { background:var(--paper); }
-  #ai-go-btn { flex:2; padding:10px; background:var(--ink); border:none;
-    border-radius:10px; cursor:pointer; font-size:14px; font-weight:500;
-    font-family:var(--font-body); color:#fff; transition:background .15s; }
-  #ai-go-btn:hover { background:var(--ink2); }
-  #ai-go-btn:disabled { background:var(--ink3); cursor:default; }
-  #ai-status { font-size:12px; color:var(--ink3); text-align:center; min-height:16px; }
-
   /* ── CALENDAR MODAL ── */
   #calendar-modal { position:fixed; inset:0; background:rgba(14,14,13,.45);
     backdrop-filter:blur(6px); z-index:600; display:none;
@@ -813,20 +788,6 @@
   <div class="sgb-h" data-c="sw"></div><div class="sgb-h" data-c="se"></div>
 </div>
 
-<!-- ── AI TRANSFORM MODAL ── -->
-<div id="ai-modal">
-  <div id="ai-modal-inner">
-    <div id="ai-modal-title" data-i18n-en="AI Image Transform" data-i18n-ja="AI画像変換" data-i18n-ko="AI 이미지 변환">AI 이미지 변환</div>
-    <div id="ai-modal-sub" data-i18n-en-html="Works best in English<br>e.g. watercolor style, cartoon, oil painting, sketch" data-i18n-ja-html="英語で入力すると精度が上がります<br>例: watercolor style, cartoon, oil painting, sketch" data-i18n-ko-html="영어로 입력하면 더 잘 됩니다<br>예) watercolor style, cartoon, oil painting, sketch">영어로 입력하면 더 잘 됩니다<br>예) watercolor style, cartoon, oil painting, sketch</div>
-    <textarea id="ai-prompt-input" rows="2" placeholder="e.g. watercolor painting style"></textarea>
-    <div id="ai-status"></div>
-    <div id="ai-modal-btns">
-      <button id="ai-cancel-btn" data-i18n-en="Cancel" data-i18n-ja="キャンセル" data-i18n-ko="취소">취소</button>
-      <button id="ai-go-btn" data-i18n-en="✦ AI Transform" data-i18n-ja="✦ AI変換" data-i18n-ko="✦ AI 변환">✦ AI 변환</button>
-    </div>
-  </div>
-</div>
-
 <!-- ── CALENDAR MODAL ── -->
 <div id="calendar-modal">
   <div id="calendar-modal-inner">
@@ -969,7 +930,8 @@ function lsJSON(key, fallback) {
   } catch { return fallback; }
 }
 // Vercel 대시보드(계정 잠김) 접근 없이 HF_TOKEN을 등록/교체할 수 있도록,
-// 배경제거·AI이미지변환 두 기능만 별도 서버(hf-server/, Render 배포)로 분리했다.
+// AI 배경제거 기능만 별도 서버(hf-server/, Render 배포)로 분리했다.
+// (AI 이미지 스타일 변환은 모델 제공처가 사라져 동작하지 않아 진입점을 숨겼다 — 아래는 배경제거만 쓴다.)
 // 배포 후 실제 주소로 아래 값을 바꿔야 한다.
 const HF_SERVER_BASE = 'https://freedom-ai-vxhn.onrender.com';
 
@@ -1116,7 +1078,7 @@ let spaceHeld = false;
 // Ctrl+Z를 누르면 획이 아니라 노트가 먼저 돌아오는 식으로 순서가 뒤섞였다.
 //   { type:'stroke', id }                          내가 그린 획
 //   { type:'delete', kind:'note'|'image'|'shape'|'stroke', data }  지운 항목(전체 정보)
-//   { type:'imageEdit', imageId, prevSrc, prevBgRemoved }          배경 제거·AI 변환
+//   { type:'imageEdit', imageId, prevSrc, prevBgRemoved }          배경 제거
 //   { type:'batch', entries:[...] }                여러 개를 한 번에 지운 경우(한 번에 복원)
 const UNDO_LIMIT = 100;
 // 되돌리기 항목 중 일부는 이미지 원본 data URL을 통째로 들고 있다(배경 제거·AI 편집 전의
@@ -2521,11 +2483,8 @@ function setupImageEvents(img) {
     autoRemoveBackground(img);
   });
 
-  // 더블클릭 → AI 변환 모달
-  el.addEventListener('dblclick', e => {
-    e.stopPropagation();
-    openAiModal(img);
-  });
+  // (이미지 더블클릭으로 열리던 AI 이미지 스타일 변환은 서버 모델이 더 이상 제공되지 않아
+  //  동작하지 않는다 — 진입점을 숨겼다. 배경 제거는 꾹 누르기와 위 버튼으로 그대로 쓸 수 있다.)
 
   // 우클릭 → 겹친 이미지끼리 앞뒤 순서 조절 (배경 제거한 이미지들이 겹칠 때 유용)
   el.addEventListener('contextmenu', e => {
@@ -2989,61 +2948,12 @@ function startConnectorDrag(fromNote, fromSide, sx0, sy0, isTouch=false) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  AI TRANSFORM
+//  AI BACKGROUND REMOVAL — 결과 이미지 반영
 // ═══════════════════════════════════════════════════════════════
-let _aiTargetImg = null;
+// (예전의 AI 이미지 스타일 변환 모달·runAiTransform은 모델 제공처가 사라져 늘 실패했으므로 제거했다.
+//  배경 제거는 autoRemoveBackground가 hfPost('/remove-bg')로 그대로 사용한다.)
 
-function openAiModal(img) {
-  _aiTargetImg = img;
-  document.getElementById('ai-prompt-input').value = '';
-  document.getElementById('ai-status').textContent = '';
-  document.getElementById('ai-go-btn').disabled = false;
-  document.getElementById('ai-cancel-btn').disabled = false;
-  document.getElementById('ai-modal').classList.add('open');
-  setTimeout(() => document.getElementById('ai-prompt-input').focus(), 50);
-}
-
-function closeAiModal() {
-  document.getElementById('ai-modal').classList.remove('open');
-  _aiTargetImg = null;
-}
-
-async function runAiTransform() {
-  if (!_aiTargetImg) return;
-  const prompt = document.getElementById('ai-prompt-input').value.trim();
-  if (!prompt) { document.getElementById('ai-status').textContent = tr('프롬프트를 입력해주세요.', 'Please enter a prompt.', 'プロンプトを入力してください。'); return; }
-
-  const goBtn   = document.getElementById('ai-go-btn');
-  const statusEl = document.getElementById('ai-status');
-  goBtn.disabled = true;
-  statusEl.textContent = tr('⏳ AI가 이미지를 변환 중입니다... (30~60초 소요)', '⏳ AI is transforming your image... (30–60s)', '⏳ AIが画像を変換中です...（30〜60秒）');
-
-  try {
-    const { res, data } = await hfPost('/ai-transform', { imageBase64: _aiTargetImg.src, prompt });
-
-    if (!res.ok) {
-      if (data.error === 'model_loading') {
-        // 서버 문구(data.message)는 한국어 고정이라 화면 언어에 맞춰 직접 쓴다
-        statusEl.textContent = tr('🔄 AI 모델을 불러오는 중이에요. 잠시 후 다시 시도해 주세요.',
-          '🔄 The AI model is loading. Please try again in a moment.',
-          '🔄 AIモデルを読み込み中です。しばらくしてから再度お試しください。');
-        goBtn.disabled = false;
-        return;
-      }
-      throw new Error(data.error || res.status);
-    }
-
-    // 변환 성공: 이미지 교체 (마음에 안 들면 Ctrl+Z로 원본 복구 가능)
-    pushUndo({ type:'imageEdit', imageId: _aiTargetImg.id, prevSrc: _aiTargetImg.src, prevBgRemoved: _aiTargetImg.bgRemoved });
-    applyImageSrcUpdate(_aiTargetImg, data.imageBase64);
-    closeAiModal();
-  } catch (e) {
-    statusEl.textContent = (tr('❌ 오류: ', '❌ Error: ', '❌ エラー: ')) + e.message;
-    goBtn.disabled = false;
-  }
-}
-
-// 변환/배경제거 결과 이미지를 화면에 반영하고 서버에도 저장한다.
+// 배경제거 결과 이미지를 화면에 반영하고 서버에도 저장한다.
 // (이전엔 로컬 src만 바꾸고 서버에 알리지 않아, 다른 협업자에게 안 보이고
 //  새로고침하면 변환 전 이미지로 되돌아가는 문제가 있었다 — image_update로 고침)
 // 서버의 이미지 한도(약 2MB, base64 길이)보다 작게 맞춘다. 배경 제거 결과는 투명도가 있는
@@ -3306,19 +3216,10 @@ async function autoRemoveBackground(img) {
   }
 }
 
-document.getElementById('ai-cancel-btn').addEventListener('click', closeAiModal);
-document.getElementById('ai-modal').addEventListener('click', e => {
-  if (e.target === document.getElementById('ai-modal')) closeAiModal();
-});
-document.getElementById('ai-go-btn').addEventListener('click', runAiTransform);
-document.getElementById('ai-prompt-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runAiTransform(); }
-});
-
 // 붙여넣기 (Ctrl+V)
 document.addEventListener('paste', e => {
-  // textarea가 빠져 있어서 AI 프롬프트 입력창(#ai-prompt-input)에 이미지를 붙여넣으면
-  // 입력창이 아니라 캔버스에 추가되고 방 전체로 전송됐다. 아래 단축키 가드와 기준을 맞춘다.
+  // 입력칸(textarea 등)에 이미지를 붙여넣으면 입력칸이 아니라 캔버스에 추가되고 방 전체로
+  // 전송됐다. 아래 단축키 가드와 기준을 맞춘다.
   if (e.target.isContentEditable || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   const items = e.clipboardData?.items;
   if (!items) return;
@@ -3801,7 +3702,7 @@ function initPusher(pusherKey, pusherCluster) {
     } catch(e) {}
   });
 
-  // AI 변환/배경제거로 다른 협업자가 이미지 src를 바꾼 경우 — src는 image_add와 같은 이유로
+  // 배경 제거로 다른 협업자가 이미지 src를 바꾼 경우 — src는 image_add와 같은 이유로
   // Pusher 페이로드에 못 실으므로, id만 받고 /api/room에서 새 src를 가져온다.
   channel.bind('image_update', async data => {
     const local = images.find(i => i.id === data.imageId);
