@@ -600,7 +600,7 @@
       padding-top: max(8px, var(--sat)) !important;
       padding-bottom: 8px;
       padding-left: calc(var(--sal) + 52px); /* ☰ 버튼 공간 */
-      padding-right: calc(var(--sar) + 8px);
+      padding-right: calc(var(--sar) + 100px); /* 오른쪽에 고정된 공유 버튼 자리 */
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -608,6 +608,18 @@
     }
     .topbar::-webkit-scrollbar { display:none; }
     .topbar-logo { display:none; } /* 모바일에서 로고 숨김 (공간 절약) */
+
+    /* 공유 버튼: 좁은 화면에서 도구줄(가로 스크롤) 끝에 숨지 않도록 첫 화면 오른쪽에 고정.
+       도구줄을 밀어도 버튼 자리는 늘 비워 둔다(위 padding-right).
+       핸들러·문구·다국어(data-i18n)·DOM 순서는 그대로다. */
+    #btn-share {
+      position: fixed;
+      top: calc(var(--sat) + 8px);
+      right: calc(var(--sar) + 8px);
+      z-index: 102;
+      height: 42px;
+      margin-left: 0;
+    }
 
     /* 사이드바: 툴바 아래, safe-area 적용, 최대 높이 제한 */
     #sidebar {
