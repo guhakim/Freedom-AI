@@ -1,5 +1,14 @@
 'use strict';
 const express = require('express');
+const {
+  CF_MAX_INPUT_SIDE,
+  cfRunUrl,
+  imageSize,
+  outputSize,
+  buildTransformForm,
+  extractImageDataUrl,
+  cfErrorCodes,
+} = require('./cf-transform');
 
 const app = express();
 // Render 프록시가 붙인 X-Forwarded-For의 마지막 값을 클라이언트 IP로 쓴다(req.ip). 예전엔 첫
@@ -59,6 +68,21 @@ function clientIp(req) {
   return req.ip || 'unknown';
 }
 const HF_TIMEOUT_MS = 60 * 1000;
+// Cloudflare FLUX.2 klein은 4단계로 빠르게 생성한다. 응답이 안 오면 오래 기다리지 않고 끊는다.
+const CF_TIMEOUT_MS = 60 * 1000;
+// Cloudflare Workers AI 무료 한도는 하루 10,000 Neurons(UTC 00:00 초기화).
+// FLUX.2 [klein] 4B는 입력 512x512 타일 1장(5.37) + 출력 512x512 타일당 26.05 Neurons라
+// 1024x1024 결과 1장이 약 110 Neurons → 하루 약 90회가 상한이다. 무료 한도를 넘겨 실패하지
+// 않도록 서버 전체 AI 변환 횟수를 하루 80회(AI_DAILY_LIMIT)로 보수적으로 제한한다.
+const AI_DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 80);
+let aiDaily = { day: '', count: 0 };
+function checkAiDailyLimit() {
+  const day = new Date().toISOString().slice(0, 10); // Cloudflare 한도와 같은 UTC 날짜
+  if (aiDaily.day !== day) aiDaily = { day, count: 0 };
+  if (aiDaily.count >= AI_DAILY_LIMIT) return false;
+  aiDaily.count++;
+  return true;
+}
 const VALID_IMAGE = /^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/;
 const MAX_IMAGE_CHARS = 14 * 1024 * 1024;
 
@@ -140,53 +164,63 @@ app.post('/ai-transform', async (req, res) => {
     return res.status(400).json({ error: 'imageBase64 and prompt required' });
   }
 
-  const HF_TOKEN = process.env.HF_TOKEN;
-  if (!HF_TOKEN) return res.status(500).json({ error: 'HF_TOKEN not configured' });
+  // Hugging Face instruct-pix2pix는 제공처가 사라져 늘 실패했다. Cloudflare Workers AI의
+  // FLUX.2 [klein] 4B(무료 하루 10,000 Neurons)로 바꿨다. 자세한 스펙은 cf-transform.js 참고.
+  const CF_ACCOUNT_ID = process.env.CF_ACCOUNT_ID;
+  const CF_API_TOKEN = process.env.CF_API_TOKEN;
+  if (!CF_ACCOUNT_ID || !CF_API_TOKEN) return res.status(503).json({ error: 'not_configured' });
+
+  const [, mime, base64Data] = VALID_IMAGE.exec(imageBase64);
+  const bytes = Buffer.from(base64Data, 'base64');
+
+  // 모델 제약: 입력 이미지는 가로·세로 모두 512px 미만이어야 한다. app.html도 보내기 전에
+  // 511px 이하로 줄이지만, 예전 캐시 화면이나 다른 클라이언트가 큰 원본을 보내면 여기서 막는다.
+  const size = imageSize(bytes);
+  if (size && (size.width >= CF_MAX_INPUT_SIDE || size.height >= CF_MAX_INPUT_SIDE)) {
+    return res.status(400).json({ error: 'image_too_large', message: `이미지는 가로·세로 모두 ${CF_MAX_INPUT_SIDE}px 미만이어야 합니다.` });
+  }
+
+  if (!checkAiDailyLimit()) {
+    return res.status(429).json({ error: 'quota_exceeded', message: '오늘의 무료 AI 변환 한도를 모두 사용했습니다. 내일(UTC 00:00) 다시 시도해주세요.' });
+  }
 
   try {
-    const base64Data = imageBase64.replace(/^data:image\/\w+;base64,/, '');
+    // 공식 REST 스펙: multipart/form-data에 prompt, input_image_0(파일), width, height
+    const out = outputSize(size && size.width, size && size.height);
+    const form = buildTransformForm({ mime, bytes, prompt: prompt.trim(), width: out.width, height: out.height });
+    const cfRes = await fetch(cfRunUrl(CF_ACCOUNT_ID), {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${CF_API_TOKEN}` },
+      body: form,
+      signal: AbortSignal.timeout(CF_TIMEOUT_MS),
+    });
 
-    // 예전 api-inference.huggingface.co 도메인은 완전히 사라졌다 (remove-bg에서
-    // 확인한 것과 동일한 이유) — router 방식으로 교체. 다만 instruct-pix2pix가
-    // hf-inference 프로바이더에서 아직 지원되는지는 별도 확인이 필요할 수 있음.
-    const hfRes = await fetch(
-      'https://router.huggingface.co/hf-inference/models/timbrooks/instruct-pix2pix',
-      {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${HF_TOKEN}`,
-          'Content-Type': 'application/json',
-          'X-Wait-For-Model': 'true',
-        },
-        signal: AbortSignal.timeout(HF_TIMEOUT_MS),
-        body: JSON.stringify({
-          inputs: base64Data,
-          parameters: {
-            prompt,
-            num_inference_steps: 20,
-            image_guidance_scale: 1.5,
-            guidance_scale: 7.5,
-          },
-        }),
+    const cfText = await cfRes.text();
+    let cfData = null;
+    try { cfData = JSON.parse(cfText); } catch {}
+    const imageDataUrl = extractImageDataUrl(cfData);
+
+    if (!cfRes.ok || !cfData || cfData.success === false || !imageDataUrl) {
+      console.error('Cloudflare ai-transform error:', cfRes.status, cfText.slice(0, 500));
+      const codes = cfErrorCodes(cfData);
+      // 3036·4006: 무료 하루 10,000 Neurons 소진, 3040: 일시적 용량 부족
+      if (cfRes.status === 429 && (codes.includes(3036) || codes.includes(4006))) {
+        return res.status(429).json({ error: 'quota_exceeded', message: 'Cloudflare 무료 AI 한도를 모두 사용했습니다. 내일(UTC 00:00) 다시 시도해주세요.' });
       }
-    );
-
-    if (!hfRes.ok) {
-      const errText = await hfRes.text();
-      console.error('HF ai-transform error:', hfRes.status, errText);
-      if (hfRes.status === 503) {
-        return res.status(503).json({ error: 'model_loading', message: '모델 로딩 중입니다 (20-30초 후 다시 시도해주세요)' });
+      if (cfRes.status === 429) {
+        return res.status(429).json({ error: 'rate_limited', message: '요청이 너무 많습니다. 잠시 후 다시 시도해주세요.' });
+      }
+      if (cfRes.status === 413 || codes.includes(3006)) {
+        return res.status(400).json({ error: 'image_too_large' });
       }
       return res.status(502).json({ error: 'model_error' });
     }
 
-    const buf = Buffer.from(await hfRes.arrayBuffer());
-    const contentType = hfRes.headers.get('content-type') || 'image/jpeg';
-    res.json({ imageBase64: `data:${contentType};base64,${buf.toString('base64')}` });
+    return res.json({ imageBase64: imageDataUrl });
 
   } catch (e) {
-    console.error('AI transform error:', e);
-    res.status(e.name === 'TimeoutError' ? 504 : 500).json({ error: e.name === 'TimeoutError' ? 'timeout' : 'server_error' });
+    console.error('Cloudflare AI transform error:', e);
+    return res.status(e.name === 'TimeoutError' ? 504 : 500).json({ error: e.name === 'TimeoutError' ? 'timeout' : 'server_error' });
   }
 });
 
@@ -196,5 +230,9 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ error: err.type || 'bad_request' });
 });
 
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`freedom-ai-hf-server listening on ${PORT}`));
+if (require.main === module) {
+  const PORT = process.env.PORT || 3001;
+  app.listen(PORT, () => console.log(`freedom-ai-hf-server listening on ${PORT}`));
+}
+
+module.exports = { app };
