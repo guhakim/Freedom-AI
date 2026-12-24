@@ -941,6 +941,8 @@
 
 <canvas id="canvas"></canvas>
 
+<!-- 게스트 보드 ID 규칙(guest-board.js) — 게스트 입력 이름과 실제 방 ID를 분리한다 -->
+<script src="guest-board.js"></script>
 <script>
 // 브라우저 저장소 접근. 저장소가 막힌 환경(사생활 보호 설정 등)에서는 localStorage에 손대기만
 // 해도 예외가 나서 접속 단계에서 앱이 멈췄다 — 그럴 땐 이 탭에서만 쓰는 메모리 저장소로 대신한다.
@@ -1205,6 +1207,7 @@ let myUserId   = null;
 let myColor    = '#8b5cf6';
 let roomId     = '';
 let userName   = '';
+let guestDisplayName = ''; // 게스트가 입력한 표시 이름 — 방 ID(roomId)와는 별개
 let myEmail    = '';
 let isGuest    = false;
 
@@ -5337,16 +5340,40 @@ function renderRecentProjects(resolveCallback) {
 
 function getProjectName() {
   return new Promise(resolve => {
-    // 공유 링크로 진입 시 모달 생략
+    // 공유 링크(?room=<방 ID>)로 진입 시 모달 생략 — 명시적으로 초대받은 방을 그대로 연다
     const urlRoom = new URLSearchParams(location.search).get('room');
-    if (urlRoom) { resolve(urlRoom.slice(0, 32)); return; }
+    if (urlRoom) {
+      const rid = FreedomGuestBoard.resolve({ urlRoom }).roomId;
+      // 게스트가 같은 탭에서 앞서 입력한 표시 이름이 있으면 이어 쓴다 (새로고침해도 유지)
+      if (isGuest) {
+        try { guestDisplayName = sessionStorage.getItem('fa_guest_name:' + rid) || ''; } catch (e) {}
+      }
+      resolve(rid);
+      return;
+    }
 
     const modal = document.getElementById('project-modal');
     const input = document.getElementById('project-input');
     modal.style.display = 'flex';
     // 게스트는 다른 사람(이전 로그인 사용자)의 프로젝트 이름이 이 브라우저에
     // 남아있어도 그걸 볼 수 없어야 하므로 최근 프로젝트 목록을 아예 띄우지 않는다.
-    if (!isGuest) renderRecentProjects(resolve);
+    if (!isGuest) {
+      renderRecentProjects(resolve);
+    } else {
+      // 게스트에게는 이 입력칸이 프로젝트(방) 이름이 아니라 게스트 표시 이름임을 알려준다.
+      // 나중에 언어를 바꿔도 유지되도록 data-i18n-* 값도 함께 바꾼다.
+      const sub = modal.querySelector('.name-modal-sub');
+      if (sub) {
+        sub.textContent = tr('게스트로 표시할 이름을 입력하세요', 'Enter a name to show as a guest', 'ゲストとして表示する名前を入力してください');
+        sub.dataset.i18nKo = '게스트로 표시할 이름을 입력하세요';
+        sub.dataset.i18nEn = 'Enter a name to show as a guest';
+        sub.dataset.i18nJa = 'ゲストとして表示する名前を入力してください';
+      }
+      input.placeholder = tr('예: 민수', 'e.g. Alex', '例: ハル');
+      input.dataset.i18nKoPlaceholder = '예: 민수';
+      input.dataset.i18nEnPlaceholder = 'e.g. Alex';
+      input.dataset.i18nJaPlaceholder = '例: ハル';
+    }
     requestAnimationFrame(() => input.focus());
 
     // { once:true }로 걸면 빈 이름으로 한 번 제출한 뒤엔 핸들러가 사라져, 다음 제출이 브라우저
@@ -5356,12 +5383,24 @@ function getProjectName() {
       e.preventDefault();
       const val = input.value.trim();
       if (!val) return;
-      if (/:(members|lock)$/i.test(val)) {
+      // 로그인 사용자는 프로젝트 이름이 곧 방 ID다. 방 보조 키 접미사는 이름으로 쓸 수 없다.
+      if (!isGuest && /:(members|lock)$/i.test(val)) {
         showToast(tr('사용할 수 없는 이름입니다', 'This name cannot be used', '使用できない名前です'));
         return;
       }
       form.removeEventListener('submit', onSubmit);
-      const rid = val.slice(0, 32);
+      let rid;
+      if (isGuest) {
+        // 게스트가 입력한 이름은 표시 이름으로만 쓰고, 방 ID는 충돌하지 않는 새 무작위 ID로 만든다.
+        // (예전엔 입력값을 그대로 roomId로 써서 "test" 같은 흔한 이름을 넣으면 같은 이름의
+        //  남의 보드가 열렸다). 이 방을 다른 사람과 함께 쓰려면 주소창의 ?room=<방 ID> 링크를 보내면 된다.
+        const board = FreedomGuestBoard.resolve({ typedName: val });
+        rid = board.roomId;
+        guestDisplayName = board.displayName;
+        try { sessionStorage.setItem('fa_guest_name:' + rid, guestDisplayName); } catch (e) {}
+      } else {
+        rid = val.slice(0, 32);
+      }
       saveRecentProject(val);
       history.replaceState(null, '', `?room=${encodeURIComponent(rid)}`);
       modal.style.display = 'none';
@@ -5643,6 +5682,8 @@ async function main() {
   }
 
   roomId = await getProjectName();
+  // 게스트가 입력한 이름은 표시 이름으로만 쓴다 (방을 구분하는 값은 roomId)
+  if (isGuest && guestDisplayName) userName = guestDisplayName;
 
   // 방 입장 & Pusher 설정 수신
   const joinRes = await fetch('/api/join', {
