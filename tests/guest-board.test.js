@@ -235,3 +235,22 @@ test('app.html loads guest-board.js and routes guest input through it, not the t
   assert.ok(html.includes('if (isGuest && guestDisplayName) userName = guestDisplayName;'),
     '게스트가 입력한 이름은 표시 이름으로만 쓰여야 한다');
 });
+
+// 게스트 입장 확인 문구가 실제 동작과 맞는지 — 게스트 보드는 마지막 편집 24시간 후 자동
+// 삭제되므로(api/action.js GUEST_ROOM_TTL_SECONDS) "저장되지 않는다"가 아니라 "24시간 임시 저장"이다.
+test('the guest entry confirm says the board is kept for 24 hours, in all three languages', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+
+  assert.ok(html.includes('게스트 보드는 24시간 동안 임시 저장됩니다. 계속하시겠습니까?'),
+    '한국어 확인 문구');
+  assert.ok(html.includes('Guest boards are temporarily saved for 24 hours. Continue?'),
+    '영어 확인 문구');
+  assert.ok(html.includes('ゲストボードは24時間一時保存されます。続けますか?'),
+    '일본어 확인 문구');
+  assert.ok(!html.includes('작업한 내용이 저장되지 않습니다'),
+    '실제 동작과 다른 "저장되지 않습니다" 문구가 남아 있으면 안 된다');
+  assert.ok(!html.includes('none of your work will be saved'),
+    '영어 "not saved" 문구가 남아 있으면 안 된다');
+  assert.ok(!html.includes('作業した内容は保存されません'),
+    '일본어 "保存されません" 문구가 남아 있으면 안 된다');
+});

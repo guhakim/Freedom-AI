@@ -5602,7 +5602,7 @@ function getGoogleUser() {
     modal.style.display = 'flex';
     document.getElementById('google-btn').addEventListener('click', () => startGoogleLogin(resolve));
     document.getElementById('guest-btn').addEventListener('click', () => {
-      const warned = confirm(tr('게스트로 입장 시 작업한 내용이 저장되지 않습니다. 계속하시겠습니까?', 'As a guest, none of your work will be saved. Continue?', 'ゲストとして入室すると、作業した内容は保存されません。続けますか?'));
+      const warned = confirm(tr('게스트 보드는 24시간 동안 임시 저장됩니다. 계속하시겠습니까?', 'Guest boards are temporarily saved for 24 hours. Continue?', 'ゲストボードは24時間一時保存されます。続けますか?'));
       if (!warned) return;
       isGuest = true;
       modal.style.display = 'none';
