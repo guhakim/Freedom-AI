@@ -9,5 +9,9 @@ services:
     envVars:
       - key: HF_TOKEN
         sync: false
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_API_TOKEN
+        sync: false
       - key: NODE_ENV
         value: production

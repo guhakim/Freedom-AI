@@ -47,7 +47,7 @@
 | 인증 | Google Identity Services (GIS) OAuth 팝업 |
 | 프론트엔드 | Vanilla JS, Canvas API |
 | 백엔드 | Node.js Serverless (`/api/*.js`) |
-| AI 이미지 처리 | Hugging Face, 별도 Express 서버(`hf-server/`, Render 배포) |
+| AI 이미지 처리 | Hugging Face(배경 제거) · Cloudflare Workers AI(이미지 변환), 별도 Express 서버(`hf-server/`, Render 배포) |
 
 ---
 
@@ -67,7 +67,7 @@ Freedom-AI/
 │   └── stats.js         # 가입자/방문 통계 기록·조회
 ├── lib/
 │   └── auth.js          # API 공통: Google 토큰 검증, 비공개 방 접근 확인, roomId·관리자 키 검증
-├── hf-server/           # 배경 제거·AI 이미지 변환 전용 Express 서버 (Render, HF_TOKEN 필요)
+├── hf-server/           # 배경 제거·AI 이미지 변환 전용 Express 서버 (Render, HF_TOKEN·CF_ACCOUNT_ID·CF_API_TOKEN 필요)
 ├── tests/               # node:test 기반 API 테스트 (인메모리 KV·Pusher 가짜 구현)
 ├── admin.html           # 통계·문의 조회 페이지 (ADMIN_STATS_KEY 필요)
 ├── app.html             # 캔버스 앱 (메인)
@@ -165,12 +165,22 @@ Google 클라이언트 ID는 `app.html`의 `GOOGLE_CLIENT_ID`에 하드코딩돼
 https://your-domain.vercel.app
 ```
 
-### AI 서버 (배경 제거)
+### AI 서버 (배경 제거·이미지 변환)
 
-`hf-server/`를 Render에 배포하고(`render.yaml` 포함) 환경변수 `HF_TOKEN`(Hugging Face
-토큰)을 설정한 뒤, `app.html`의 `HF_SERVER_BASE`를 배포 주소로 바꾼다. AI 서버는 허용된
-출처(`ALLOWED_ORIGINS`, 기본값 `https://freedomai-app.vercel.app`과 localhost)에서 온 요청만
-받고, IP당 분당 5회·서버 전체 분당 60회(`GLOBAL_RATE_LIMIT`)로 Hugging Face 호출을 제한한다.
+`hf-server/`를 Render에 배포하고(`render.yaml` 포함) 환경변수를 설정한 뒤, `app.html`의
+`HF_SERVER_BASE`를 배포 주소로 바꾼다.
+
+- `HF_TOKEN` — Hugging Face 토큰. 배경 제거(`/remove-bg`, `mattmdjaga/segformer_b2_clothes`)에 쓴다.
+- `CF_ACCOUNT_ID`, `CF_API_TOKEN` — Cloudflare 계정 ID와 Workers AI 권한이 있는 API 토큰.
+  AI 이미지 변환(`/ai-transform`)이 Cloudflare Workers AI `@cf/black-forest-labs/flux-2-klein-4b`를
+  부르는 데 쓴다. 없으면 `/ai-transform`이 503 `{"error":"not_configured"}`로 답한다.
+  Cloudflare에서는 무료로 하루 10,000 Neurons를 주며(00:00 UTC 초기화), 이 모델은 1회에 약
+  80~110 Neurons를 쓴다. 입력 이미지는 512x512보다 작아야 해서 `app.html`이 보내기 전에
+  캔버스로 511px 이하로 줄인다(서버는 `sharp` 같은 의존성을 추가하지 않았다).
+
+AI 서버는 허용된 출처(`ALLOWED_ORIGINS`, 기본값 `https://freedomai-app.vercel.app`과 localhost)에서
+온 요청만 받고, IP당 분당 5회·서버 전체 분당 60회(`GLOBAL_RATE_LIMIT`)로 외부 AI 호출을 제한한다.
+`/ai-transform`은 무료 한도를 넘지 않도록 서버 전체 하루 80회(`AI_DAILY_LIMIT`)로도 제한한다.
 다른 주소로 배포하면 `ALLOWED_ORIGINS`에 그 주소를 넣는다.
 
 ---
