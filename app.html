@@ -245,7 +245,14 @@
   #ai-modal-inner { background:var(--white); border-radius:20px;
     padding:28px 28px 24px; width:340px; display:flex; flex-direction:column; gap:16px; }
   #ai-modal-title { font-size:16px; font-weight:500; color:var(--ink); }
-  #ai-modal-sub { font-size:13px; color:var(--ink3); margin-top:-8px; }
+  #ai-modal-sub { font-size:13px; color:var(--ink3); margin-top:-8px; line-height:1.45; }
+  #ai-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:-8px; }
+  .ai-chip { border:.5px solid rgba(14,14,13,.22); background:var(--white); color:var(--ink2);
+    border-radius:100px; padding:5px 10px; font-size:12px; line-height:1.2;
+    font-family:var(--font-body); cursor:pointer;
+    transition:background .15s, border-color .15s, color .15s; }
+  .ai-chip:hover { background:var(--paper); border-color:var(--ink3); }
+  .ai-chip.active { background:var(--ink); border-color:var(--ink); color:#fff; }
   #ai-prompt-input { width:100%; border:.5px solid rgba(14,14,13,.2); border-radius:10px;
     padding:10px 12px; font-size:14px; font-family:var(--font-body);
     color:var(--ink); outline:none; resize:none; box-sizing:border-box; }
@@ -817,7 +824,13 @@
 <div id="ai-modal">
   <div id="ai-modal-inner">
     <div id="ai-modal-title" data-i18n-en="AI Image Transform" data-i18n-ja="AI画像変換" data-i18n-ko="AI 이미지 변환">AI 이미지 변환</div>
-    <div id="ai-modal-sub" data-i18n-en-html="Works best in English<br>e.g. watercolor style, cartoon, oil painting, sketch" data-i18n-ja-html="英語で入力すると精度が上がります<br>例: watercolor style, cartoon, oil painting, sketch" data-i18n-ko-html="영어로 입력하면 더 잘 됩니다<br>예) watercolor style, cartoon, oil painting, sketch">영어로 입력하면 더 잘 됩니다<br>예) watercolor style, cartoon, oil painting, sketch</div>
+    <div id="ai-modal-sub" data-i18n-en="Type the look you want in English or tap an example below (Free · ~5s)" data-i18n-ja="英語で希望の雰囲気を入力するか、下の例をタップしてください（無料・約5秒）" data-i18n-ko="원하는 느낌을 영어로 적거나 아래 예시를 눌러 보세요 (무료 · 약 5초)">원하는 느낌을 영어로 적거나 아래 예시를 눌러 보세요 (무료 · 약 5초)</div>
+    <div id="ai-chips">
+      <button type="button" class="ai-chip" data-prompt="watercolor painting style" data-i18n-en="Watercolor" data-i18n-ja="水彩" data-i18n-ko="수채화">수채화</button>
+      <button type="button" class="ai-chip" data-prompt="pencil sketch drawing" data-i18n-en="Pencil sketch" data-i18n-ja="鉛筆スケッチ" data-i18n-ko="연필 스케치">연필 스케치</button>
+      <button type="button" class="ai-chip" data-prompt="anime illustration style" data-i18n-en="Anime" data-i18n-ja="アニメ" data-i18n-ko="만화">만화</button>
+      <button type="button" class="ai-chip" data-prompt="oil painting style" data-i18n-en="Oil painting" data-i18n-ja="油彩" data-i18n-ko="유화">유화</button>
+    </div>
     <textarea id="ai-prompt-input" rows="2" placeholder="e.g. watercolor painting style"></textarea>
     <div id="ai-status"></div>
     <div id="ai-modal-btns">
@@ -2999,11 +3012,18 @@ let _aiTargetImg = null;
 function openAiModal(img) {
   _aiTargetImg = img;
   document.getElementById('ai-prompt-input').value = '';
+  syncAiChipState();
   document.getElementById('ai-status').textContent = '';
   document.getElementById('ai-go-btn').disabled = false;
   document.getElementById('ai-cancel-btn').disabled = false;
   document.getElementById('ai-modal').classList.add('open');
   setTimeout(() => document.getElementById('ai-prompt-input').focus(), 50);
+}
+
+// 예시 스타일 칩 — 지금 입력창의 프롬프트와 같은 칩만 선택 표시한다.
+function syncAiChipState() {
+  const v = document.getElementById('ai-prompt-input').value.trim();
+  document.querySelectorAll('#ai-chips .ai-chip').forEach(c => c.classList.toggle('active', c.dataset.prompt === v));
 }
 
 function closeAiModal() {
@@ -3356,6 +3376,17 @@ document.getElementById('ai-modal').addEventListener('click', e => {
 document.getElementById('ai-go-btn').addEventListener('click', runAiTransform);
 document.getElementById('ai-prompt-input').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runAiTransform(); }
+});
+document.getElementById('ai-prompt-input').addEventListener('input', syncAiChipState);
+// 원클릭 예시 칩: 누르면 프롬프트(영어)가 입력창에 채워진다.
+document.querySelectorAll('#ai-chips .ai-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const input = document.getElementById('ai-prompt-input');
+    input.value = chip.dataset.prompt;
+    syncAiChipState();
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  });
 });
 
 // 붙여넣기 (Ctrl+V)
