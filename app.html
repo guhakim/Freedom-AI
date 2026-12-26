@@ -517,7 +517,8 @@
   /* 게스트 보드에 들어간 직후 "맛보기 체험용" 안내와 무료 로그인 버튼을 한 줄로 보여 준다.
      기본은 숨김이고 showGuestNotice()가 게스트일 때만 show를 붙이므로 로그인 사용자에게는 뜨지 않는다. */
   #guest-notice { position:fixed; left:50%; top:calc(76px + env(safe-area-inset-top)); transform:translateX(-50%);
-    z-index:240; display:none; align-items:center; gap:8px; max-width:calc(100vw - 24px);
+    z-index:240; display:none; align-items:center; gap:8px; width:max-content; max-width:calc(100vw - 24px);
+    /* width:max-content가 없으면 left:50% 기준의 남은 폭(화면 절반)까지만 늘어나 모바일에서 글자가 한 글자씩 꺾인다 */
     padding:6px 6px 6px 14px; background:var(--white); color:var(--ink);
     border:1.5px solid var(--ink); border-radius:100px; box-shadow:2px 2px 0 var(--ink);
     font-size:12.5px; font-weight:500; line-height:1.35; }
@@ -655,7 +656,7 @@
     .toast { bottom: calc(var(--sab) + 56px); }
 
     /* 게스트 맛보기 안내: 양옆을 조금 남기고, 좁은 화면에서는 두 줄까지 자연스럽게 접힌다 */
-    #guest-notice { max-width:calc(100vw - 16px); border-radius:14px; padding:6px 6px 6px 12px; font-size:12px; }
+    #guest-notice { width:max-content; max-width:calc(100vw - 16px); border-radius:14px; padding:6px 6px 6px 12px; font-size:12px; }
 
     /* 터치 버튼 크기 키움 */
     .tool-btn { width:42px; height:42px; }

@@ -315,6 +315,8 @@ test('the guest notice is shown only to guests, can be closed, and links to free
   assert.ok(cssStart !== -1, '#guest-notice 스타일');
   const cssBlock = html.slice(cssStart, html.indexOf('}', cssStart));
   assert.ok(/display:\s*none/.test(cssBlock), '게스트 안내는 기본이 숨김이어야 한다');
+  // left:50%만 두면 남은 폭이 화면 절반뿐이라 모바일에서 글자가 한 글자씩 꺾인다 — max-content로 늘리고 max-width로 제한
+  assert.ok(/width:\s*max-content/.test(cssBlock), '게스트 안내는 내용 폭만큼 늘어나야 한다(width:max-content)');
 
   // 게스트: 보인다
   const guest = loadGuestNotice({ isGuest: true });
