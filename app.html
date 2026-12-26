@@ -512,6 +512,23 @@
   #session-banner.show { display:flex; }
   #session-banner button { font:inherit; font-weight:700; padding:6px 12px; border-radius:8px; cursor:pointer;
     background:#111; color:#fff; border:none; white-space:nowrap; }
+
+  /* ── GUEST NOTICE ── */
+  /* 게스트 보드에 들어간 직후 "맛보기 체험용" 안내와 무료 로그인 버튼을 한 줄로 보여 준다.
+     기본은 숨김이고 showGuestNotice()가 게스트일 때만 show를 붙이므로 로그인 사용자에게는 뜨지 않는다. */
+  #guest-notice { position:fixed; left:50%; top:calc(76px + env(safe-area-inset-top)); transform:translateX(-50%);
+    z-index:240; display:none; align-items:center; gap:8px; max-width:calc(100vw - 24px);
+    padding:6px 6px 6px 14px; background:var(--white); color:var(--ink);
+    border:1.5px solid var(--ink); border-radius:100px; box-shadow:2px 2px 0 var(--ink);
+    font-size:12.5px; font-weight:500; line-height:1.35; }
+  #guest-notice.show { display:flex; }
+  #guest-notice-text { min-width:0; }
+  #guest-notice-login { border:none; border-radius:100px; padding:7px 12px; cursor:pointer; flex-shrink:0;
+    background:var(--ink); color:var(--white); font:700 12px/1 var(--font-body); white-space:nowrap; }
+  #guest-notice-login:hover { background:var(--ink2); }
+  #guest-notice-close { width:28px; height:28px; padding:0; border:none; border-radius:50%; cursor:pointer;
+    background:transparent; color:var(--ink3); font:400 17px/1 var(--font-body); flex-shrink:0; }
+  #guest-notice-close:hover { background:var(--paper); color:var(--ink); }
   #offline-badge { font-size:11px; color:var(--ink3); display:none; align-items:center;
     gap:4px; padding:0 4px; flex-shrink:0; }
   #offline-badge .off-dot { width:6px; height:6px; border-radius:50%;
@@ -636,6 +653,9 @@
     /* 힌트 & 토스트 */
     .hint { bottom: calc(var(--sab) + 56px); }
     .toast { bottom: calc(var(--sab) + 56px); }
+
+    /* 게스트 맛보기 안내: 양옆을 조금 남기고, 좁은 화면에서는 두 줄까지 자연스럽게 접힌다 */
+    #guest-notice { max-width:calc(100vw - 16px); border-radius:14px; padding:6px 6px 6px 12px; font-size:12px; }
 
     /* 터치 버튼 크기 키움 */
     .tool-btn { width:42px; height:42px; }
@@ -810,6 +830,12 @@
 <div id="session-banner" role="status">
   <span id="session-banner-text"></span>
   <button id="session-banner-btn" type="button" data-i18n-en="Stay signed in" data-i18n-ja="ログインを延長" data-i18n-ko="로그인 연장">로그인 연장</button>
+</div>
+<!-- 게스트 맛보기 안내 — 게스트로 보드에 들어갔을 때만 showGuestNotice()가 show를 붙인다 -->
+<div id="guest-notice" role="status">
+  <span id="guest-notice-text" data-i18n-ko="게스트는 맛보기 체험용이에요. 보드를 계속 저장해 쓰려면 무료 로그인해 주세요." data-i18n-en="Guest mode is a quick preview. Sign in for free to keep saving your boards." data-i18n-ja="ゲストはお試し体験用です。ボードを保存して使い続けるには、無料でログインしてください。">게스트는 맛보기 체험용이에요. 보드를 계속 저장해 쓰려면 무료 로그인해 주세요.</span>
+  <button id="guest-notice-login" type="button" data-i18n-ko="무료 로그인" data-i18n-en="Sign in free" data-i18n-ja="無料ログイン">무료 로그인</button>
+  <button id="guest-notice-close" type="button" aria-label="닫기" title="닫기" data-i18n-ko-title="닫기" data-i18n-en-title="Close" data-i18n-ja-title="閉じる">×</button>
 </div>
 <div id="sel-group-box">
   <div id="sel-group-bar">
@@ -5642,6 +5668,30 @@ function hideSessionBanner() {
 }
 document.getElementById('session-banner-btn').addEventListener('click', refreshGoogleToken);
 
+// ── 게스트 맛보기 안내 ──
+// 게스트 보드에 들어간 직후 "맛보기 체험용" 안내와 무료 로그인 버튼을 한 줄로 보여 준다.
+// 로그인 사용자에게는 뜨지 않고(!isGuest), 닫으면 이 탭(sessionStorage)에서는 다시 띄우지 않는다.
+const GUEST_NOTICE_DISMISSED_KEY = 'fa_guest_notice_dismissed';
+function showGuestNotice() {
+  if (!isGuest) return false;
+  const el = document.getElementById('guest-notice');
+  if (!el) return false;
+  try { if (sessionStorage.getItem(GUEST_NOTICE_DISMISSED_KEY) === '1') return false; } catch (e) {}
+  el.classList.add('show');
+  return true;
+}
+function dismissGuestNotice() {
+  document.getElementById('guest-notice')?.classList.remove('show');
+  try { sessionStorage.setItem(GUEST_NOTICE_DISMISSED_KEY, '1'); } catch (e) {}
+}
+function goToGuestLogin() {
+  // 게스트로 들어온 보드 주소(?room=...)를 그대로 새로 열면 로그인 창이 먼저 뜨고,
+  // Google로 로그인하면 그 보드를 이어서 연다(게스트로 체험 → 로그인해서 계속 쓰기).
+  location.href = location.pathname + location.search;
+}
+document.getElementById('guest-notice-close')?.addEventListener('click', dismissGuestNotice);
+document.getElementById('guest-notice-login')?.addEventListener('click', goToGuestLogin);
+
 function startSessionWatch() {
   if (!myEmail || isGuest) return;
   const check = () => {
@@ -5673,7 +5723,7 @@ function getGoogleUser() {
     modal.style.display = 'flex';
     document.getElementById('google-btn').addEventListener('click', () => startGoogleLogin(resolve));
     document.getElementById('guest-btn').addEventListener('click', () => {
-      const warned = confirm(tr('게스트 보드는 24시간 동안 임시 저장됩니다. 계속하시겠습니까?', 'Guest boards are temporarily saved for 24 hours. Continue?', 'ゲストボードは24時間一時保存されます。続けますか?'));
+      const warned = confirm(tr('게스트는 맛보기 체험용이에요. 보드를 계속 저장해 쓰려면 무료 로그인해 주세요. 게스트로 체험해 볼까요?', 'Guest mode is a quick preview. Sign in for free to keep saving your boards. Try it as a guest?', 'ゲストはお試し体験用です。ボードを保存して使い続けるには、無料でログインしてください。ゲストとして試しますか?'));
       if (!warned) return;
       isGuest = true;
       modal.style.display = 'none';
@@ -6072,6 +6122,9 @@ async function main() {
       }, { passive: true });
     }
   }
+
+  // 게스트 보드 입장 직후 한 줄 안내 — 로그인 사용자에게는 showGuestNotice가 isGuest를 확인해 띄우지 않는다
+  showGuestNotice();
 
   setTimeout(() => document.getElementById('hint').classList.add('hidden'), 4500);
   window.addEventListener('resize', resize);

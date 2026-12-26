@@ -236,16 +236,16 @@ test('app.html loads guest-board.js and routes guest input through it, not the t
     '게스트가 입력한 이름은 표시 이름으로만 쓰여야 한다');
 });
 
-// 게스트 입장 확인 문구가 실제 동작과 맞는지 — 게스트 보드는 마지막 편집 24시간 후 자동
-// 삭제되므로(api/action.js GUEST_ROOM_TTL_SECONDS) "저장되지 않는다"가 아니라 "24시간 임시 저장"이다.
-test('the guest entry confirm says the board is kept for 24 hours, in all three languages', () => {
+// 게스트 입장 확인 문구는 "맛보기 체험용 + 계속 저장하려면 무료 로그인" 흐름으로 안내한다.
+// (2026-12-24 PR #39의 "24시간 임시 저장" 문구를 이 흐름에 맞게 바꿨다.)
+test('the guest entry confirm frames guest mode as a preview and points to free sign-in, in all three languages', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
 
-  assert.ok(html.includes('게스트 보드는 24시간 동안 임시 저장됩니다. 계속하시겠습니까?'),
+  assert.ok(html.includes('게스트는 맛보기 체험용이에요. 보드를 계속 저장해 쓰려면 무료 로그인해 주세요. 게스트로 체험해 볼까요?'),
     '한국어 확인 문구');
-  assert.ok(html.includes('Guest boards are temporarily saved for 24 hours. Continue?'),
+  assert.ok(html.includes('Guest mode is a quick preview. Sign in for free to keep saving your boards. Try it as a guest?'),
     '영어 확인 문구');
-  assert.ok(html.includes('ゲストボードは24時間一時保存されます。続けますか?'),
+  assert.ok(html.includes('ゲストはお試し体験用です。ボードを保存して使い続けるには、無料でログインしてください。ゲストとして試しますか?'),
     '일본어 확인 문구');
   assert.ok(!html.includes('작업한 내용이 저장되지 않습니다'),
     '실제 동작과 다른 "저장되지 않습니다" 문구가 남아 있으면 안 된다');
@@ -253,4 +253,91 @@ test('the guest entry confirm says the board is kept for 24 hours, in all three 
     '영어 "not saved" 문구가 남아 있으면 안 된다');
   assert.ok(!html.includes('作業した内容は保存されません'),
     '일본어 "保存されません" 문구가 남아 있으면 안 된다');
+});
+
+// 게스트 보드 입장 직후 보이는 한 줄 안내 — 문구(한·영·일), 닫기, 무료 로그인 이동, 그리고
+// 로그인 사용자에게는 절대 뜨지 않는지 app.html의 실제 함수를 꺼내 확인한다.
+function extractGuestNoticeScript() {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+  const start = html.indexOf('const GUEST_NOTICE_DISMISSED_KEY');
+  const endMarker = "document.getElementById('guest-notice-login')?.addEventListener('click', goToGuestLogin);";
+  const end = html.indexOf(endMarker, start);
+  assert.ok(start !== -1 && end > start, 'app.html에서 게스트 맛보기 안내 스크립트를 찾지 못했다');
+  return html.slice(start, end + endMarker.length);
+}
+
+function loadGuestNotice({ isGuest, dismissed = false, search = '?room=g123abc' }) {
+  const makeEl = () => {
+    const classes = new Set();
+    const handlers = {};
+    return {
+      classList: {
+        add: c => classes.add(c),
+        remove: c => classes.delete(c),
+        contains: c => classes.has(c),
+      },
+      handlers,
+      addEventListener(type, fn) { handlers[type] = fn; },
+    };
+  };
+  const els = { 'guest-notice': makeEl(), 'guest-notice-close': makeEl(), 'guest-notice-login': makeEl() };
+  const session = new Map();
+  if (dismissed) session.set('fa_guest_notice_dismissed', '1');
+  const location = { pathname: '/app.html', search, href: '/app.html' + search };
+  const context = {
+    isGuest,
+    sessionStorage: {
+      getItem: k => (session.has(k) ? session.get(k) : null),
+      setItem: (k, v) => session.set(k, String(v)),
+    },
+    document: { getElementById: id => els[id] || null },
+    location,
+  };
+  vm.runInNewContext(extractGuestNoticeScript(), context);
+  return { context, els, session, location };
+}
+
+test('the guest notice is shown only to guests, can be closed, and links to free sign-in', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
+
+  // 문구와 버튼이 한·영·일 모두 있다
+  for (const s of [
+    '게스트는 맛보기 체험용이에요. 보드를 계속 저장해 쓰려면 무료 로그인해 주세요.',
+    'Guest mode is a quick preview. Sign in for free to keep saving your boards.',
+    'ゲストはお試し体験用です。ボードを保存して使い続けるには、無料でログインしてください。',
+  ]) assert.ok(html.includes(s), `게스트 안내 문구가 없음: ${s}`);
+  assert.ok(html.includes('id="guest-notice-login"'), '무료 로그인 버튼');
+  assert.ok(html.includes('id="guest-notice-close"'), '닫기 버튼');
+  assert.ok(html.includes('showGuestNotice();'), '게스트 보드 입장 후 안내를 띄우는 호출');
+
+  // 기본은 숨김(CSS)이라 로그인 사용자에게는 보이지 않는다
+  const cssStart = html.indexOf('#guest-notice {');
+  assert.ok(cssStart !== -1, '#guest-notice 스타일');
+  const cssBlock = html.slice(cssStart, html.indexOf('}', cssStart));
+  assert.ok(/display:\s*none/.test(cssBlock), '게스트 안내는 기본이 숨김이어야 한다');
+
+  // 게스트: 보인다
+  const guest = loadGuestNotice({ isGuest: true });
+  assert.equal(guest.context.showGuestNotice(), true);
+  assert.ok(guest.els['guest-notice'].classList.contains('show'));
+
+  // 닫기: 숨기고 이 탭에서는 다시 띄우지 않는다
+  guest.els['guest-notice-close'].handlers.click();
+  assert.ok(!guest.els['guest-notice'].classList.contains('show'), '닫으면 사라져야 한다');
+  assert.equal(guest.session.get('fa_guest_notice_dismissed'), '1');
+  assert.equal(guest.context.showGuestNotice(), false, '닫은 뒤에는 다시 뜨지 않는다');
+
+  // 무료 로그인 버튼: 지금 보던 보드 주소(?room=...)를 그대로 다시 열어 로그인 창을 띄운다
+  guest.els['guest-notice-login'].handlers.click();
+  assert.equal(guest.location.href, '/app.html?room=g123abc');
+
+  // 로그인 사용자: isGuest가 거짓이면 showGuestNotice가 아무리 불려도 뜨지 않는다
+  const signedIn = loadGuestNotice({ isGuest: false });
+  assert.equal(signedIn.context.showGuestNotice(), false);
+  assert.ok(!signedIn.els['guest-notice'].classList.contains('show'), '로그인 사용자에게는 게스트 안내가 뜨면 안 된다');
+
+  // 게스트라도 이미 닫은 탭이면 다시 뜨지 않는다
+  const dismissed = loadGuestNotice({ isGuest: true, dismissed: true });
+  assert.equal(dismissed.context.showGuestNotice(), false);
+  assert.ok(!dismissed.els['guest-notice'].classList.contains('show'));
 });
