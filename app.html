@@ -1160,6 +1160,7 @@ let spaceHeld = false;
 //   { type:'delete', kind:'note'|'image'|'shape'|'stroke', data }  지운 항목(전체 정보)
 //   { type:'imageEdit', imageId, prevSrc, prevBgRemoved }          배경 제거·AI 변환
 //   { type:'batch', entries:[...] }                여러 개를 한 번에 지운 경우(한 번에 복원)
+//   { type:'add', kind:'note', id }                내가 추가한 포스트잇(되돌리면 삭제)
 const UNDO_LIMIT = 100;
 // 되돌리기 항목 중 일부는 이미지 원본 data URL을 통째로 들고 있다(배경 제거·AI 편집 전의
 // prevSrc, 삭제한 이미지의 src). 한 장에 최대 1.9MB인데, 예전의 한 칸짜리 기록이 100칸
@@ -1580,6 +1581,22 @@ function applyUndo(e) {
     applyImageSrcUpdate(img, e.prevSrc, { bgRemoved: !!e.prevBgRemoved });
     return true;
   }
+  if (e.type === 'add' && e.kind === 'note') {
+    const i = notes.findIndex(n => n.id === e.id);
+    if (i === -1) return false;
+    const note = notes[i];
+    if (focusedNote === note) { focusedNote = null; updateNoteFontToolbarVisibility(); }
+    if (document.activeElement?.classList?.contains('note-text') && note.el?.contains(document.activeElement)) document.activeElement.blur();
+    clearTimeout(pendingNoteText.get(e.id));
+    pendingNoteText.delete(e.id);
+    dropFromSelection(e.id);
+    unbindArrowsForNote(e.id);
+    note.connEl?.remove();
+    note.el?.remove();
+    notes.splice(i, 1);
+    sendAction({ type:'note_delete', noteId:e.id });
+    return true;
+  }
   if (e.type === 'delete') {
     const d = { ...e.data };
     if (e.kind === 'note') {
@@ -1622,8 +1639,10 @@ function undo() {
 function addNote(wx, wy) {
   const note = { id:genId(), x:wx, y:wy, w:NOTE_W, h:NOTE_H, color:stickyColor, text:'' };
   notes.push(note);
+  pushUndo({ type:'add', kind:'note', id: note.id });
   buildNoteEl(note, true);
   sendAction({ type:'note_add', note });
+  if (activeTool === 'sticky') setTool('select');
 }
 
 function buildNoteEl(note, autoFocus=false) {
@@ -4456,6 +4475,7 @@ function startCanvasPan(clientX, clientY) {
 
 canvas.addEventListener('mousedown', e => {
   e.preventDefault();
+  if (document.activeElement?.classList?.contains('note-text')) document.activeElement.blur();
   if (spaceHeld) { startCanvasPan(e.clientX, e.clientY); return; }
   if (activeTool==='select') {
     // 이미 선택된 획 위를 클릭하면 (note/image/shape처럼) 선택 해제 대신 바로 이동 시작
@@ -4544,6 +4564,7 @@ function startCanvasPanTouch(clientX, clientY) {
 let touchSelDrag = null;
 canvas.addEventListener('touchstart', e => {
   e.preventDefault();
+  if (document.activeElement?.classList?.contains('note-text')) document.activeElement.blur();
   if (e.touches.length===1) {
     const t=e.touches[0];
     if (activeTool==='hand') { startCanvasPanTouch(t.clientX, t.clientY); }
