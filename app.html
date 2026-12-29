@@ -152,11 +152,17 @@
     margin-left:4px; flex-shrink:0; }
   .share-btn:hover { background:var(--paper2); }
 
-  .lang-toggle { font-size:12px; font-weight:500; font-family:var(--font-body);
-    color:var(--ink2); background:var(--paper); border:.5px solid rgba(14,14,13,.12);
-    border-radius:100px; padding:6px 12px; cursor:pointer; transition:background .15s;
+  /* 언어 선택 — KO | EN | JP 세 버튼을 한 번에 보여 주고, 지금 고른 언어를 강조한다.
+     예전 "다음 언어 하나만 보이는" 순환 버튼은 영어 화면에서 JP만 보여 한국어가 없는 줄 알기 쉬웠다. */
+  .lang-switch { display:inline-flex; align-items:center; gap:1px; background:var(--paper);
+    border:.5px solid rgba(14,14,13,.12); border-radius:100px; padding:2px;
     margin-left:4px; flex-shrink:0; }
-  .lang-toggle:hover { background:var(--paper2); }
+  .lang-btn { font-size:11px; font-weight:500; font-family:var(--font-body); line-height:1.3;
+    color:var(--ink3); background:transparent; border:none; border-radius:100px;
+    padding:4px 7px; cursor:pointer; transition:background .15s, color .15s; }
+  .lang-btn:not(.active):hover { background:var(--paper2); color:var(--ink); }
+  .lang-btn.active { background:var(--ink); color:var(--white); cursor:default; }
+  .lang-btn:focus-visible { outline:2px solid var(--ink); outline-offset:1px; }
 
   .user-count { font-size:12px; color:var(--ink3); display:flex; align-items:center;
     gap:5px; padding:0 4px; flex-shrink:0; }
@@ -633,6 +639,7 @@
     }
     .topbar::-webkit-scrollbar { display:none; }
     .topbar-logo { display:none; } /* 모바일에서 로고 숨김 (공간 절약) */
+    .lang-btn { padding: 3px 6px; font-size: 10px; } /* 좁은 폭에서도 3버튼이 한 화면에 들어오게 */
 
     /* 사이드바: 툴바 아래, safe-area 적용, 최대 높이 제한 */
     #sidebar {
@@ -807,7 +814,11 @@
 
   <div class="divider" style="margin-left:6px;"></div>
   <button class="share-btn" id="btn-share" data-i18n-en="🔗 Share" data-i18n-ja="🔗 共有" data-i18n-ko="🔗 공유">🔗 공유</button>
-  <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+  <div class="lang-switch" id="lang-switch" role="group" aria-label="언어" data-i18n-ko-aria-label="언어" data-i18n-en-aria-label="Language" data-i18n-ja-aria-label="言語">
+    <button class="lang-btn" type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="false" title="한국어로 보기" data-i18n-ko-title="한국어로 보기" data-i18n-en-title="View in Korean" data-i18n-ja-title="韓国語で表示">KO</button>
+    <button class="lang-btn" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false" title="영어로 보기" data-i18n-ko-title="영어로 보기" data-i18n-en-title="View in English" data-i18n-ja-title="英語で表示">EN</button>
+    <button class="lang-btn" type="button" data-lang="ja" lang="ja" aria-label="日本語" aria-pressed="false" title="일본어로 보기" data-i18n-ko-title="일본어로 보기" data-i18n-en-title="View in Japanese" data-i18n-ja-title="日本語で表示">JP</button>
+  </div>
   <div id="avatar-stack"></div>
   <button class="share-btn" id="btn-spotlight" type="button" style="display:none"
     title="나를 따라오게 — 참가자 모두가 내 화면을 봐요" data-i18n-ko-title="나를 따라오게 — 참가자 모두가 내 화면을 봐요"
@@ -1044,11 +1055,10 @@ async function hfPost(path, body) {
 // ═══════════════════════════════════════════════════════════════
 //  LANGUAGE (EN/KO)
 // ═══════════════════════════════════════════════════════════════
-// 한국어 → 영어 → 일본어 순으로 돌아가며, 버튼에는 "다음에 바뀔 언어"를 표시한다.
+// KO | EN | JP 세 버튼을 나란히 보여 주고, 누른 언어로 바로 바꾼다.
 // 랜딩 페이지(index.html)와 같은 규칙·같은 localStorage 키를 써서, 거기서 고른 언어가
 // 앱에 들어와도 그대로 이어진다.
 const LANGS = ['ko', 'en', 'ja'];
-const LANG_LABEL = { ko: 'KO', en: 'EN', ja: 'JP' };
 
 // data-i18n-ko / -en / -ja 를 dataset 키로 바꿔 읽는다. 해당 언어 값이 없으면
 // 영어 → 한국어 순으로 내려가서, 번역이 빠져도 빈칸이 되지 않게 한다.
@@ -1073,9 +1083,16 @@ function applyLang(lang) {
     const val = pickI18n(el, lang, 'Placeholder');
     if (val != null) el.placeholder = val;
   });
+  document.querySelectorAll('[data-i18n-en-aria-label]').forEach(el => {
+    const val = pickI18n(el, lang, 'AriaLabel');
+    if (val != null) el.setAttribute('aria-label', val);
+  });
   document.documentElement.lang = lang;
-  const toggle = document.getElementById('lang-toggle');
-  if (toggle) toggle.textContent = LANG_LABEL[LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]];
+  document.querySelectorAll('#lang-switch .lang-btn').forEach(btn => {
+    const on = btn.dataset.lang === lang;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   try { store.setItem('fa_lang', lang); } catch (e) {}
   window._faLang = lang;
   renderCalendar?.();        // 요일·월 표기가 언어를 따라가도록 다시 그린다
@@ -1102,8 +1119,9 @@ function firstLang() {
 window._faLang = firstLang();
 document.addEventListener('DOMContentLoaded', () => {
   applyLang(window._faLang);
-  document.getElementById('lang-toggle')?.addEventListener('click', () => {
-    applyLang(LANGS[(LANGS.indexOf(window._faLang) + 1) % LANGS.length]);
+  document.getElementById('lang-switch')?.addEventListener('click', e => {
+    const btn = e.target.closest('.lang-btn');
+    if (btn && LANGS.includes(btn.dataset.lang)) applyLang(btn.dataset.lang);
   });
 });
 
