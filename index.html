@@ -181,19 +181,36 @@
   .btn-ghost:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
   .btn-ghost:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
 
-  .lang-toggle {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink);
+  /* 언어 선택 — KO | EN | JP 세 버튼을 한 번에 보여 주고, 지금 고른 언어를 강조한다.
+     예전 "다음 언어 하나만 보이는" 순환 버튼은 영어 화면에서 JP만 보여 한국어가 없는 줄 알기 쉬웠다. */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
     background: var(--white);
     border: var(--line);
     border-radius: 100px;
-    padding: 6px 13px;
-    cursor: pointer;
+    padding: 2px;
+    box-shadow: 3px 3px 0 var(--ink);
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    font-size: 12px;
+    font-weight: 500;
     font-family: inherit;
+    line-height: 1.4;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-radius: 100px;
+    padding: 4px 10px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
     transition: background 0.15s, color 0.15s;
   }
-  .lang-toggle:hover { background: var(--ink); color: var(--white); }
+  .lang-btn:not(.active):hover { background: var(--paper2); }
+  .lang-btn.active { background: var(--ink); color: var(--white); cursor: default; }
+  .lang-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
   .btn-primary {
     font-size: 14px;
@@ -558,6 +575,10 @@
     header { padding: 0 20px; }
     section { padding: 72px 20px; }
     .hero { padding: 100px 20px 60px; }
+    /* 헤더 한 줄(로고 + 언어 3버튼 + 로그인)이 390px 폭에서도 넘치지 않게 */
+    .header-cta { gap: 7px; }
+    .lang-btn { padding: 4px 7px; font-size: 11px; }
+    .btn-ghost { padding: 8px 13px; }
   }
 
   .card {
@@ -978,7 +999,11 @@
   </nav>
 
   <div class="header-cta">
-    <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    <div class="lang-switch" id="lang-switch" role="group" aria-label="언어" data-i18n-ko-aria-label="언어" data-i18n-en-aria-label="Language" data-i18n-ja-aria-label="言語">
+      <button class="lang-btn" type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="false" title="한국어로 보기" data-i18n-ko-title="한국어로 보기" data-i18n-en-title="View in Korean" data-i18n-ja-title="韓国語で表示">KO</button>
+      <button class="lang-btn" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false" title="영어로 보기" data-i18n-ko-title="영어로 보기" data-i18n-en-title="View in English" data-i18n-ja-title="英語で表示">EN</button>
+      <button class="lang-btn" type="button" data-lang="ja" lang="ja" aria-label="日本語" aria-pressed="false" title="일본어로 보기" data-i18n-ko-title="일본어로 보기" data-i18n-en-title="View in Japanese" data-i18n-ja-title="日本語で表示">JP</button>
+    </div>
     <button class="btn-ghost" data-i18n-en="Log in" data-i18n-ja="ログイン" data-i18n-ko="로그인">로그인</button>
   </div>
 </header>
@@ -1432,10 +1457,9 @@ document.querySelector('.btn-ghost').addEventListener('click', () => {
 
 <script>
 (function () {
-  // 한국어 → 영어 → 일본어 순으로 돌아가며, 버튼에는 "다음에 바뀔 언어"를 표시한다.
-  // (버튼이 EN이면 누를 때 영어로 바뀐다 — 2개 언어였을 때와 같은 규칙)
+  // KO | EN | JP 세 버튼을 나란히 보여 주고, 누른 언어로 바로 바꾼다.
+  // 지금 고른 언어는 버튼 강조 + aria-pressed로 알려 준다.
   const LANGS = ['ko', 'en', 'ja'];
-  const LABEL = { ko: 'KO', en: 'EN', ja: 'JP' };
 
   // data-i18n-ko / -en / -ja 를 dataset 키(i18nKo / i18nEn / i18nJa)로 바꾼다
   function pick(el, lang, suffix) {
@@ -1467,8 +1491,11 @@ document.querySelector('.btn-ghost').addEventListener('click', () => {
       if (val != null) el.title = val;
     });
     document.documentElement.lang = lang;
-    const toggle = document.getElementById('lang-toggle');
-    if (toggle) toggle.textContent = LABEL[LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]];
+    document.querySelectorAll('#lang-switch .lang-btn').forEach(btn => {
+      const on = btn.dataset.lang === lang;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     try { localStorage.setItem('fa_lang', lang); } catch (e) {}
     window._faLang = lang;
   }
@@ -1489,8 +1516,9 @@ document.querySelector('.btn-ghost').addEventListener('click', () => {
   }
   applyLang(firstLang());
 
-  document.getElementById('lang-toggle')?.addEventListener('click', () => {
-    applyLang(LANGS[(LANGS.indexOf(window._faLang) + 1) % LANGS.length]);
+  document.getElementById('lang-switch')?.addEventListener('click', e => {
+    const btn = e.target.closest('.lang-btn');
+    if (btn && LANGS.includes(btn.dataset.lang)) applyLang(btn.dataset.lang);
   });
 })();
 </script>
