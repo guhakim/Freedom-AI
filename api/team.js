@@ -1,6 +1,6 @@
 'use strict';
 const crypto = require('crypto');
-const { isValidRoomId, verifyEmail, MAX_ROOMID, acquireRoomLock, releaseRoomLock } = require('../lib/auth');
+const { isValidRoomId, verifyEmail, acquireRoomLock, releaseRoomLock } = require('../lib/auth');
 
 async function getKv() {
   if (!process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) return null;
@@ -8,7 +8,6 @@ async function getKv() {
 }
 
 const INVITE_TTL = 7 * 24 * 3600; // 초대 링크 유효기간: 7일
-// 방 이름 한도는 lib/auth.js의 MAX_ROOMID와 같아야 한다
 
 const verifyOwner = verifyEmail;
 
@@ -72,7 +71,7 @@ async function handle(req, res, kv) {
 
     // 방을 비공개로 전환(최초 1회) + 초대 링크 발급. 이미 비공개인 방이면 기존 멤버만 초대 링크를 새로 만들 수 있음
     if (action === 'invite') {
-      if (!isValidRoomId(roomId) || roomId.length > MAX_ROOMID) return res.status(400).json({ error: 'roomId required' });
+      if (!isValidRoomId(roomId)) return res.status(400).json({ error: 'roomId required' });
       if (!email || !(await verifyOwner(req, email))) return res.status(401).json({ error: 'unauthorized' });
 
       const key = `fa:room:${roomId}:members`;

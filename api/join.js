@@ -1,5 +1,6 @@
 'use strict';
 const { isValidRoomId, checkAccess } = require('../lib/auth');
+const { publicRoomState } = require('../lib/room-view');
 
 const COLORS = ['#8b5cf6','#0ea5e9','#ef4444','#22c55e','#f59e0b','#ec4899','#06b6d4','#f97316'];
 let colorCounter = 0;
@@ -26,7 +27,7 @@ module.exports = async (req, res) => {
     ? clientId
     : Math.random().toString(36).slice(2, 10);
   let color = COLORS[colorCounter++ % 8];
-  let state = { strokes: [], notes: [], images: [], shapes: [], todos: {} };
+  let state = publicRoomState(null);
 
   const kv = await getKv();
   if (!(await checkAccess(kv, req, roomId, email))) return res.status(403).json({ error: 'access_denied' });
@@ -35,12 +36,7 @@ module.exports = async (req, res) => {
     // 접속자 색 번호는 못 받아도 로컬 카운터로 대체되는 장식이라 실패를 삼켜도 된다.
     try { color = COLORS[Number(await kv.incr('fa:colorIdx')) % 8]; } catch { /* 로컬 카운터 유지 */ }
     try {
-      const stored = await kv.get(`fa:room:${roomId}`);
-      if (stored) state = { ...stored };
-      // todos 기능 이전에 만들어진 방은 저장된 state에 todos 키가 없을 수 있다.
-      if (!state.todos) state.todos = {};
-      delete state.createdBy; // 만든 사람 이메일은 노출하지 않는다
-      delete state.contributors; // 함께 쓴 사람들의 이메일도 마찬가지
+      state = publicRoomState(await kv.get(`fa:room:${roomId}`));
     } catch (e) {
       // 예전엔 이 실패를 "KV 미설정"과 같이 묶어 삼키고 빈 state를 200으로 돌려줬다. 그러면
       // 처음 들어오는 협업자는 오류 한 줄 없이 백지 캔버스를 받아 그게 방의 전부라고 믿게 된다
