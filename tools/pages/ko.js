@@ -73,7 +73,7 @@ const pages = [
 
 <h2 id="image">7. 이미지 넣기와 AI 배경 제거</h2>
 <p>참고 이미지 파일을 브라우저 창으로 끌어다 놓으면 캔버스에 들어갑니다. 무드보드나 레퍼런스 정리에 좋습니다.</p>
-<p>캔버스 위의 이미지를 <strong>길게 누르면</strong> AI가 배경을 지워 줍니다. 인물 사진뿐 아니라 로고나 글자 이미지도 인식합니다. 처리하는 동안 이미지는 배경 제거 서버로 전송되며, 처리가 끝나면 결과만 캔버스에 돌아옵니다.</p>
+<p>캔버스 위의 이미지를 <strong>길게 누르면</strong> AI가 배경을 지워 줍니다. 인물 사진뿐 아니라 로고나 글자 이미지도 인식합니다. 처리는 사용 중인 브라우저 안에서 이루어져 이미지가 배경 제거 서버로 전송되지 않습니다. 처음 한 번은 AI 파일을 내려받느라 조금 더 걸립니다.</p>
 <div class="tip"><p><strong>팁</strong> — 피사체와 배경의 색이 뚜렷이 다를수록 결과가 깔끔합니다. 흐릿한 사진은 경계가 거칠게 잘릴 수 있습니다.</p></div>
 
 <h2 id="export">8. 저장과 내보내기</h2>
@@ -111,7 +111,7 @@ const pages = [
 <h2>저장과 데이터</h2>
 <details><summary>작업 내용은 어디에 저장되나요?</summary><p>로그인한 사용자의 보드는 서버에 자동으로 저장되어 다른 기기에서도 열 수 있습니다. 자세한 처리 방식은 <a href="privacy.html">개인정보처리방침</a>에 적어 두었습니다.</p></details>
 <details><summary>보드를 파일로 받을 수 있나요?</summary><p>도구 모음의 “이미지로 저장(PNG)”으로 현재 보드를 그림 파일로 받을 수 있습니다.</p></details>
-<details><summary>AI 배경 제거에 올린 이미지는 어떻게 되나요?</summary><p>배경을 지우는 동안에만 처리 서버로 전송되고, 결과 이미지가 캔버스로 돌아옵니다. 원본을 AI 학습에 쓰지 않습니다.</p></details>
+<details><summary>AI 배경 제거에 올린 이미지는 어떻게 되나요?</summary><p>배경 제거는 사용 중인 브라우저 안에서 처리되어, 그 과정에서 이미지를 외부 AI 서버로 보내지 않습니다. 원본을 AI 학습에 쓰지 않습니다.</p></details>
 
 <h2>문제 해결</h2>
 <details><summary>팀원의 커서가 보이지 않아요.</summary><p>회사·학교 방화벽이 실시간 연결(WebSocket)을 막는 경우가 있습니다. 다른 네트워크나 휴대폰 핫스팟으로 시도해 보세요.</p></details>
@@ -152,7 +152,8 @@ const pages = [
   <li><strong>Vercel</strong> — 웹사이트 호스팅과 데이터 저장</li>
   <li><strong>Pusher</strong> — 팀원 간 실시간 동기화</li>
   <li><strong>Google</strong> — 계정 로그인(Google Identity Services)</li>
-  <li><strong>Render</strong> — AI 배경 제거 처리(이미지는 처리 중에만 전송되며 별도로 보관하지 않습니다)</li>
+  <li><strong>Render·Cloudflare</strong> — AI 이미지 변환 처리(변환을 실행한 이미지와 입력한 문구만 전송되며, 서비스는 이를 별도로 보관하지 않습니다)</li>
+  <li><strong>jsDelivr·Hugging Face</strong> — AI 배경 제거에 필요한 프로그램과 모델 파일 내려받기(배경 제거는 브라우저 안에서 처리되며 이미지는 전송되지 않습니다)</li>
 </ul>
 
 <h2>4. 광고와 쿠키</h2>

@@ -1,7 +1,5 @@
 'use strict';
-const { isValidRoomId, verifyEmail, getMembers, acquireRoomLock, releaseRoomLock, MAX_ROOMID } = require('../lib/auth');
-
-// 방 이름 한도는 lib/auth.js의 MAX_ROOMID와 같아야 한다
+const { isValidRoomId, verifyEmail, getMembers, acquireRoomLock, releaseRoomLock } = require('../lib/auth');
 
 async function getKv() {
   if (!process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) return null;
@@ -26,7 +24,7 @@ module.exports = async (req, res) => {
 
   const { oldRoomId, newRoomId, email } = req.body || {};
   if (!isValidRoomId(oldRoomId)) return res.status(400).json({ error: 'oldRoomId required' });
-  if (!isValidRoomId(newRoomId) || !newRoomId.trim() || newRoomId.length > MAX_ROOMID) {
+  if (!isValidRoomId(newRoomId) || !newRoomId.trim()) {
     return res.status(400).json({ error: 'invalid_newRoomId' });
   }
   if (oldRoomId === newRoomId) return res.json({ ok: true });

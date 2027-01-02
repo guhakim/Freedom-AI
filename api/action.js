@@ -49,6 +49,10 @@ const MIN_IMG_W = 20, MAX_IMG_W = 3_000;
 const MIN_IMG_H = 20, MAX_IMG_H = 3_000;
 const MAX_IMG_SRC  = 2_000_000;
 const VALID_IMG_SRC = /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/]+=*$/;
+// 방 상태는 이미지까지 통째로 KV 값 하나에 저장하는데, 저장소(Upstash)가 받는 요청은 10MB가
+// 한도다. 넘으면 이미지뿐 아니라 그 방의 모든 저장이 500으로 실패하므로, 그 전에 이미지 추가를
+// 거절하고 이유를 알린다 (나머지는 획·노트 몫으로 남겨 둔다).
+const MAX_ROOM_IMG_CHARS = 8_000_000;
 const MAX_SHAPES   = 300;
 const MIN_SHAPE_W = 20, MAX_SHAPE_W = 3_000;
 const MIN_SHAPE_H = 20, MAX_SHAPE_H = 3_000;
@@ -66,6 +70,11 @@ function normRot(r) {
   if (!isNum(r)) return 0;
   const v = Math.round((((r % 360) + 360) % 360) * 10) / 10;
   return v >= 360 ? 0 : v;
+}
+
+// exceptId를 뺀 나머지 이미지의 src 길이 합
+function imageCharsInRoom(state, exceptId) {
+  return state.images.reduce((n, i) => n + (i.id === exceptId ? 0 : (i.src?.length || 0)), 0);
 }
 
 // 화살표를 노트 가장자리에 연결(binding)할 때, 대상 노트 id/방향이 유효한 경우에만 통과시킨다.
@@ -399,6 +408,7 @@ module.exports = async (req, res) => {
       // 새로고침이나 room_resync 때 그 이미지만 흔적 없이 사라졌다. 거절 사유를 돌려준다.
       if (typeof image.src !== 'string' || image.src.length > MAX_IMG_SRC) { rejected = 'image_too_large'; break; }
       if (!VALID_IMG_SRC.test(image.src)) break;
+      if (imageCharsInRoom(state) + image.src.length > MAX_ROOM_IMG_CHARS) { rejected = 'image_storage_full'; break; }
       const img = {
         id:     image.id,
         src:    image.src,
@@ -477,6 +487,9 @@ module.exports = async (req, res) => {
       // 너무 크면 조용히 버리지 말고 알려준다 — 예전엔 성공으로 응답해서, 배경 제거한 결과가
       // 저장되지 않은 채 새로고침하면 원본으로 돌아왔다
       if (src.length > MAX_IMG_SRC) { rejected = 'image_too_large'; break; }
+      // 이미 한도를 넘긴 방이라도 더 작은 이미지로 바꾸는 것은 막지 않는다
+      if (src.length > (img.src?.length || 0)
+          && imageCharsInRoom(state, img.id) + src.length > MAX_ROOM_IMG_CHARS) { rejected = 'image_storage_full'; break; }
       img.src = src;
       // 배경 제거 결과인지 표시해둬야, 새로고침/재동기화 후에도 클라이언트가
       // 투명 배경 이미지의 사각형 그림자를 계속 숨길 수 있다.

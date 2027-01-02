@@ -73,7 +73,7 @@ const pages = [
 
 <h2 id="image">7. Adding images and AI background removal</h2>
 <p>Drag a reference image file onto the browser window to add it to the canvas — handy for mood boards and collecting references.</p>
-<p><strong>Press and hold</strong> an image on the canvas and AI removes its background. It recognizes not only portraits but also logos and text images. While it works, the image is sent to the background-removal server, and only the result comes back to the canvas.</p>
+<p><strong>Press and hold</strong> an image on the canvas and AI removes its background. It recognizes not only portraits but also logos and text images. It runs inside your browser, so the image is not sent to a background-removal server. The first time takes a little longer while the AI files download.</p>
 <div class="tip"><p><strong>Tip</strong> — The clearer the color difference between subject and background, the cleaner the result. Blurry photos may get rough edges.</p></div>
 
 <h2 id="export">8. Saving and exporting</h2>
@@ -111,7 +111,7 @@ const pages = [
 <h2>Saving and data</h2>
 <details><summary>Where is my work stored?</summary><p>Boards of signed-in users are saved to our servers automatically, so you can open them on other devices. Details are in our <a href="privacy.html">Privacy Policy</a>.</p></details>
 <details><summary>Can I download a board as a file?</summary><p>Use “Save as image (PNG)” in the toolbar to download the current board as a picture.</p></details>
-<details><summary>What happens to images I use with AI background removal?</summary><p>They are sent to the processing server only while the background is being removed, and the result comes back to your canvas. We do not use your originals to train AI.</p></details>
+<details><summary>What happens to images I use with AI background removal?</summary><p>Background removal runs inside your browser, so your images are not sent to an outside AI server for it. We do not use your originals to train AI.</p></details>
 
 <h2>Troubleshooting</h2>
 <details><summary>I can’t see my teammates’ cursors.</summary><p>Company or school firewalls sometimes block real-time connections (WebSocket). Try another network or a phone hotspot.</p></details>
@@ -152,7 +152,8 @@ const pages = [
   <li><strong>Vercel</strong> — website hosting and data storage</li>
   <li><strong>Pusher</strong> — real-time synchronization between teammates</li>
   <li><strong>Google</strong> — account sign-in (Google Identity Services)</li>
-  <li><strong>Render</strong> — AI background removal (images are sent only while being processed and are not stored)</li>
+  <li><strong>Render and Cloudflare</strong> — AI image transform (only the image you transform and the prompt you type are sent, and the Service does not store them separately)</li>
+  <li><strong>jsDelivr and Hugging Face</strong> — downloading the program and model files for AI background removal (it runs in your browser; images are not sent)</li>
 </ul>
 
 <h2>4. Advertising and cookies</h2>

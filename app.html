@@ -328,7 +328,9 @@
   #calendar-todo-input:focus { border-color:var(--ink); }
   /* 배경 제거는 모달 버튼이 아니라 이미지를 꾹 누르는 제스처로 트리거된다 (아래 .canvas-img.bg-processing).
      처리 중에만 점선 테두리로 "지금 잘라내는 중"임을 보여주고, 끝나면(클래스 제거) 사라진다. */
-  .canvas-img.bg-processing { opacity: .45; transition: opacity .15s;
+  .canvas-img.img-loading { background: rgba(14,14,13,.07); }
+.canvas-img.img-loading img { visibility: hidden; }
+.canvas-img.bg-processing { opacity: .45; transition: opacity .15s;
     outline: 3px dashed var(--ink); outline-offset: 6px; }
 
   /* ── SELECT TOOL ── */
@@ -1021,10 +1023,18 @@ function lsJSON(key, fallback) {
     return v;
   } catch { return fallback; }
 }
-// Vercel 대시보드(계정 잠김) 접근 없이 HF_TOKEN을 등록/교체할 수 있도록,
-// 배경제거·AI이미지변환 두 기능만 별도 서버(hf-server/, Render 배포)로 분리했다.
-// 배포 후 실제 주소로 아래 값을 바꿔야 한다.
+// AI 이미지 변환 전용 서버 (hf-server/, Render 배포). 배포 후 실제 주소로 아래 값을 바꿔야 한다.
+// 배경 제거는 서버 없이 브라우저에서 처리한다 (bg-worker.js).
 const HF_SERVER_BASE = 'https://freedom-ai-vxhn.onrender.com';
+
+// Render 무료 플랜은 15분쯤 쓰지 않으면 잠들고, 깨어나는 데 20초 넘게 걸린다. AI 변환 창을 여는
+// 순간 미리 깨워서, 프롬프트를 쓰는 동안 준비되게 한다 (AI 호출이 아니라 한도를 쓰지 않는다).
+let _aiServerWokenAt = 0;
+function wakeAiServer() {
+  if (Date.now() - _aiServerWokenAt < 10 * 60 * 1000) return;
+  _aiServerWokenAt = Date.now();
+  fetch(HF_SERVER_BASE + '/').catch(() => { _aiServerWokenAt = 0; });
+}
 
 // AI 서버(Render 무료 플랜) 호출. 잠들어 있다 깨어나는 동안엔 HTML 502/503 페이지가 오거나
 // 1분 가까이 응답이 없을 수 있다 — 예전엔 JSON 파싱 에러("Unexpected token '<'")가 그대로
@@ -2299,7 +2309,7 @@ function addImageToCanvas(src, natW, natH, screenX, screenY) {
     img.el?.remove();
   }, {
     // [한국어, 영어, 일본어] 순 — 아래 tr(msg[0], msg[1], msg[2])와 순서를 맞춘다
-    image_limit:      ['⚠️ 이 보드엔 이미지를 더 넣을 수 없어요 (최대 20장)', '⚠️ This board already has the maximum of 20 images', '⚠️ このボードにこれ以上画像を追加できません（最大20枚）'],
+    image_storage_full: ['⚠️ 이 보드의 이미지 저장 공간이 가득 찼어요. 안 쓰는 이미지를 지우거나 새 프로젝트에 넣어주세요', '⚠️ This board’s image storage is full. Delete unused images or use a new project.', '⚠️ このボードの画像保存容量がいっぱいです。不要な画像を削除するか、新しいプロジェクトをお使いください'],
     image_too_large:  ['⚠️ 이미지가 너무 커서 저장할 수 없어요', '⚠️ That image is too large to save', '⚠️ 画像が大きすぎて保存できません'],
   });
 }
@@ -2345,7 +2355,9 @@ function buildImageEl(img, appendMode = false) {
         <path d="M1 9L9 1M5 9L9 5M9 9V6" stroke="rgba(14,14,13,0.5)" stroke-width="1.4" stroke-linecap="round"/>
       </svg>
     </div>`;
-  el.querySelector('img').src = img.src;
+  // 큰 보드에서는 이미지 내용이 나중에 따로 온다 (loadOmittedImages)
+  if (img.src) el.querySelector('img').src = img.src;
+  else el.classList.add('img-loading');
   img.el = el;
   applyImageRotation(img);
   // 이미지는 기본적으로 노트보다 아래(DOM 맨 앞에 삽입)로 들어간다. 초기 로드시
@@ -2354,6 +2366,62 @@ function buildImageEl(img, appendMode = false) {
   if (appendMode) imagesLayer.appendChild(el);
   else imagesLayer.insertBefore(el, imagesLayer.firstChild);
   setupImageEvents(img);
+}
+
+// ── 나중에 받는 이미지 ──
+// 이미지가 많은 보드는 서버 응답 한도(4.5MB)를 넘어 열리지 않았다. 서버가 넘치는 이미지의 src를
+// 빼고(srcOmitted) 보내면, 자리부터 잡아 두고 한 장씩 받아 채운다.
+async function fetchRoomImage(rid, imageId) {
+  const res = await fetch(`/api/room?roomId=${encodeURIComponent(rid)}&email=${encodeURIComponent(myEmail)}&imageId=${encodeURIComponent(imageId)}`, {
+    headers: { 'Authorization': `Bearer ${store.getItem('fa_google_token') || ''}` },
+  });
+  return res.ok ? (await res.json()).image || null : null;
+}
+
+// 내용이 같은 이미지인지 확인하는 값. lib/room-view.js의 srcKeyOf()와 같아야 한다.
+function srcKeyOf(src) { return `${src.length}-${src.slice(-24)}`; }
+
+// srcOmitted로 온 이미지들을 받아 채운다 (동시에 3장, 실패하면 2번까지 다시).
+async function fillOmittedImages(rid, list, onLoaded) {
+  const queue = list.filter(i => !i.src).map(i => ({ id: i.id, tries: 0 }));
+  let failed = 0;
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    for (let job; (job = queue.shift());) {
+      const got = await fetchRoomImage(rid, job.id).catch(() => null);
+      if (got?.src) { onLoaded(got); continue; }
+      if (++job.tries > 2) { failed++; continue; }
+      await new Promise(r => setTimeout(r, 700 * job.tries));
+      queue.push(job);
+    }
+  }));
+  return failed;
+}
+
+let _omittedLoad = null;
+function loadOmittedImages() {
+  if (!images.some(i => !i.src)) return Promise.resolve();
+  _omittedLoad ??= fillOmittedImages(roomId, images, got => {
+    const local = images.find(i => i.id === got.id);
+    if (!local || local.src) return; // 받는 사이 지워졌거나 이미 채워졌다
+    local.src = got.src;
+    local.el.querySelector('img').src = got.src;
+    local.el.classList.remove('img-loading');
+  }).then(failed => {
+    _omittedLoad = null;
+    scheduleLocalSave();
+    // 지워진 이미지도 받기에 실패하므로, 화면에 아직 비어 있는 게 있을 때만 알린다
+    if (failed && images.some(i => !i.src)) {
+      showToast(tr('일부 이미지를 불러오지 못했어요. 새로고침해 주세요', 'Some images didn’t load. Please refresh.', '一部の画像を読み込めませんでした。再読み込みしてください'));
+    }
+  });
+  return _omittedLoad;
+}
+
+// 아직 내용이 안 온 이미지는 편집할 수 없다
+function imageNotReady(img) {
+  if (img.src) return false;
+  showToast(tr('이미지를 불러오는 중이에요. 잠시 후 다시 시도해주세요', 'This image is still loading. Please try again shortly.', '画像を読み込み中です。しばらくしてからもう一度お試しください'));
+  return true;
 }
 
 function applyImageRotation(img) {
@@ -2387,7 +2455,8 @@ document.addEventListener('touchstart', e => {
 
 function deleteImage(img) {
   if (focusedImage === img) setFocusedImage(null);
-  pushUndo({ type:'delete', kind:'image', data: { id:img.id, src:img.src, x:img.x, y:img.y, w:img.w, h:img.h,
+  // 내용을 아직 못 받은 이미지는 되살릴 수 없으므로 되돌리기에 남기지 않는다
+  if (img.src) pushUndo({ type:'delete', kind:'image', data: { id:img.id, src:img.src, x:img.x, y:img.y, w:img.w, h:img.h,
     z:img.z, rot:img.rot, bgRemoved:img.bgRemoved, groupId:img.groupId } });
   img.el.remove();
   images = images.filter(i => i.id !== img.id);
@@ -3074,6 +3143,8 @@ function startConnectorDrag(fromNote, fromSide, sx0, sy0, isTouch=false) {
 let _aiTargetImg = null;
 
 function openAiModal(img) {
+  if (imageNotReady(img)) return;
+  wakeAiServer();
   _aiTargetImg = img;
   document.getElementById('ai-prompt-input').value = '';
   syncAiChipState();
@@ -3213,13 +3284,15 @@ async function applyImageSrcUpdate(img, newSrc, extra = {}) {
   scheduleLocalSave();
   const res = await sendAction({ type: 'image_update', imageId: img.id, src: newSrc, ...extra });
   const data = res?.ok ? await res.clone().json().catch(() => null) : null;
-  if (data?.rejected === 'image_too_large') {
+  if (data?.rejected === 'image_too_large' || data?.rejected === 'image_storage_full') {
     // 저장되지 않은 결과를 화면에만 남겨두면 새로고침 때 원본으로 돌아가므로 지금 되돌린다
     img.src = prev.src; img.el.querySelector('img').src = prev.src;
     img.bgRemoved = prev.bgRemoved; img.el.classList.toggle('bg-removed', !!prev.bgRemoved);
     dropImageEditUndo(img.id);
     scheduleLocalSave();
-    showToast(tr('결과 이미지가 너무 커서 저장할 수 없습니다', 'The result image is too large to save', '結果画像が大きすぎて保存できません'));
+    showToast(data.rejected === 'image_storage_full'
+      ? tr('이 보드의 이미지 저장 공간이 가득 차서 저장할 수 없습니다', 'This board’s image storage is full, so the result can’t be saved', 'このボードの画像保存容量がいっぱいのため保存できません')
+      : tr('결과 이미지가 너무 커서 저장할 수 없습니다', 'The result image is too large to save', '結果画像が大きすぎて保存できません'));
   }
 }
 
@@ -3233,64 +3306,57 @@ function loadImageEl(src) {
   });
 }
 
-// 배경제거 모델이 (모델에 따라) 잘라낸 이미지를 바로 주기도 하고,
-// 흑백 마스크(밝을수록 피사체)만 주기도 한다 — 후자는 원본 이미지의 알파 채널에
-// 마스크 밝기를 그대로 입혀서 투명 배경 PNG로 직접 합성한다.
-// (점선 컷라인은 처리 중(.bg-processing)에만 CSS로 보여주고, 완성된 이미지
-//  자체에는 굽지 않는다 — 배경 제거가 끝나면 점선도 함께 사라져야 하기 때문)
-async function compositeImageWithMask(imageSrc, maskSrc) {
-  const [img, mask] = await Promise.all([loadImageEl(imageSrc), loadImageEl(maskSrc)]);
-  const w = img.naturalWidth, h = img.naturalHeight;
+// 배경 제거 AI를 브라우저 안에서 돌린다 (bg-worker.js) — 사진이 서버로 나가지 않는다.
+// 결과는 투명 배경 PNG(data URL)와, 남긴 면적의 비율(coverage 0~1)이다.
+const BG_TIMEOUT_MS = 4 * 60 * 1000; // 처음엔 모델을 내려받으므로 넉넉히 둔다
+let _bgWorker = null, _bgSeq = 0;
+const _bgJobs = new Map(); // id -> { resolve, reject, onStatus }
 
-  const canvas = document.createElement('canvas');
-  canvas.width = w; canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(img, 0, 0, w, h);
-  const imgData = ctx.getImageData(0, 0, w, h);
+function stopBgWorker(reason) {
+  _bgWorker?.terminate();
+  _bgWorker = null;
+  for (const job of _bgJobs.values()) job.reject(new Error(reason));
+  _bgJobs.clear();
+}
 
-  const maskCanvas = document.createElement('canvas');
-  maskCanvas.width = w; maskCanvas.height = h;
-  const mctx = maskCanvas.getContext('2d');
-  mctx.drawImage(mask, 0, 0, w, h); // 원본 크기에 맞춰 리사이즈
-  const maskData = mctx.getImageData(0, 0, w, h);
+function getBgWorker() {
+  if (_bgWorker) return _bgWorker;
+  _bgWorker = new Worker('bg-worker.js', { type: 'module' });
+  _bgWorker.onmessage = ({ data }) => {
+    const job = _bgJobs.get(data.id);
+    if (!job) return;
+    if (data.status) { job.onStatus(data.status); return; }
+    _bgJobs.delete(data.id);
+    if (data.ok) job.resolve(data); else job.reject(new Error(data.error));
+  };
+  _bgWorker.onerror = () => stopBgWorker('worker_failed');
+  return _bgWorker;
+}
 
-  for (let i = 0; i < imgData.data.length; i += 4) {
-    imgData.data[i + 3] = maskData.data[i]; // 마스크 R값을 그대로 알파로 사용
+async function removeBackgroundInBrowser(src, onStatus) {
+  // 휴대폰·데이터 절약 모드에서는 가벼운 모델(7MB)을 쓴다
+  const light = !!navigator.connection?.saveData
+    || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 820);
+  const id = ++_bgSeq;
+  let timer;
+  try {
+    const out = await new Promise((resolve, reject) => {
+      _bgJobs.set(id, { resolve, reject, onStatus });
+      timer = setTimeout(() => stopBgWorker('timeout'), BG_TIMEOUT_MS);
+      // data URL을 푸는 일도 워커가 한다 — 이 페이지의 CSP는 data: 주소를 fetch하지 못하게 막는다
+      getBgWorker().postMessage({ id, src, light });
+    });
+    const dataUrl = await new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = () => reject(fr.error);
+      fr.readAsDataURL(out.blob);
+    });
+    return { src: dataUrl, coverage: out.coverage };
+  } finally {
+    clearTimeout(timer);
+    _bgJobs.delete(id);
   }
-  ctx.putImageData(imgData, 0, 0);
-  return canvas.toDataURL('image/png');
-}
-
-// 인물 파싱 모델은 배경을 제외한 나머지를 부위별(얼굴/머리카락/옷 등)로 마스크를
-// 하나씩 따로 준다 — 'lighten'(픽셀별 최대값)으로 겹쳐 그리면 "배경이 아닌 모든 부위"
-// 하나의 마스크로 합쳐진다(이진 흑백 마스크라 OR 연산과 동일한 효과).
-async function combineMasks(maskSrcs) {
-  const masks = await Promise.all(maskSrcs.map(loadImageEl));
-  const w = masks[0].naturalWidth, h = masks[0].naturalHeight;
-  const canvas = document.createElement('canvas');
-  canvas.width = w; canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(masks[0], 0, 0, w, h);
-  ctx.globalCompositeOperation = 'lighten';
-  for (let i = 1; i < masks.length; i++) ctx.drawImage(masks[i], 0, 0, w, h);
-  return canvas.toDataURL('image/png');
-}
-
-// 마스크가 이미지 전체의 몇 %를 "피사체"로 봤는지 계산한다. 인물 파싱 모델을
-// 로고·텍스트 이미지에 썼을 때 결과가 믿을 만한지 가늠하는 용도 — 실제 인물
-// 사진이면 보통 20~90% 범위에 들어오고, 사람이 없으면 극단적으로 작거나
-// (거의 못 찾음) 극단적으로 크게(엉뚱하게 다 인식) 나오는 경향이 있다.
-async function maskCoverageRatio(maskSrc) {
-  const mask = await loadImageEl(maskSrc);
-  const w = mask.naturalWidth, h = mask.naturalHeight;
-  const canvas = document.createElement('canvas');
-  canvas.width = w; canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(mask, 0, 0, w, h);
-  const data = ctx.getImageData(0, 0, w, h).data;
-  let on = 0, total = 0;
-  for (let i = 0; i < data.length; i += 4) { total++; if (data[i] > 128) on++; }
-  return total ? on / total : 0;
 }
 
 // 배경이 어두운 계열인지 추정한다. 모서리 몇 점만 찍으면 "FONT"처럼 글씨가 가장자리
@@ -3307,7 +3373,7 @@ function isDarkBackground(d) {
   return dark > light;
 }
 
-// AI 인물 파싱이 못 쓰는 이미지(로고·타이포그래피 등)에 대한 대체 배경제거 —
+// AI가 피사체를 못 찾는 이미지(로고·타이포그래피 등)에 대한 대체 배경제거 —
 // 인물 여부와 무관하게 명도 기준으로 배경만 지운다. 배경이 밝은 색이면 밝은 픽셀을,
 // 배경이 어두운 색이면 어두운 픽셀을 지우도록 먼저 배경 밝기를 판별해서 방향을 정한다.
 // AI가 아닌 순수 명도 기준이라 사람이 없어도 항상 동작한다.
@@ -3344,8 +3410,8 @@ async function simpleLumaKeyCutout(imageSrc) {
 // 사진인지, 로고·타이포그래피 같은 그래픽인지 미리 대략 판별한다. 그래픽은 명도가
 // 거의 순검정 아니면 거의 순흰색으로 극단적으로 갈리는 픽셀 비율이 압도적으로
 // 높다 — 인물 사진은 배경이 흰색이어도 피부·머리카락·옷 주름 때문에 중간톤이
-// 충분히 섞여 있어 이 비율이 훨씬 낮다. 그래픽이면 인물 파싱 AI를 아예 호출하지
-// 않고(네트워크 왕복도 아끼고) 바로 명도 기준 컷아웃을 쓴다.
+// 충분히 섞여 있어 이 비율이 훨씬 낮다. 그래픽이면 AI를 아예 돌리지 않고
+// (모델을 받을 필요도 없이) 바로 명도 기준 컷아웃을 쓴다.
 async function isLikelyGraphicImage(imageSrc) {
   const img = await loadImageEl(imageSrc);
   const size = 80;
@@ -3366,6 +3432,7 @@ async function isLikelyGraphicImage(imageSrc) {
 // 이미지를 꾹 누르고 있으면(길게 누르기) 모달 없이 바로 배경을 제거한다 —
 // setupImageEvents()의 long-press 감지에서 호출된다.
 async function autoRemoveBackground(img) {
+  if (imageNotReady(img) || img.el.classList.contains('bg-processing')) return;
   img.el.classList.add('bg-processing');
   showToast(tr('이미지를 분석하는 중입니다...', 'Analyzing image...', '画像を解析中です...'), { icon: 'scan' });
   const prevSrc = img.src, prevBgRemoved = img.bgRemoved;
@@ -3379,55 +3446,31 @@ async function autoRemoveBackground(img) {
       return;
     }
 
-    const { res, data } = await hfPost('/remove-bg', { imageBase64: img.src });
-
-    if (!res.ok) {
-      if (data.error === 'no_subject_detected') {
-        // 인물이 없는 이미지(로고·타이포그래피 등) — 명도 기준 컷아웃으로 대체
-        const finalSrc = await simpleLumaKeyCutout(img.src);
-        applyImageSrcUpdate(img, finalSrc, { bgRemoved: true });
-        pushUndo({ type:'imageEdit', imageId: img.id, prevSrc, prevBgRemoved });
-        showToast(tr('✂️ 인물을 찾지 못해 단색 배경만 제거했습니다', '✂️ No person found — removed solid background instead', '✂️ 人物が見つからず、単色の背景のみ削除しました'));
-        return;
+    const result = await removeBackgroundInBrowser(img.src, status => {
+      if (status.stage === 'loading') {
+        showToast(tr(`배경 제거 AI를 준비하고 있어요 (처음 한 번만 약 ${status.sizeMB}MB)`, `Getting the background AI ready (about ${status.sizeMB}MB, first time only)`, `背景除去AIを準備しています（初回のみ約${status.sizeMB}MB）`), { icon: 'scan' });
+      } else if (status.slow) {
+        showToast(tr('이 기기에서는 20초쯤 걸릴 수 있어요', 'This may take about 20 seconds on this device', 'この端末では20秒ほどかかる場合があります'), { icon: 'scan' });
       }
-      showToast(data.error === 'model_loading'
-        ? (tr('🔄 모델 로딩 중입니다. 잠시 후 다시 시도해주세요', '🔄 Model is loading, please try again shortly', '🔄 モデルを読み込み中です。しばらくしてからもう一度お試しください'))
-        : (tr('❌ 배경 제거에 실패했습니다', '❌ Failed to remove background', '❌ 背景の削除に失敗しました')));
-      return;
-    }
+    });
+    // 처리하는 동안 이미지가 지워졌거나 다른 사람이 내용을 바꿨으면 결과를 버린다
+    if (!images.includes(img) || img.src !== prevSrc) return;
 
-    let finalSrc, usedFallback = false;
-    if (data.imageBase64) {
-      finalSrc = data.imageBase64;
-    } else if (Array.isArray(data.masks) && data.masks.length) {
-      const combined = data.masks.length > 1 ? await combineMasks(data.masks) : data.masks[0];
-      // 인물 파싱 모델을 사람이 아닌 이미지에 쓰면, 글씨/도형 일부를 옷·머리카락 등으로
-      // 잘못 인식해 극단적으로 작거나(거의 못 찾음) 극단적으로 큰(거의 다 인식) 마스크가
-      // 나온다 — 이럴 땐 AI 결과 대신 명도 기준 컷아웃으로 대체하는 게 더 낫다.
-      const ratio = await maskCoverageRatio(combined);
-      if (ratio < 0.03 || ratio > 0.97) {
-        finalSrc = await simpleLumaKeyCutout(img.src);
-        usedFallback = true;
-      } else {
-        finalSrc = await compositeImageWithMask(img.src, combined);
-      }
-    } else if (data.maskBase64) {
-      finalSrc = await compositeImageWithMask(img.src, data.maskBase64);
-    } else {
-      throw new Error('unexpected_response');
-    }
+    // 거의 다 지웠거나 거의 안 지웠으면 피사체를 못 찾은 것이다 — 명도 기준으로 대신한다
+    const usedFallback = result.coverage < 0.03 || result.coverage > 0.97;
+    const finalSrc = usedFallback ? await simpleLumaKeyCutout(img.src) : result.src;
     // 배경을 투명하게 지워도 .canvas-img 래퍼의 사각형 box-shadow/border-radius가
-    // 그대로 남아있으면 인물 실루엣 주변에 네모난 테두리가 계속 보인다 — bgRemoved
+    // 그대로 남아있으면 피사체 주변에 네모난 테두리가 계속 보인다 — bgRemoved
     // 플래그를 함께 저장해서 새로고침 후에도 계속 숨겨지게 한다.
     applyImageSrcUpdate(img, finalSrc, { bgRemoved: true });
-    // 인물 파싱 모델이라 사진이 아닌 이미지(포스터·일러스트 등)에 쓰면 엉뚱하게
-    // 잘려나갈 수 있다 — Ctrl+Z로 바로 원본을 되돌릴 수 있게 기억해둔다.
+    // 마음에 안 들면 Ctrl+Z로 바로 원본을 되돌릴 수 있게 기억해둔다.
     pushUndo({ type:'imageEdit', imageId: img.id, prevSrc, prevBgRemoved });
     showToast(usedFallback
-      ? (tr('✂️ 인물을 찾지 못해 단색 배경만 제거했습니다', '✂️ No person found — removed solid background instead', '✂️ 人物が見つからず、単色の背景のみ削除しました'))
+      ? (tr('✂️ 피사체를 찾지 못해 단색 배경만 제거했습니다', '✂️ No subject found — removed solid background instead', '✂️ 被写体が見つからず、単色の背景のみ削除しました'))
       : (tr('✂️ 배경을 제거했습니다 (Ctrl+Z로 되돌리기)', '✂️ Background removed (Ctrl+Z to undo)', '✂️ 背景を削除しました（Ctrl+Zで元に戻せます）')));
   } catch (e) {
-    showToast((tr('❌ 오류: ', '❌ Error: ', '❌ エラー: ')) + e.message);
+    console.error('background removal failed', e);
+    showToast(tr('❌ 배경을 제거하지 못했어요. 인터넷 연결을 확인하고 다시 시도해주세요', '❌ Couldn’t remove the background. Check your connection and try again.', '❌ 背景を削除できませんでした。接続を確認してもう一度お試しください'));
   } finally {
     img.el.classList.remove('bg-processing');
   }
@@ -3533,7 +3576,7 @@ function saveLocalNow() {
       // z와 bgRemoved를 빼먹으면, 서버가 비어 이 사본으로 복원될 때 이미지 앞뒤 순서가
       // 전부 0으로 뭉개지고(복원 경로가 z로 정렬한다) 배경 제거한 이미지에 사각 테두리가
       // 돌아온다. 되돌리기 payload에는 이미 둘 다 담고 있었다.
-      images: images.map(i => ({ id:i.id, src:i.src, x:i.x, y:i.y, w:i.w, h:i.h, z:i.z, rot:i.rot, bgRemoved:i.bgRemoved, userId:i.userId, groupId:i.groupId })),
+      images: images.filter(i => i.src).map(i => ({ id:i.id, src:i.src, x:i.x, y:i.y, w:i.w, h:i.h, z:i.z, rot:i.rot, bgRemoved:i.bgRemoved, userId:i.userId, groupId:i.groupId })),
       shapes: shapes.map(s => s.type==='arrow'
         ? { id:s.id, type:'arrow', x1:s.x1, y1:s.y1, x2:s.x2, y2:s.y2, bend:s.bend, strokeWidth:s.strokeWidth, color:s.color, userId:s.userId,
             fromId:s.fromId, fromSide:s.fromSide, toId:s.toId, toSide:s.toSide, groupId:s.groupId }
@@ -3572,7 +3615,7 @@ function saveCurrentWork() {
 // 최신 내용을 받아 이 브라우저의 사본(fa:room:*)을 새로 만든다. 서버가 비어 있을 때 사본을
 // 복원하는 경로(main)가 이 사본을 쓴다.
 async function saveProjectSnapshot(name) {
-  const rid = name.slice(0, 32);
+  const rid = projectRoom(name);
   const fail = () => showToast(tr('저장하지 못했어요', 'Couldn’t save', '保存できませんでした'));
   try {
     const res = await fetch(`/api/room?roomId=${encodeURIComponent(rid)}&email=${encodeURIComponent(myEmail)}`, {
@@ -3580,6 +3623,9 @@ async function saveProjectSnapshot(name) {
     });
     if (!res.ok) return fail();
     const s = await res.json();
+    if (await fillOmittedImages(rid, s.images || [], got => {
+      s.images = s.images.map(i => i.id === got.id ? got : i);
+    })) return fail();
     const data = {
       strokes: s.strokes || [], notes: s.notes || [], images: s.images || [],
       shapes: s.shapes || [], todos: s.todos || {},
@@ -3684,6 +3730,11 @@ async function resyncFromServer() {
     });
     if (!res.ok) { handleAuthFailure(res); return; }
     const state = await res.json();
+    // 내용이 빠져서 온 이미지 중 이미 같은 것을 갖고 있으면 다시 받지 않는다
+    for (const si of state.images || []) {
+      const have = si.srcOmitted && images.find(i => i.id === si.id)?.src;
+      if (have && srcKeyOf(have) === si.srcKey) si.src = have;
+    }
 
     strokes = state.strokes || [];
     invalidateStrokesCache(); requestDraw();
@@ -3741,6 +3792,7 @@ async function resyncFromServer() {
       buildShapeEl(ss);
     });
 
+    loadOmittedImages();
     resyncArrowBindings();
     [...selectedIds].forEach(id => { if (!findItemObj(id)) selectedIds.delete(id); });
     applySelHighlight();
@@ -3926,11 +3978,7 @@ function initPusher(pusherKey, pusherCluster) {
   channel.bind('image_add', async data => {
     if (images.find(i => i.id === data.id)) return;
     try {
-      const res = await fetch(`/api/room?roomId=${encodeURIComponent(roomId)}&email=${encodeURIComponent(myEmail)}`, {
-        headers: { 'Authorization': `Bearer ${store.getItem('fa_google_token') || ''}` },
-      });
-      const state = await res.json();
-      const img = state.images?.find(i => i.id === data.id);
+      const img = await fetchRoomImage(roomId, data.id);
       if (img && !images.find(i => i.id === img.id)) {
         images.push(img);
         buildImageEl(img);
@@ -3945,14 +3993,11 @@ function initPusher(pusherKey, pusherCluster) {
     const local = images.find(i => i.id === data.imageId);
     if (!local) return;
     try {
-      const res = await fetch(`/api/room?roomId=${encodeURIComponent(roomId)}&email=${encodeURIComponent(myEmail)}`, {
-        headers: { 'Authorization': `Bearer ${store.getItem('fa_google_token') || ''}` },
-      });
-      const state = await res.json();
-      const updated = state.images?.find(i => i.id === data.imageId);
+      const updated = await fetchRoomImage(roomId, data.imageId);
       if (updated) {
         local.src = updated.src;
         local.el.querySelector('img').src = updated.src;
+        local.el.classList.remove('img-loading');
         // 배경 제거 여부도 함께 맞춘다 — 빠져 있어서 다른 사람이 배경을 지운 이미지에
         // 새로고침 전까지 사각 테두리·그림자가 남았다
         local.bgRemoved = !!updated.bgRemoved;
@@ -5181,6 +5226,7 @@ async function exportCanvasAsImage() {
   expCtx.translate(-minX + pad, -minY + pad);
 
   if (images.length) {
+    await loadOmittedImages();
     const loadedImages = await Promise.all(images.map(img => new Promise(resolve => {
       const domEl = img.el?.querySelector('img');
       if (domEl && domEl.complete && domEl.naturalWidth) {
@@ -5239,7 +5285,7 @@ async function exportCanvasAsImage() {
     const now = new Date();
     const pad0 = n => String(n).padStart(2, '0');
     const dateStr = `${now.getFullYear()}${pad0(now.getMonth() + 1)}${pad0(now.getDate())}_${pad0(now.getHours())}${pad0(now.getMinutes())}`;
-    const safeRoom = (roomId || 'canvas').replace(/[^a-zA-Z0-9_\-\uAC00-\uD7A3]/g, '_');
+    const safeRoom = (projectTitle(roomId) || 'canvas').replace(/[^a-zA-Z0-9_\-\uAC00-\uD7A3]/g, '_');
     a.href = url;
     a.download = `Freedom_AI_${safeRoom}_${dateStr}.png`;
     document.body.appendChild(a);
@@ -5421,6 +5467,15 @@ function showToast(msg, opts = {}) {
 // 사이드바 프로젝트 목록 최대 개수 (서버 api/projects.js와 같아야 함). 예전엔 곳에 따라 5개/10개로
 // 달라서, 6번째 프로젝트를 열면 가장 오래된 것이 휴지통도 거치지 않고 목록에서 사라졌다.
 const MAX_PROJECTS = 30;
+// 프로젝트 목록(fa_projects·fa_trash)에는 방 ID를 담고, 화면에는 이름만 보여준다.
+// 새 프로젝트의 방 ID는 "이름~무작위12자"라, 다른 사람이 같은 이름을 써도 보드가 겹치지 않는다
+// (규칙은 guest-board.js). 예전에 이름만으로 만든 프로젝트는 그 이름이 그대로 방 ID다.
+const projectTitle = id => FreedomGuestBoard.displayName(id);
+const projectRoom  = id => FreedomGuestBoard.toRoomId(id);
+// 이름을 입력했을 때 열 방: 내 목록에 같은 이름이 있으면 그 프로젝트, 없으면 새 보드
+function projectIdForTitle(title) {
+  return lsJSON('fa_projects', []).find(p => projectTitle(p) === title) || FreedomGuestBoard.newProjectId(title);
+}
 async function saveRecentProject(name) {
   // 게스트가 만든 방 이름이 이 브라우저의 localStorage에 남으면, 나중에 같은
   // 브라우저에서 실제 계정으로 로그인할 때 그대로 병합되어 "최근 프로젝트"로
@@ -5461,11 +5516,11 @@ function renderRecentProjects(resolveCallback) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.style.cssText = 'width:100%;text-align:left;padding:10px 14px;background:var(--paper);border:none;border-radius:10px;cursor:pointer;font-size:14px;color:var(--ink);font-family:inherit;display:flex;justify-content:space-between;align-items:center;transition:background .15s;';
-    btn.innerHTML = `<span>${esc(name)}</span><span style="color:var(--ink3);font-size:12px;">→</span>`;
+    btn.innerHTML = `<span>${esc(projectTitle(name))}</span><span style="color:var(--ink3);font-size:12px;">→</span>`;
     btn.onmouseover = () => btn.style.background = 'var(--paper2)';
     btn.onmouseout  = () => btn.style.background = 'var(--paper)';
     btn.addEventListener('click', () => {
-      const rid = name.slice(0, 32);
+      const rid = projectRoom(name);
       history.replaceState(null, '', `?room=${encodeURIComponent(rid)}`);
       document.getElementById('project-modal').style.display = 'none';
       resolveCallback(rid);
@@ -5520,7 +5575,7 @@ function getProjectName() {
       e.preventDefault();
       const val = input.value.trim();
       if (!val) return;
-      // 로그인 사용자는 프로젝트 이름이 곧 방 ID다. 방 보조 키 접미사는 이름으로 쓸 수 없다.
+      // 방 보조 키 접미사는 이름으로 쓸 수 없다.
       if (!isGuest && /:(members|lock)$/i.test(val)) {
         showToast(tr('사용할 수 없는 이름입니다', 'This name cannot be used', '使用できない名前です'));
         return;
@@ -5536,9 +5591,9 @@ function getProjectName() {
         guestDisplayName = board.displayName;
         try { sessionStorage.setItem('fa_guest_name:' + rid, guestDisplayName); } catch (e) {}
       } else {
-        rid = val.slice(0, 32);
+        rid = projectRoom(projectIdForTitle(val.slice(0, 32)));
       }
-      saveRecentProject(val);
+      saveRecentProject(rid);
       history.replaceState(null, '', `?room=${encodeURIComponent(rid)}`);
       modal.style.display = 'none';
       resolve(rid);
@@ -5900,6 +5955,7 @@ async function main() {
   (resolvedState.shapes || []).forEach(s => { shapes.push(s); buildShapeEl(s); });
   (resolvedState.notes  || []).forEach(n => { notes.push(n);  buildNoteEl(n, false); });
   todos = resolvedState.todos || {};
+  loadOmittedImages();
   resyncArrowBindings(); // 노트가 마지막에 로드되므로, bound 화살표 끝점을 현재 노트 위치로 재계산
   invalidateStrokesCache();
 
@@ -5916,13 +5972,13 @@ async function main() {
     const newForm  = document.getElementById('sidebar-new-form');
     const newInput = document.getElementById('sidebar-new-input');
 
-    // 프로젝트 이름 = 협업 방(room) ID이기도 하므로, 라벨만 바꾸면 캔버스 내용이 있는
+    // 프로젝트 이름은 협업 방(room) ID의 앞부분이기도 하므로, 라벨만 바꾸면 캔버스 내용이 있는
     // 방과 연결이 끊어진다. 서버에 저장된 내용(및 비공개 방이면 멤버 목록)까지
     // 새 이름으로 옮긴 뒤에야 로컬 목록을 갱신한다.
     function startRenameProject(row, btn, oldName) {
       const input = document.createElement('input');
       input.className = 'sidebar-rename-input';
-      input.value = oldName;
+      input.value = projectTitle(oldName);
       input.maxLength = 32;
       row.replaceChild(input, btn);
       input.focus(); input.select();
@@ -5932,11 +5988,13 @@ async function main() {
       const finish = async commit => {
         input.removeEventListener('blur', onBlur);
         input.removeEventListener('keydown', onKey);
-        const newName = input.value.trim().slice(0, 32);
-        if (!commit || !newName || newName === oldName) { restore(); return; }
+        const newTitle = input.value.trim().slice(0, 32);
+        if (!commit || !newTitle || newTitle === projectTitle(oldName)) { restore(); return; }
+        // 이름을 바꾸면 늘 새 무작위 ID를 받는다 — 이름만으로 만든 예전 프로젝트도 이때 안전해진다
+        const newName = FreedomGuestBoard.newProjectId(newTitle);
 
         const projects = lsJSON('fa_projects', []);
-        if (projects.some(p => p !== oldName && p === newName)) {
+        if (projects.some(p => p !== oldName && projectTitle(p) === newTitle)) {
           alert(tr('이미 같은 이름의 프로젝트가 있습니다.', 'A project with that name already exists.', '同じ名前のプロジェクトがすでにあります。'));
           restore(); return;
         }
@@ -5945,7 +6003,7 @@ async function main() {
           const res = await fetch('/api/rename-room', {
             method: 'POST',
             headers: { 'Content-Type':'application/json', 'Authorization': `Bearer ${store.getItem('fa_google_token')||''}` },
-            body: JSON.stringify({ oldRoomId: oldName.slice(0,32), newRoomId: newName.slice(0,32), email: myEmail }),
+            body: JSON.stringify({ oldRoomId: projectRoom(oldName), newRoomId: newName, email: myEmail }),
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok) {
@@ -5966,21 +6024,21 @@ async function main() {
         // 이동까지 멈춰 화면만 옛 이름에 남았으므로, 로컬 정리는 실패해도 계속 진행한다.
         try { store.setItem('fa_projects', JSON.stringify(updated)); } catch {}
         pushProjectsToServer(updated);
-        const oldLocal = store.getItem('fa:room:' + oldName.slice(0,32));
+        const oldLocal = store.getItem('fa:room:' + projectRoom(oldName));
         if (oldLocal) {
-          try { store.setItem('fa:room:' + newName.slice(0,32), oldLocal); } catch {}
-          store.removeItem('fa:room:' + oldName.slice(0,32));
+          try { store.setItem('fa:room:' + newName, oldLocal); } catch {}
+          store.removeItem('fa:room:' + projectRoom(oldName));
         }
 
-        const wasActive = oldName.slice(0,32) === roomId;
+        const wasActive = projectRoom(oldName) === roomId;
         buildList();
         if (wasActive) {
           sessionStorage.setItem('fa_sidebar_nav', '1');
-          history.replaceState(null, '', `?room=${encodeURIComponent(newName.slice(0,32))}`);
+          history.replaceState(null, '', `?room=${encodeURIComponent(newName)}`);
           // reload가 일으키는 pagehide에서 saveLocalNow()가 roomId 이름으로 사본을 저장한다.
           // 옛 이름 그대로 두면 방금 지운 옛 사본이 되살아나, 나중에 같은 이름으로 새 프로젝트를
           // 만들 때 서버가 비어 있다며 그 사본이 복원됐다. 서버 이름 변경은 이미 끝났다.
-          roomId = newName.slice(0,32);
+          roomId = newName;
           location.reload();
         }
       };
@@ -5999,14 +6057,13 @@ async function main() {
       list.innerHTML = '';
       projects.forEach(name => {
         const row = document.createElement('div');
-        row.className = 'sidebar-row' + (name.slice(0,32) === roomId ? ' active' : '');
+        row.className = 'sidebar-row' + (projectRoom(name) === roomId ? ' active' : '');
 
         const btn = document.createElement('button');
         btn.className = 'sidebar-item';
-        btn.textContent = name;
-        btn.title = name;
+        btn.textContent = btn.title = projectTitle(name);
         btn.addEventListener('click', () => {
-          const rid = name.slice(0, 32);
+          const rid = projectRoom(name);
           sessionStorage.setItem('fa_sidebar_nav', '1');
           history.replaceState(null, '', `?room=${encodeURIComponent(rid)}`);
           location.reload();
@@ -6019,7 +6076,7 @@ async function main() {
           // 열려 있는 프로젝트는 화면의 작업물을 저장하고, 다른 프로젝트는 캔버스가 메모리에
           // 없으므로 서버의 최신 내용을 받아 이 브라우저에 백업한다.
           items.push({ label: tr('저장', 'Save', '保存'),
-            onClick: name.slice(0,32) === roomId ? saveCurrentWork : () => saveProjectSnapshot(name) });
+            onClick: projectRoom(name) === roomId ? saveCurrentWork : () => saveProjectSnapshot(name) });
           showProjectMenu(e.clientX, e.clientY, items);
         });
 
@@ -6029,8 +6086,9 @@ async function main() {
         del.innerHTML = '×';
         del.addEventListener('click', e => {
           e.stopPropagation();
-          if (!confirm(tr(`"${name}" 프로젝트를 삭제하시겠습니까?`, `Delete project "${name}"?`, `プロジェクト「${name}」を削除しますか?`))) return;
-          const wasActive = name.slice(0, 32) === roomId;
+          const title = projectTitle(name);
+          if (!confirm(tr(`"${title}" 프로젝트를 삭제하시겠습니까?`, `Delete project "${title}"?`, `プロジェクト「${title}」を削除しますか?`))) return;
+          const wasActive = projectRoom(name) === roomId;
           const updated = lsJSON('fa_projects', []).filter(p => p !== name);
           store.setItem('fa_projects', JSON.stringify(updated));
           pushProjectsToServer(updated);
@@ -6045,7 +6103,7 @@ async function main() {
           if (wasActive) {
             sessionStorage.setItem('fa_sidebar_nav', '1');
             const next = updated[0];
-            history.replaceState(null, '', next ? `?room=${encodeURIComponent(next.slice(0,32))}` : location.pathname);
+            history.replaceState(null, '', next ? `?room=${encodeURIComponent(projectRoom(next))}` : location.pathname);
             location.reload();
           }
         });
@@ -6067,12 +6125,12 @@ async function main() {
         row.className = 'sidebar-row trash-row';
         const label = document.createElement('button');
         label.className = 'sidebar-item';
-        label.textContent = name;
+        label.textContent = projectTitle(name);
         label.title = tr('클릭하여 내용 보기', 'Click to view', 'クリックして内容を表示');
         label.addEventListener('click', () => {
           sessionStorage.setItem('fa_sidebar_nav', '1');
-          sessionStorage.setItem('fa_trash_view', name.slice(0,32));
-          history.replaceState(null, '', `?room=${encodeURIComponent(name.slice(0,32))}`);
+          sessionStorage.setItem('fa_trash_view', projectRoom(name));
+          history.replaceState(null, '', `?room=${encodeURIComponent(projectRoom(name))}`);
           location.reload();
         });
         const del = document.createElement('button');
@@ -6081,13 +6139,12 @@ async function main() {
         del.innerHTML = '×';
         del.addEventListener('click', e => {
           e.stopPropagation();
-          // 지우는 건 휴지통 목록과 이 브라우저의 사본뿐이고 서버의 방 데이터는 남는다 — 예전 문구는
-          // "되돌릴 수 없다"고만 해서, 같은 이름으로 다시 만들었을 때 내용이 돌아오면 혼란스러웠다.
+          // 지우는 건 휴지통 목록과 이 브라우저의 사본뿐이고 서버의 방 데이터는 남는다
           if (!confirm(tr(
-            '휴지통과 이 브라우저에서 지웁니다. 같은 이름으로 다시 만들면 서버에 남아 있던 내용이 보일 수 있어요.',
-            'This removes it from the trash and this browser. If you create a project with the same name again, content still on the server may reappear.',
-            'ゴミ箱とこのブラウザから削除します。同じ名前で作り直すと、サーバーに残っている内容が表示されることがあります。'))) return;
-          store.removeItem('fa:room:' + name.slice(0, 32));
+            '휴지통과 이 브라우저에서 지웁니다. 공유 링크가 없으면 이 프로젝트를 다시 열 수 없어요.',
+            'This removes it from the trash and this browser. Without its share link, you won’t be able to open this project again.',
+            'ゴミ箱とこのブラウザから削除します。共有リンクがないと、このプロジェクトは二度と開けません。'))) return;
+          store.removeItem('fa:room:' + projectRoom(name));
           // 변수명이 t면 모듈 스코프의 번역 함수 t를 가려서, 위 confirm(t(...))가
           // 초기화 전 접근(TDZ)으로 ReferenceError를 던진다 — 삭제가 아예 안 됐다.
           const left = lsJSON('fa_trash', []).filter(p => p !== name);
@@ -6113,15 +6170,16 @@ async function main() {
     // Enter로 새 프로젝트 생성
     newInput.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
-        const val = newInput.value.trim();
-        if (!val) return;
+        const title = newInput.value.trim().slice(0, 32);
+        if (!title) return;
+        const val = projectIdForTitle(title);
         const projects = lsJSON('fa_projects', []);
         const updated  = [val, ...projects.filter(p => p !== val)].slice(0, MAX_PROJECTS);
         store.setItem('fa_projects', JSON.stringify(updated));
         pushProjectsToServer(updated);
         newForm.style.display = 'none';
         sessionStorage.setItem('fa_sidebar_nav', '1');
-        history.replaceState(null, '', `?room=${encodeURIComponent(val.slice(0,32))}`);
+        history.replaceState(null, '', `?room=${encodeURIComponent(projectRoom(val))}`);
         location.reload();
       }
       if (e.key === 'Escape') { newForm.style.display = 'none'; }
