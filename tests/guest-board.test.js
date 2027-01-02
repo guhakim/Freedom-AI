@@ -140,7 +140,7 @@ function extractGetProjectName() {
   return html.slice(start, end);
 }
 
-function loadProjectName({ isGuest, search = '', guestName = '' }) {
+function loadProjectName({ isGuest, search = '', guestName = '', projects = [] }) {
   const sub = { textContent: '', dataset: {} };
   const modal = { style: {}, querySelector: () => sub };
   const input = { value: '', placeholder: '', dataset: {}, focus() {} };
@@ -169,7 +169,11 @@ function loadProjectName({ isGuest, search = '', guestName = '' }) {
     tr: ko => ko,
     showToast: msg => state.toasts.push(msg),
     renderRecentProjects: () => { state.recentShown++; },
-    saveRecentProject: () => {},
+    saveRecentProject: id => { state.saved = id; },
+    // app.html의 projectRoom()·projectIdForTitle()과 같은 규칙
+    projectRoom: id => require('../guest-board').toRoomId(id),
+    projectIdForTitle: title => projects.find(p => require('../guest-board').displayName(p) === title)
+      || require('../guest-board').newProjectId(title),
   };
   vm.runInNewContext(
     extractGetProjectName() + '\n;globalThis.__getProjectName = getProjectName;',
@@ -204,11 +208,21 @@ test('two guests who type "test" in app.html get two different new board IDs (no
   assert.equal(a.modal.style.display, 'none');
 });
 
-test('a signed-in user still uses the project name as the room ID, exactly as before', async () => {
+// 예전엔 로그인 사용자의 프로젝트 이름이 그대로 방 ID라, 남이 같은 이름을 쓰면 보드가 겹쳤다.
+test('a signed-in user gets a new unique board for a new name, and their own board for a name already in their list', async () => {
+  const again = loadProjectName({ isGuest: false, projects: ['팀 회의~abcdefghijkm', '예전 프로젝트'] });
+  again.submit('팀 회의');
+  assert.equal(await again.promise, '팀 회의~abcdefghijkm', '내 목록에 있는 이름이면 그 프로젝트를 연다');
+  const legacy = loadProjectName({ isGuest: false, projects: ['예전 프로젝트'] });
+  legacy.submit('예전 프로젝트');
+  assert.equal(await legacy.promise, '예전 프로젝트', '이름만으로 만든 예전 프로젝트도 그대로 열린다');
+
   const u = loadProjectName({ isGuest: false });
   u.submit('팀 회의');
-  assert.equal(await u.promise, '팀 회의');
-  assert.equal(u.state.replaced[0], `?room=${encodeURIComponent('팀 회의')}`);
+  const rid = await u.promise;
+  assert.match(rid, /^팀 회의~[a-z0-9]{12}$/);
+  assert.equal(u.state.saved, rid, '목록에도 방 ID가 저장돼야 다시 열 수 있다');
+  assert.equal(u.state.replaced[0], `?room=${encodeURIComponent(rid)}`);
   assert.equal(u.state.recentShown, 1, '로그인 사용자는 최근 프로젝트 목록을 그대로 본다');
   assert.equal(u.context.guestDisplayName, '');
 });
